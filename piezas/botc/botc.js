@@ -593,6 +593,113 @@ async function botRequisitos(){
     el('bst-rep').addEventListener('click', abrir);
   })();
   /* REPPAIS-FIN */
+  /* CERTIF-INICIO */
+  (function(){
+    var KC = 'pcbox-cert-cfg', nombres = null, selC = {}, prev = '';
+    var cfg = {titulo: 'CERTIFICADO DE PARTICIPACIÓN', org: '', cargo: 'Organizador'};
+    try{ var g = JSON.parse(localStorage.getItem(KC) || '{}'); for(var k in g) cfg[k] = g[k]; }catch(e){}
+    var css = document.createElement('style');
+    css.textContent = '#ct-modal{display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.65);align-items:center;justify-content:center}' +
+      '#ct-caja{background:#1a1f2b;color:#e6e9f2;width:min(96vw,1180px);max-height:92vh;overflow:auto;border-radius:10px;border:2px solid #4d7cff;padding:10px 14px 14px;font-family:system-ui,sans-serif}' +
+      '#ct-bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}#ct-bar b{flex:1;font-size:16px}' +
+      '#ct-bar button{background:#0b2a63;color:#fff;border:0;border-radius:5px;padding:6px 14px;font-size:14px;cursor:pointer}#ct-bar button:disabled{opacity:.4;cursor:default}' +
+      '#ct-cuerpo{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}#ct-izq{flex:0 0 320px;max-width:100%}#ct-der{flex:1 1 420px;min-width:300px}' +
+      '#ct-izq label{display:block;font-size:12px;margin:6px 0 2px;opacity:.85}#ct-izq input[type=text]{width:100%;box-sizing:border-box;padding:5px 7px;border-radius:5px;border:1px solid #3a4560;background:#0f131c;color:#fff}' +
+      '#ct-lista{margin-top:8px;max-height:260px;overflow:auto;border:1px solid #3a4560;border-radius:6px}#ct-lista div{display:flex;gap:6px;align-items:center;padding:4px 8px;border-bottom:1px solid #2a3350;font-size:13px;cursor:pointer}' +
+      '#ct-lista div:hover{background:#232b40}#ct-lista small{opacity:.65;margin-left:auto}#ct-aviso{font-size:12px;color:#ffb300;margin-top:6px}' +
+      '.ct-p{container-type:inline-size;position:relative;width:100%;aspect-ratio:297/210;background:#fffdf6;color:#0b1d4d;font-family:Georgia,"Times New Roman",serif;box-sizing:border-box;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '.ct-in{position:absolute;inset:2.6cqw;border:.7cqw double #b8902f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2cqw 6cqw;box-sizing:border-box}' +
+      '.ct-ttl{font-size:4.2cqw;font-weight:700;letter-spacing:.12em;color:#0b2a63}.ct-sub{font-size:1.9cqw;font-style:italic;margin-top:2.2cqw;opacity:.8}' +
+      '.ct-call{font-size:9cqw;font-weight:700;color:#8a6a12;letter-spacing:.06em;line-height:1.1;margin-top:.8cqw}.ct-nom{font-size:3cqw;margin-top:.4cqw}.ct-pais{font-size:1.8cqw;opacity:.75}' +
+      '.ct-txt{font-size:2.1cqw;line-height:1.5;max-width:82%;margin-top:2.4cqw}.ct-acts{margin-top:1.6cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:.8cqw}' +
+      '.ct-acts span{font-size:1.45cqw;border:.12cqw solid #b8902f;border-radius:1cqw;padding:.3cqw 1.2cqw;color:#0b2a63}' +
+      '.ct-foot{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto;padding-top:2cqw;font-size:1.7cqw}' +
+      '.ct-firma{text-align:center;min-width:24cqw}.ct-l{border-top:.15cqw solid #0b1d4d;margin-bottom:.5cqw}.ct-firma small{opacity:.75;font-size:1.4cqw}' +
+      '#ct-pr{display:none}';
+    document.head.appendChild(css);
+    function fd(s){ var d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('es-CL'); }
+    function base(c){ return String(c || '').toUpperCase().split('-')[0]; }
+    function camp(){ return (D.columnas || []).map(function(c){ return c.nombre; }).join(' · '); }
+    function cert(p){
+      var cols = D.columnas || [], b = base(p.call), nom = nombres && nombres[b] || '';
+      var ini = cols.map(function(c){ return c.inicio; }).filter(Boolean).sort()[0];
+      var fin = cols.map(function(c){ return c.fin; }).filter(Boolean).sort().slice(-1)[0];
+      var per = (ini && fin) ? ', realizada entre el ' + fd(ini) + ' y el ' + fd(fin) : '';
+      return '<div class="ct-p"><div class="ct-in"><div class="ct-ttl">' + esc(cfg.titulo) + '</div><div class="ct-sub">Se otorga a</div>' +
+        '<div class="ct-call">' + esc(b) + '</div>' + (nom ? '<div class="ct-nom">' + esc(nom) + '</div>' : '') + (p.pais ? '<div class="ct-pais">' + esc(p.pais) + '</div>' : '') +
+        '<div class="ct-txt">por haber participado y cumplido todas las actividades de <b>' + esc(camp()) + '</b>' + esc(per) + '.</div>' +
+        '<div class="ct-acts">' + cols.map(function(c){ return '<span>' + esc(c.nombre) + '</span>'; }).join('') + '</div>' +
+        '<div class="ct-foot"><div>Emitido el ' + new Date().toLocaleDateString('es-CL') + '</div><div class="ct-firma"><div class="ct-l"></div>' + esc(cfg.org) +
+        '<br><small>' + esc(cfg.cargo) + '</small></div></div></div></div>';
+    }
+    function lista(){ return (D.participantes || []).filter(function(p){ return p.completo; }); }
+    function elegidos(){ return lista().filter(function(p){ return selC[p.call]; }); }
+    function pintarLista(){
+      var l = lista();
+      el('ct-lista').innerHTML = l.length ? l.map(function(p){
+        return '<div data-c="' + esc(p.call) + '"><input type="checkbox" data-s="' + esc(p.call) + '"' + (selC[p.call] ? ' checked' : '') + '> <b>' + esc(p.call) + '</b>' +
+          (nombres && nombres[base(p.call)] ? ' ' + esc(nombres[base(p.call)]) : '') + '<small>' + esc(p.pais || '') + '</small></div>';
+      }).join('') : '<div style="cursor:default;opacity:.7">Nadie ha cumplido todas las actividades con las actividades marcadas.</div>';
+      var n = elegidos().length; el('ct-pdf').disabled = !n; el('ct-pdf').textContent = '📄 PDF (' + n + ')';
+    }
+    function pintarPrev(){
+      var p = lista().filter(function(x){ return x.call === prev; })[0] || elegidos()[0] || lista()[0];
+      el('ct-prev').innerHTML = p ? cert(p) : '<div style="opacity:.7;padding:20px">Sin certificados para mostrar.</div>';
+    }
+    function cerrarC(){ var m = el('ct-modal'); if(m) m.style.display = 'none'; }
+    function pdf(){
+      var es = elegidos(); if(!es.length) return;
+      var pr = document.createElement('div'); pr.id = 'ct-pr'; pr.innerHTML = es.map(cert).join(''); document.body.appendChild(pr);
+      var s = document.createElement('style'); s.id = 'ct-print';
+      s.textContent = '@page{size:A4 landscape;margin:0}@media print{body>*:not(#ct-pr){display:none!important}#ct-pr{display:block!important}' +
+        '#ct-pr .ct-p{width:297mm;height:210mm;break-after:page;page-break-after:always}#ct-pr .ct-p:last-child{break-after:auto;page-break-after:auto}}';
+      document.head.appendChild(s);
+      var t0 = document.title; document.title = 'Certificados-' + new Date().toISOString().slice(0, 10);
+      var fin = function(){ pr.remove(); s.remove(); document.title = t0; window.removeEventListener('afterprint', fin); };
+      window.addEventListener('afterprint', fin);
+      setTimeout(function(){ window.print(); }, 250);
+    }
+    function abrir(){
+      if(!D){ el('bst-msg').textContent = 'Primero carga las estadísticas (Actualizar).'; return; }
+      var m = el('ct-modal');
+      if(!m){
+        m = document.createElement('div'); m.id = 'ct-modal'; document.body.appendChild(m);
+        m.addEventListener('click', function(e){
+          var t = e.target;
+          if(t === m || t.id === 'ct-x') cerrarC();
+          else if(t.id === 'ct-pdf') pdf();
+          else if(t.id === 'ct-todos'){ var v = elegidos().length !== lista().length; lista().forEach(function(p){ selC[p.call] = v; }); pintarLista(); pintarPrev(); }
+          else if(t.dataset && t.dataset.s){ selC[t.dataset.s] = t.checked; pintarLista(); }
+          else { var r = t.closest && t.closest('[data-c]'); if(r){ prev = r.dataset.c; pintarPrev(); } }
+        });
+        m.addEventListener('input', function(e){
+          var id = e.target.id; if(id === 'ct-f-ttl') cfg.titulo = e.target.value; else if(id === 'ct-f-org') cfg.org = e.target.value; else if(id === 'ct-f-cargo') cfg.cargo = e.target.value; else return;
+          try{ localStorage.setItem(KC, JSON.stringify(cfg)); }catch(x){}
+          pintarPrev();
+        });
+        document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && m.style.display !== 'none'){ cerrarC(); e.stopImmediatePropagation(); } }, true);
+      }
+      if(!cfg.org){ var q = document.getElementById('qsl-op-call'); cfg.org = q ? String(q.value || '').trim().toUpperCase() : ''; }
+      lista().forEach(function(p){ if(!(p.call in selC)) selC[p.call] = true; });
+      m.innerHTML = '<div id="ct-caja"><div id="ct-bar"><b>Certificados de participación</b><button type="button" id="ct-pdf">📄 PDF</button><button type="button" id="ct-x">✕ Cerrar</button></div>' +
+        '<div id="ct-cuerpo"><div id="ct-izq"><label>Título</label><input type="text" id="ct-f-ttl" value="' + esc(cfg.titulo) + '">' +
+        '<label>Firma (organizador)</label><input type="text" id="ct-f-org" value="' + esc(cfg.org) + '"><label>Cargo bajo la firma</label><input type="text" id="ct-f-cargo" value="' + esc(cfg.cargo) + '">' +
+        '<div style="margin-top:8px;font-size:13px"><b>Cumplieron todo</b> <button type="button" id="ct-todos" style="margin-left:8px;font-size:12px;cursor:pointer">marcar / desmarcar todos</button></div>' +
+        '<div id="ct-lista"></div>' + (D.cerrada ? '' : '<div id="ct-aviso">La campaña sigue en curso: «cumplió todo» se confirma al terminar la última actividad.</div>') +
+        '</div><div id="ct-der"><div id="ct-prev"></div><div style="font-size:12px;opacity:.7;margin-top:6px">Toca un indicativo para ver su certificado. En el PDF sale uno por hoja, en horizontal.</div></div></div></div>';
+      m.style.display = 'flex';
+      pintarLista(); pintarPrev();
+      if(!nombres){ nombres = {};
+        fetch('http://' + location.hostname + ':5018/api/contactos').then(function(r){ return r.json(); }).then(function(l){
+          (l || []).forEach(function(c){ var n = c.name || c.nombre; if(c.call && n) nombres[base(c.call)] = n; });
+          pintarLista(); pintarPrev();
+        }).catch(function(){});
+      }
+    }
+    (el('bst-rep') || el('bst-csv')).insertAdjacentHTML('afterend', ' <button type="button" class="qsl-btn" id="bst-cert">Certificados</button>');
+    el('bst-cert').addEventListener('click', abrir);
+  })();
+  /* CERTIF-FIN */
   el('bst-act').addEventListener('click', () => cargar(false));
   el('bst-csv').addEventListener('click', csv);
   el('bst-q').addEventListener('input', () => { pintar(); });
