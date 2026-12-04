@@ -31,6 +31,7 @@ from flask import Flask, Response, jsonify, request
 from werkzeug.serving import make_server
 
 import autoupdate
+import ssh_broker
 
 VERSION = "1.1.2"
 FROZEN = getattr(sys, "frozen", False)
@@ -853,6 +854,7 @@ def crear_app(cargados, cfg):
     app.add_url_rule("/manuales/<path:p>", "portable.manuales", _manuales)
     app.add_url_rule("/favicon.ico", "portable.favicon", lambda: ("", 204))
     app.add_url_rule("/api/portable/ready", "portable.ready", lambda: jsonify({"ok": True}))
+    app.add_url_rule("/api/portable/perf", "portable.perf", lambda: jsonify(ssh_broker.stats()))
     app.add_url_rule("/api/portable/ssh-test", "portable.ssh_test",
                      lambda: jsonify(probar_ssh(request.args.get("ip"), request.args.get("user"))))
     app.add_url_rule("/api/portable/info", "portable.info",
@@ -920,6 +922,8 @@ def main():
         ssh = False
     if ssh:
         asegurar_ssh_compartido(cfg["hotspot"]["ip"], cfg["hotspot"].get("user") or "pi-star")
+    if ssh and ssh_broker.instalar():
+        log("SSH: sesión persistente activa (una sola conexión al hotspot en vez de un login por consulta)")
     ctx = {"cfg": cfg, "data": data, "port": port, "ssh": ssh}
     log("Cargando servicios…")
     cargados = cargar_modulos(ctx)
