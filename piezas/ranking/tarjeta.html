@@ -1,0 +1,31 @@
+      <section class="card span2" id="ranking" style="--accent:var(--green)">
+        <div class="card-head">
+          <span class="card-title">RANKING DE ACTIVIDAD</span>
+          <span class="card-meta" id="rk-meta">--</span>
+        </div>
+        <div class="card-body">
+          <div class="lh-filters">
+            <button class="lh-chip" data-rk-periodo="day">Día</button>
+            <button class="lh-chip" data-rk-periodo="week">Semana</button>
+            <button class="lh-chip" data-rk-periodo="month">Mes</button>
+            <button class="lh-chip" data-rk-periodo="year">Año</button>
+            <button class="lh-chip" data-rk-periodo="custom">Otro mes</button>
+            <span style="display:inline-block;width:14px"></span>
+            <button class="lh-chip" data-rk-modo="count">Transmisiones</button>
+            <button class="lh-chip" data-rk-modo="time">Tiempo hablado</button>
+            <span id="rk-custom" style="display:none;margin-left:6px;font-size:0.85em;white-space:nowrap">
+              <input type="month" id="rk-mes" title="Mes a consultar">
+              día <input type="number" id="rk-d1" min="1" max="31" placeholder="1" style="width:52px" title="Desde el día (vacío = desde el 1)">
+              al <input type="number" id="rk-d2" min="1" max="31" placeholder="fin" style="width:52px" title="Hasta el día (vacío = fin de mes)">
+              <button class="lh-chip" id="rk-todo-mes">Todo el mes</button>
+            </span>
+            <select id="rk-tg" class="rk-tg" title="Mostrar solo un TG de los que sigues en BrandMeister"><option value="">Todos los TG</option></select>
+          </div>
+          <div style="max-height:300px;overflow-y:auto;">
+            <table class="lh-table">
+              <thead><tr><th>#</th><th>Call</th><th>Nombre</th><th>País</th><th>PTT</th><th>Tiempo</th></tr></thead>
+              <tbody id="rk-body"><tr><td colspan="6" class="lh-empty">Cargando...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

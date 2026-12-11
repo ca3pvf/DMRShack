@@ -1,0 +1,93 @@
+      <section class="card span2" id="qsl" style="--accent:var(--amber)">
+        <div class="card-head">
+          <span class="card-title">GENERADOR DE QSL</span>
+          <span class="card-meta" id="qsl-count-meta">0 QSOs</span>
+        </div>
+        <div class="card-body">
+          <div class="qsl-layout">
+            <div class="qsl-config">
+              <div class="qsl-section-label">Diseño de la QSL</div>
+              <div class="qsl-field-row">
+                <label>Color del texto <input type="color" id="qsl-color-text"></label>
+                <label>Color del cuadro <input type="color" id="qsl-color-box"></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>Color letras de título <input type="color" id="qsl-color-title"></label>
+                <label>Fondo del cuadro <input type="color" id="qsl-color-boxbg"></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>Transparencia del fondo del cuadro (0% = sólido)
+                  <span style="display:flex;align-items:center;gap:8px"><input type="range" id="qsl-box-transp" min="0" max="100" step="5" style="flex:1"><span id="qsl-box-transp-val" style="min-width:3em;text-align:right">0%</span></span></label>
+              </div>
+              <label class="qsl-checkbox"><input type="checkbox" id="qsl-show-comments" checked> Mostrar comentarios en la QSL</label>
+              <label style="font-size:0.78em;color:var(--text-dim);">Imagen de fondo (recomendado 1920x1080)
+                <input type="file" id="qsl-bg-input" accept="image/*" style="margin-top:4px;">
+              </label>
+              <div class="qsl-field-row">
+                <button class="qsl-btn" id="qsl-reset-pos">Restablecer posición del cuadro</button>
+                <button class="qsl-btn" id="qsl-clear-bg">Quitar imagen de fondo</button>
+              </div>
+
+              <div class="qsl-section-label" style="margin-top:10px;">Registro de contacto</div>
+              <div class="qsl-field-row">
+                <label>Indicativo operador <input type="text" id="qsl-op-call" value="@@CALL@@"></label>
+                <label>Indicativo del colega <input type="text" id="qsl-dx-call" placeholder="Ej: CE4XYZ"></label>
+              </div>
+              <label class="qsl-checkbox"><input type="checkbox" id="qsl-auto-utc" checked> Fecha/hora UTC automática (al agregar)</label>
+              <div class="qsl-field-row" id="qsl-manual-datetime" style="display:none;">
+                <label>Fecha (UTC) <input type="date" id="qsl-date"></label>
+                <label>Hora (UTC) <input type="time" id="qsl-time"></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>Frecuencia (MHz) <input type="text" id="qsl-freq" placeholder="146.520"></label>
+                <label>Banda
+                  <select id="qsl-band">
+                    <option value="">--</option>
+                    <option>160m</option><option>80m</option><option>40m</option><option>30m</option><option>20m</option>
+                    <option>17m</option><option>15m</option><option>12m</option><option>10m</option>
+                    <option>6m</option><option>2m</option><option>70cm</option>
+                  </select>
+                </label>
+              </div>
+              <div class="qsl-field-row">
+                <label>Modo
+                  <select id="qsl-mode">
+                    <option value="">--</option>
+                    <option>SSB</option><option>USB</option><option>CW</option><option>FM</option><option>AM</option><option>LSB</option><option>FT8</option><option>FT4</option><option>RTTY</option><option>PSK31</option>
+                    <option>DV</option><option>DMR</option><option>PKT</option><option>C4FM</option>
+                    <option>VOI</option><option>SSTV</option>
+                  </select>
+                </label>
+                <label>RST enviado <input type="text" id="qsl-rst-s" placeholder="59"></label>
+                <label>RST recibido <input type="text" id="qsl-rst-r" placeholder="59"></label>
+              </div>
+              <label style="font-size:0.78em;color:var(--text-dim);">Comentarios (reemplaza el texto de agradecimiento)
+                <textarea id="qsl-comments" rows="2" placeholder="Gracias por el contacto — 73!" style="margin-top:4px;"></textarea>
+              </label>
+              <div class="qsl-field-row">
+                <button class="qsl-btn primary" id="qsl-add">Agregar QSO y generar QSL</button>
+                <button class="qsl-btn" id="qsl-clear-form">Limpiar formulario</button>
+              </div>
+            </div>
+
+            <div class="qsl-preview">
+              <canvas id="qsl-canvas" width="960" height="540"></canvas>
+              <div class="qsl-hint">Vista previa — arrastra el cuadro de datos para reubicarlo</div>
+            </div>
+          </div>
+
+          <div class="qsl-section-label" style="margin-top:16px;">QSOs registrados (<span id="qsl-count">0</span>)</div>
+          <div class="qsl-field-row">
+            <label style="flex:1;">Importar ADIF <input type="file" id="qsl-adif-input" accept=".adi,.adif,.txt" style="margin-top:4px;"></label>
+            <button class="qsl-btn" id="qsl-download-all">Descargar QSLs</button>
+            <button class="qsl-btn" id="qsl-download-adif">Descargar ADIF</button>
+            <button class="qsl-btn danger" id="qsl-clear-log">Borrar QSOs cargados</button>
+          </div>
+          <div style="max-height:260px;overflow-y:auto;margin-top:8px;">
+            <table class="lh-table">
+              <thead><tr><th>Fecha/Hora</th><th>Operador</th><th>Colega</th><th>Modo</th><th>Banda</th><th>Freq</th><th>RST S/R</th><th>Acciones</th></tr></thead>
+              <tbody id="qsl-body"><tr><td colspan="8" class="lh-empty">Sin QSOs registrados</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>

@@ -1,0 +1,20 @@
+{
+  "id": "radioid",
+  "nombre": "RadioID",
+  "version": "1.0.0",
+  "descripcion": "Ficha del colega desde RadioID (nombre, ciudad, último TG), con búsqueda manual por indicativo o ID, historial, QSOs, APRS y ubicación aproximada.",
+  "autor": "CA3PVF",
+  "orden": 90,
+  "backend": {
+    "archivo": "servicio.py",
+    "alias": "radioid_service"
+  },
+  "frontend": {
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js",
+    "config": {
+      "pestana": "RadioID",
+      "panel": "config.html"
+    }
+  }
+}

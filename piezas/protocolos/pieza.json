@@ -1,0 +1,25 @@
+{
+  "id": "protocolos",
+  "nombre": "Protocolos",
+  "version": "1.0.0",
+  "descripcion": "Estado de las redes DMR y de los modos YSF, P25, NXDN y D-Star del hotspot, más los QSO activos en vivo (/api/active-qso).",
+  "autor": "CA3PVF",
+  "orden": 20,
+  "backend": {
+    "archivo": "servicio.py",
+    "alias": "protocols_status",
+    "arranque": [
+      "_protocols_loop",
+      "_active_qso_loop"
+    ]
+  },
+  "frontend": {
+    "menu": "Protocolos",
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js",
+    "config": {
+      "pestana": "Protocolos",
+      "panel": "config.html"
+    }
+  }
+}

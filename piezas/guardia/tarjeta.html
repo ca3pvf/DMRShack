@@ -1,0 +1,71 @@
+      <section class="card span2" id="guardia" style="--accent:#2ec4b6">
+        <div class="card-head">
+          <span class="card-title">LIBRO DE GUARDIA</span>
+          <span class="card-meta" id="gd-meta">0 QSO</span>
+        </div>
+        <div class="card-body">
+          <div id="gd-opciones" class="qsl-config" style="flex:none;min-width:0;width:100%;margin-bottom:8px;">
+            <div id="gd-modo">
+              <div class="qsl-section-label">Usar el libro de guardia</div>
+              <div class="ap-seg" id="gd-seg">
+                <button type="button" data-m="tarjeta" class="on">En esta tarjeta</button>
+                <button type="button" data-m="pestana">Nueva pestaña</button>
+                <button type="button" data-m="ventana">Nueva ventana</button>
+              </div>
+            </div>
+            <div class="qsl-field-row">
+              <label>Buscar indicativo <input type="text" id="gd-q" placeholder="Ej: CE3" autocomplete="off"></label>
+              <label>Banda <select id="gd-fb"><option value="">Todas</option></select></label>
+              <label>Mostrar <select id="gd-n"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>
+            </div>
+          </div>
+          <div id="gd-aviso" class="lh-empty" style="display:none;"></div>
+          <div id="gd-cuerpo">
+            <div class="qsl-config" style="flex:none;min-width:0;width:100%;">
+              <div class="qsl-section-label" id="gd-tit">Nuevo contacto</div>
+              <div class="qsl-field-row">
+                <label>Indicativo <input type="text" id="gd-dx" placeholder="Ej: CE4XYZ" maxlength="14" autocomplete="off"></label>
+                <label>Fecha (UTC) <input type="date" id="gd-fecha"></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>Hora inicio (UTC)
+                  <span style="display:flex;gap:4px;"><input type="time" id="gd-ini" step="60" style="flex:1;min-width:0;"><button type="button" class="qsl-mini-btn" id="gd-ini-now">Ahora</button></span></label>
+                <label>Hora final (UTC)
+                  <span style="display:flex;gap:4px;"><input type="time" id="gd-fin" step="60" style="flex:1;min-width:0;"><button type="button" class="qsl-mini-btn" id="gd-fin-now">Ahora</button></span></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>Banda <select id="gd-band"><option value="">--</option></select></label>
+                <label>Frecuencia (MHz) <input type="text" id="gd-freq" inputmode="decimal" placeholder="Inicio de la banda"></label>
+                <label>Modo <select id="gd-mode"><option value="">--</option></select></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>RST enviado <input type="text" id="gd-rs" value="59" maxlength="4"></label>
+                <label>RST recibido <input type="text" id="gd-rr" value="59" maxlength="4"></label>
+                <label>Potencia (W) <input type="text" id="gd-pwr" inputmode="decimal" maxlength="6" placeholder="Ej: 5"></label>
+              </div>
+              <div class="qsl-field-row">
+                <label>WhatsApp del colega (opcional) <input type="text" id="gd-tel" inputmode="tel" placeholder="+56999998888" maxlength="16" autocomplete="off"></label>
+              </div>
+              <label style="font-size:0.78em;color:var(--text-dim);display:flex;flex-direction:column;gap:3px;">
+                <span style="display:flex;justify-content:space-between;"><span>Comentarios</span><span id="gd-cnt">0/150</span></span>
+                <textarea id="gd-com" maxlength="150" rows="3" style="resize:vertical;"></textarea>
+              </label>
+              <div class="qsl-field-row" style="align-items:center;">
+                <button type="button" class="qsl-btn primary" id="gd-add">Registrar QSO</button>
+                <button type="button" class="qsl-btn" id="gd-cancel" style="display:none;">Cancelar edición</button>
+                <button type="button" class="qsl-btn" id="gd-limpiar">Limpiar</button>
+                <button type="button" class="qsl-btn" id="gd-ir-qsl">Ir al Generador QSL</button>
+                <span class="qsl-hint" id="gd-msg"></span>
+              </div>
+              <div class="qsl-hint">Hora inicio y fecha se completan al escribir el indicativo; si dejas vacía la hora final, se usa la hora UTC al registrar. Los QSO quedan en el registro del Generador QSL.</div>
+            </div>
+            <div style="overflow-x:auto;margin-top:10px;">
+              <table class="lh-table">
+                <thead><tr><th>Fecha</th><th>Indicativo</th><th>UTC</th><th>Banda / Frec.</th><th>Modo</th><th>RST</th><th>W</th><th>Comentarios</th><th></th></tr></thead>
+                <tbody id="gd-body"><tr><td colspan="9" class="lh-empty">Sin QSOs registrados</td></tr></tbody>
+              </table>
+            </div>
+            <div class="qsl-hint" id="gd-pie" style="margin-top:4px;"></div>
+          </div>
+        </div>
+      </section>

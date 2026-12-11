@@ -46,10 +46,7 @@ MODULOS = [
     ("store", "store_service.py"),
     ("lastheard", "lastheard_service.py"),
     ("wpsd", "wpsd_dashboard_service.py"),
-    ("bm", "bm_dashboard.py"),
-    ("protocols", "protocols_status.py"),
     ("system", "system_status.py"),
-    ("radioid", "radioid_service.py"),
     ("qrz", "qrz_service.py"),
     ("hscard", "hscard_service.py"),
     ("salud", "salud_lite.py"),
@@ -79,8 +76,6 @@ ARRANQUE = {
     "store": lambda m: m.init_db(),
     "lastheard": lambda m: (m.init_db(), [hilo(m.poll_loop, s) for s in range(1, m.SLOTS + 1)]),
     "wpsd": lambda m: [hilo(m.worker, s) for s in range(1, m.SLOTS + 1)],
-    "bm": lambda m: (hilo(m.start_socketio), hilo(m.refrescar)),
-    "protocols": lambda m: (hilo(m._protocols_loop), hilo(m._active_qso_loop)),
     "system": lambda m: hilo(m.muestrear),
     "contactos": lambda m: (m.db().close(), hilo(m._auto_sync)),
     "aprs": lambda m: (m.init_db(), m.cargar_config(),
@@ -299,6 +294,8 @@ def asistente(host, port, data, abrir):
 def parchear(clave, src, ctx):
     """Adapta el codigo de pcbox al modo portable, solo en memoria. Devuelve (src, avisos)."""
     av = []
+    # las piezas que vienen de un modulo del nucleo reciben los mismos parches que tenia (MI_ID, SSH apagado, etc.)
+    clave = {"pieza_brandmeister": "bm", "pieza_protocolos": "protocols"}.get(clave, clave)
 
     def reemplazar(viejo, nuevo, obligatorio=False):
         nonlocal src
@@ -400,7 +397,7 @@ RE_ID_PIEZA = re.compile(r"^[a-z][a-z0-9_]{1,23}$")
 RE_VER_PIEZA = re.compile(r"^\d+(\.\d+){0,3}$")
 RE_FUNC = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,40}$")
 VISTAS_NUCLEO = {"general", "sistema", "hotspot", "lastheard",
-                 "ranking", "brandmeister", "protocolos", "guardia", "qsl", "config", "hsnx", "radioid", "piezas"}
+                 "config", "hsnx", "piezas"}
 EXT_PIEZA = {".json", ".py", ".html", ".js", ".css", ".md", ".txt", ".png", ".svg", ".jpg", ".gif"}
 MAX_ZIP_PIEZA = 5 * 1024 * 1024
 PIEZAS = {}          # estado al arrancar: id -> info

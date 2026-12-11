@@ -1,0 +1,13 @@
+{
+  "id": "qsl",
+  "nombre": "Generador QSL",
+  "version": "1.0.0",
+  "descripcion": "Diseña tus QSL (colores, fondo, cuadro de datos), registra QSO, genera las imágenes y importa/exporta ADIF.",
+  "autor": "CA3PVF",
+  "orden": 10,
+  "frontend": {
+    "menu": "Generador QSL",
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js"
+  }
+}

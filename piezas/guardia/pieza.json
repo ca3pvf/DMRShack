@@ -1,0 +1,16 @@
+{
+  "id": "guardia",
+  "nombre": "Libro de guardia",
+  "version": "1.0.0",
+  "descripcion": "Registro rápido de QSO para QSL: comparte el registro del Generador QSL, con edición, filtros y envío por WhatsApp.",
+  "autor": "CA3PVF",
+  "orden": 15,
+  "requiere": [
+    "qsl"
+  ],
+  "frontend": {
+    "menu": "Libro de guardia",
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js"
+  }
+}

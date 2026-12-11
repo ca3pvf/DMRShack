@@ -1,0 +1,35 @@
+      <section class="card" id="radioid" style="--accent:var(--green)">
+        <div class="card-head">
+          <span class="card-title">RADIOID</span>
+          <button type="button" id="rid-bus-btn" title="Buscar un colega por indicativo o ID RadioID" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.75em">⚙ Opciones</button>
+          <span class="card-meta" id="rid-estado">Clic en un indicativo</span>
+        </div>
+        <div class="card-body">
+          <div id="rid-bus" style="display:none;margin-bottom:8px;font-size:0.9em"><!-- RIDBUSCA -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <select id="rid-bus-tipo" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 6px"><option value="call">Indicativo</option><option value="id">ID RadioID</option></select>
+              <input type="text" id="rid-bus-q" placeholder="Ej: CA3PVF" autocomplete="off" style="flex:1;min-width:90px;background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px">
+              <button type="button" id="rid-bus-go" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer">Buscar</button>
+              <button type="button" id="rid-bus-x" title="Cerrar búsqueda y volver al QSO en vivo" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px;cursor:pointer">✕</button>
+            </div>
+            <div id="rid-bus-msg" style="opacity:.8;margin-top:4px"></div>
+          </div>
+          <div id="rid-lcdbox" style="background:linear-gradient(180deg,#1d4f9c,#0f2f66);border-radius:10px;padding:12px 14px;color:#fff;line-height:1.5;margin-bottom:8px">
+            <div style="font-weight:700"><span id="rid-id">--</span> &lt;- <span id="rid-call" style="color:#ff9a1f">--</span></div>
+            <div style="font-weight:700" id="rid-name">--</div>
+            <div id="rid-city"></div>
+            <div id="rid-state"></div>
+            <div id="rid-country"></div>
+          </div>
+          <div class="stat-row"><span class="stat-label">Último en red</span><span class="stat-value" id="rid-last">--</span></div>
+          <div class="stat-row"><span class="stat-label">TG / Master</span><span class="stat-value" id="rid-tg">--</span></div>
+          <label data-requiere-pieza="protocolos" style="font-size:0.85em;display:block;margin-top:6px"><input type="checkbox" id="rid-auto" checked> Seguir QSO activo</label>
+          <div id="rid-extra" style="display:none;margin-top:8px;font-size:0.88em;border-top:1px solid var(--border);padding-top:8px;">
+            <div id="rid-ids"></div>
+            <div id="rid-hist"></div>
+            <div id="rid-aprs"></div>
+            <div id="rid-geo"></div>
+            <div id="rid-links"></div>
+          </div>
+        </div>
+      </section>

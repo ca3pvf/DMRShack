@@ -1,0 +1,13 @@
+{
+  "id": "ranking",
+  "nombre": "Ranking de actividad",
+  "version": "1.0.0",
+  "descripcion": "Ranking de indicativos más activos del hotspot, por día, semana, mes, año o rango propio, por transmisiones o tiempo hablado, con filtro por TG.",
+  "autor": "CA3PVF",
+  "orden": 5,
+  "frontend": {
+    "menu": "Ranking",
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js"
+  }
+}

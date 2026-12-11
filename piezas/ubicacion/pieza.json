@@ -10,5 +10,8 @@
   },
   "frontend": {
     "js": "boton.js"
-  }
+  },
+  "requiere": [
+    "radioid"
+  ]
 }

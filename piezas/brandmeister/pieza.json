@@ -1,0 +1,25 @@
+{
+  "id": "brandmeister",
+  "nombre": "BrandMeister",
+  "version": "1.0.0",
+  "descripcion": "TG activo, TGs seguidos con su último colega, actividad reciente de los TGs vigilados y señal (RSSI) desde la red BrandMeister.",
+  "autor": "CA3PVF",
+  "orden": 10,
+  "backend": {
+    "archivo": "servicio.py",
+    "alias": "bm_dashboard",
+    "arranque": [
+      "start_socketio",
+      "refrescar"
+    ]
+  },
+  "frontend": {
+    "menu": "BrandMeister",
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js",
+    "config": {
+      "pestana": "BrandMeister",
+      "panel": "config.html"
+    }
+  }
+}

@@ -228,6 +228,9 @@ a{color:inherit;}
   padding:4px 10px;border-radius:12px;border:1px solid var(--border);color:var(--text-dim);
 }
 .lh-chip.on{border-color:var(--green);color:var(--green);background:rgba(var(--green-rgb),0.08);}
+.rk-tg{cursor:pointer;font-family:var(--mono);font-size:0.7em;letter-spacing:0.5px;padding:4px 8px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text-dim);max-width:160px;}
+.rk-tg.on{border-color:var(--green);color:var(--green);}
+.rk-tg option{background:#1b1f27;color:#e6e6e6;}
 
 /* ---------- GENERADOR DE QSL ---------- */
 .qsl-layout{display:flex;gap:18px;flex-wrap:wrap;}
@@ -596,11 +599,6 @@ return {list:list,render:render,mount:mount,flag:flag}
       <button data-view="hotspot">Hotspot</button>
       <button data-view="lastheard">Last Heard</button>
       <!--DMRSHACK:NAV-->
-      <button data-view="ranking">Ranking</button>
-      <button data-view="brandmeister">BrandMeister</button>
-      <button data-view="protocolos">Protocolos</button>
-      <button data-view="guardia">Libro de guardia</button>
-      <button data-view="qsl">Generador QSL</button>
       <button data-view="config">Configuración</button>
     </nav>
     <div class="sidebar-footer">
@@ -718,8 +716,8 @@ return {list:list,render:render,mount:mount,flag:flag}
               <tbody id="qc-body"></tbody></table></div>
             <div class="qsl-field-row" style="margin-top:6px">
               <button class="qsl-btn" id="qc-mail">Buscar correos en QRZ</button>
-              <button class="qsl-btn primary" id="qc-gen">Generar QSL (ZIP)</button>
-              <button class="qsl-btn primary" id="qc-enviar" data-requiere-pieza="mail">Enviar por correo</button>
+              <button class="qsl-btn primary" id="qc-gen" data-requiere-pieza="qsl">Generar QSL (ZIP)</button>
+              <button class="qsl-btn primary" id="qc-enviar" data-requiere-pieza="mail qsl">Enviar por correo</button>
               <button class="qsl-btn" id="qc-adif">Exportar ADIF</button>
               <button class="qsl-btn danger" id="qc-vaciar">Vaciar cola</button>
             </div>
@@ -733,148 +731,10 @@ return {list:list,render:render,mount:mount,flag:flag}
         </div>
       </section>
 
-      <!-- RANKING -->
-      <section class="card span2" id="ranking" style="--accent:var(--green)">
-        <div class="card-head">
-          <span class="card-title">RANKING DE ACTIVIDAD</span>
-          <span class="card-meta" id="rk-meta">--</span>
-        </div>
-        <div class="card-body">
-          <div class="lh-filters">
-            <button class="lh-chip" data-rk-periodo="day">Día</button>
-            <button class="lh-chip" data-rk-periodo="week">Semana</button>
-            <button class="lh-chip" data-rk-periodo="month">Mes</button>
-            <button class="lh-chip" data-rk-periodo="year">Año</button>
-            <button class="lh-chip" data-rk-periodo="custom">Otro mes</button>
-            <span style="display:inline-block;width:14px"></span>
-            <button class="lh-chip" data-rk-modo="count">Transmisiones</button>
-            <button class="lh-chip" data-rk-modo="time">Tiempo hablado</button>
-            <span id="rk-custom" style="display:none;margin-left:6px;font-size:0.85em;white-space:nowrap">
-              <input type="month" id="rk-mes" title="Mes a consultar">
-              día <input type="number" id="rk-d1" min="1" max="31" placeholder="1" style="width:52px" title="Desde el día (vacío = desde el 1)">
-              al <input type="number" id="rk-d2" min="1" max="31" placeholder="fin" style="width:52px" title="Hasta el día (vacío = fin de mes)">
-              <button class="lh-chip" id="rk-todo-mes">Todo el mes</button>
-            </span>
-          </div>
-          <div style="max-height:300px;overflow-y:auto;">
-            <table class="lh-table">
-              <thead><tr><th>#</th><th>Call</th><th>Nombre</th><th>País</th><th>PTT</th><th>Tiempo</th></tr></thead>
-              <tbody id="rk-body"><tr><td colspan="6" class="lh-empty">Cargando...</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
 
       <!-- RADIOID -->
       <!--DMRSHACK:CARDS-->
-      <section class="card span2" id="guardia" style="--accent:#2ec4b6">
-        <div class="card-head">
-          <span class="card-title">LIBRO DE GUARDIA</span>
-          <span class="card-meta" id="gd-meta">0 QSO</span>
-        </div>
-        <div class="card-body">
-          <div id="gd-opciones" class="qsl-config" style="flex:none;min-width:0;width:100%;margin-bottom:8px;">
-            <div id="gd-modo">
-              <div class="qsl-section-label">Usar el libro de guardia</div>
-              <div class="ap-seg" id="gd-seg">
-                <button type="button" data-m="tarjeta" class="on">En esta tarjeta</button>
-                <button type="button" data-m="pestana">Nueva pestaña</button>
-                <button type="button" data-m="ventana">Nueva ventana</button>
-              </div>
-            </div>
-            <div class="qsl-field-row">
-              <label>Buscar indicativo <input type="text" id="gd-q" placeholder="Ej: CE3" autocomplete="off"></label>
-              <label>Banda <select id="gd-fb"><option value="">Todas</option></select></label>
-              <label>Mostrar <select id="gd-n"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>
-            </div>
-          </div>
-          <div id="gd-aviso" class="lh-empty" style="display:none;"></div>
-          <div id="gd-cuerpo">
-            <div class="qsl-config" style="flex:none;min-width:0;width:100%;">
-              <div class="qsl-section-label" id="gd-tit">Nuevo contacto</div>
-              <div class="qsl-field-row">
-                <label>Indicativo <input type="text" id="gd-dx" placeholder="Ej: CE4XYZ" maxlength="14" autocomplete="off"></label>
-                <label>Fecha (UTC) <input type="date" id="gd-fecha"></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>Hora inicio (UTC)
-                  <span style="display:flex;gap:4px;"><input type="time" id="gd-ini" step="60" style="flex:1;min-width:0;"><button type="button" class="qsl-mini-btn" id="gd-ini-now">Ahora</button></span></label>
-                <label>Hora final (UTC)
-                  <span style="display:flex;gap:4px;"><input type="time" id="gd-fin" step="60" style="flex:1;min-width:0;"><button type="button" class="qsl-mini-btn" id="gd-fin-now">Ahora</button></span></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>Banda <select id="gd-band"><option value="">--</option></select></label>
-                <label>Frecuencia (MHz) <input type="text" id="gd-freq" inputmode="decimal" placeholder="Inicio de la banda"></label>
-                <label>Modo <select id="gd-mode"><option value="">--</option></select></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>RST enviado <input type="text" id="gd-rs" value="59" maxlength="4"></label>
-                <label>RST recibido <input type="text" id="gd-rr" value="59" maxlength="4"></label>
-                <label>Potencia (W) <input type="text" id="gd-pwr" inputmode="decimal" maxlength="6" placeholder="Ej: 5"></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>WhatsApp del colega (opcional) <input type="text" id="gd-tel" inputmode="tel" placeholder="+56999998888" maxlength="16" autocomplete="off"></label>
-              </div>
-              <label style="font-size:0.78em;color:var(--text-dim);display:flex;flex-direction:column;gap:3px;">
-                <span style="display:flex;justify-content:space-between;"><span>Comentarios</span><span id="gd-cnt">0/150</span></span>
-                <textarea id="gd-com" maxlength="150" rows="3" style="resize:vertical;"></textarea>
-              </label>
-              <div class="qsl-field-row" style="align-items:center;">
-                <button type="button" class="qsl-btn primary" id="gd-add">Registrar QSO</button>
-                <button type="button" class="qsl-btn" id="gd-cancel" style="display:none;">Cancelar edición</button>
-                <button type="button" class="qsl-btn" id="gd-limpiar">Limpiar</button>
-                <button type="button" class="qsl-btn" id="gd-ir-qsl">Ir al Generador QSL</button>
-                <span class="qsl-hint" id="gd-msg"></span>
-              </div>
-              <div class="qsl-hint">Hora inicio y fecha se completan al escribir el indicativo; si dejas vacía la hora final, se usa la hora UTC al registrar. Los QSO quedan en el registro del Generador QSL.</div>
-            </div>
-            <div style="overflow-x:auto;margin-top:10px;">
-              <table class="lh-table">
-                <thead><tr><th>Fecha</th><th>Indicativo</th><th>UTC</th><th>Banda / Frec.</th><th>Modo</th><th>RST</th><th>W</th><th>Comentarios</th><th></th></tr></thead>
-                <tbody id="gd-body"><tr><td colspan="9" class="lh-empty">Sin QSOs registrados</td></tr></tbody>
-              </table>
-            </div>
-            <div class="qsl-hint" id="gd-pie" style="margin-top:4px;"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="card" id="radioid" style="--accent:var(--green)">
-        <div class="card-head">
-          <span class="card-title">RADIOID</span>
-          <button type="button" id="rid-bus-btn" title="Buscar un colega por indicativo o ID RadioID" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.75em">⚙ Opciones</button>
-          <span class="card-meta" id="rid-estado">Clic en un indicativo</span>
-        </div>
-        <div class="card-body">
-          <div id="rid-bus" style="display:none;margin-bottom:8px;font-size:0.9em"><!-- RIDBUSCA -->
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-              <select id="rid-bus-tipo" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 6px"><option value="call">Indicativo</option><option value="id">ID RadioID</option></select>
-              <input type="text" id="rid-bus-q" placeholder="Ej: CA3PVF" autocomplete="off" style="flex:1;min-width:90px;background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px">
-              <button type="button" id="rid-bus-go" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer">Buscar</button>
-              <button type="button" id="rid-bus-x" title="Cerrar búsqueda y volver al QSO en vivo" style="background:var(--panel-alt);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px;cursor:pointer">✕</button>
-            </div>
-            <div id="rid-bus-msg" style="opacity:.8;margin-top:4px"></div>
-          </div>
-          <div id="rid-lcdbox" style="background:linear-gradient(180deg,#1d4f9c,#0f2f66);border-radius:10px;padding:12px 14px;color:#fff;line-height:1.5;margin-bottom:8px">
-            <div style="font-weight:700"><span id="rid-id">--</span> &lt;- <span id="rid-call" style="color:#ff9a1f">--</span></div>
-            <div style="font-weight:700" id="rid-name">--</div>
-            <div id="rid-city"></div>
-            <div id="rid-state"></div>
-            <div id="rid-country"></div>
-          </div>
-          <div class="stat-row"><span class="stat-label">Último en red</span><span class="stat-value" id="rid-last">--</span></div>
-          <div class="stat-row"><span class="stat-label">TG / Master</span><span class="stat-value" id="rid-tg">--</span></div>
-          <label style="font-size:0.85em;display:block;margin-top:6px"><input type="checkbox" id="rid-auto" checked> Seguir QSO activo</label>
-          <div id="rid-extra" style="display:none;margin-top:8px;font-size:0.88em;border-top:1px solid var(--border);padding-top:8px;">
-            <div id="rid-ids"></div>
-            <div id="rid-hist"></div>
-            <div id="rid-aprs"></div>
-            <div id="rid-geo"></div>
-            <div id="rid-links"></div>
-          </div>
-        </div>
-      </section>
 
       <!-- PANTALLA HOTSPOT (estilo Nextion) -->
       <section class="card" id="hsnx" style="--accent:#4d7cff">
@@ -898,151 +758,7 @@ return {list:list,render:render,mount:mount,flag:flag}
         </div>
       </section>
 
-      <!-- BRANDMEISTER -->
-      <section class="card span2" id="brandmeister" style="--accent:var(--amber)">
-        <div class="card-head">
-          <span class="card-title">BRANDMEISTER</span>
-          <span class="card-meta">TG activo</span>
-        </div>
-        <div class="card-body">
-          <div class="stat-row"><span class="stat-label">TG actual</span><span class="stat-value" id="bm-tg">--</span></div>
-          <div class="stat-row"><span class="stat-label">Último</span><span class="stat-value" id="bm-ultimo">--</span></div>
-          <div style="height:6px"></div>
-          <div class="card-meta" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">TGs seguidos
-            <button type="button" class="lh-chip" id="bm-seg-cfg" title="Elegir los TGs seguidos (los mismos de Configuración → BrandMeister)">⚙ TGs</button></div>
-          <div id="bm-seg-form" style="display:none;margin-bottom:6px;">
-            <input type="text" id="bm-seg-tgs" placeholder="TGs separados por coma (máx. 10)" style="width:65%">
-            <button type="button" class="lh-chip" id="bm-seg-ok">Guardar</button> <span id="bm-seg-msg" style="opacity:.8"></span>
-          </div>
-          <div id="bm-tgs-seguidos"><div class="empty-state">Cargando...</div></div>
-          <div style="height:6px"></div>
-          <div class="card-meta" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">Actividad reciente
-            <button type="button" class="lh-chip" id="bm-act-cfg" title="Elegir los TGs cuya actividad se muestra abajo">⚙ Vigilar</button></div>
-          <div id="bm-act-form" style="display:none;margin-bottom:6px;">
-            <input type="text" id="bm-act-tgs" placeholder="TGs separados por coma (máx. 5)" style="width:65%">
-            <button type="button" class="lh-chip" id="bm-act-ok">Guardar</button> <span id="bm-act-msg" style="opacity:.8"></span>
-          </div>
-          <div id="bm-act-lista"><div class="empty-state">Sin TGs elegidos (pulsa ⚙ Vigilar)</div></div>
-          <div id="bm-tgs-inactivos" style="display:none"></div>
-        </div>
-      </section>
-
-      <!-- PROTOCOLOS -->
-      <section class="card span2" id="protocolos" style="--accent:var(--green)">
-        <div class="card-head">
-          <span class="card-title">PROTOCOLOS MMDVM</span>
-          <span class="card-meta">Estado por red</span>
-        </div>
-        <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px;">
-          <div>
-            <div class="card-meta" style="margin-bottom:4px;">Redes DMR</div>
-            <div id="proto-dmr"><div class="empty-state">Cargando...</div></div>
-            <div class="card-meta" style="margin:10px 0 4px;">DMR ↔ otros modos</div>
-            <div id="proto-dmr-cross"><div class="empty-state">Cargando...</div></div>
-          </div>
-          <div>
-            <div class="card-meta" style="margin-bottom:4px;">Otros modos</div>
-            <div id="proto-otros"><div class="empty-state">Cargando...</div></div>
-            <div class="card-meta" style="margin:10px 0 4px;">YSF ↔ otros modos</div>
-            <div id="proto-ysf-cross"><div class="empty-state">Cargando...</div></div>
-          </div>
-        </div>
-      </section>
-
       <!-- GENERADOR DE QSL -->
-      <section class="card span2" id="qsl" style="--accent:var(--amber)">
-        <div class="card-head">
-          <span class="card-title">GENERADOR DE QSL</span>
-          <span class="card-meta" id="qsl-count-meta">0 QSOs</span>
-        </div>
-        <div class="card-body">
-          <div class="qsl-layout">
-            <div class="qsl-config">
-              <div class="qsl-section-label">Diseño de la QSL</div>
-              <div class="qsl-field-row">
-                <label>Color del texto <input type="color" id="qsl-color-text"></label>
-                <label>Color del cuadro <input type="color" id="qsl-color-box"></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>Color letras de título <input type="color" id="qsl-color-title"></label>
-                <label>Fondo del cuadro <input type="color" id="qsl-color-boxbg"></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>Transparencia del fondo del cuadro (0% = sólido)
-                  <span style="display:flex;align-items:center;gap:8px"><input type="range" id="qsl-box-transp" min="0" max="100" step="5" style="flex:1"><span id="qsl-box-transp-val" style="min-width:3em;text-align:right">0%</span></span></label>
-              </div>
-              <label class="qsl-checkbox"><input type="checkbox" id="qsl-show-comments" checked> Mostrar comentarios en la QSL</label>
-              <label style="font-size:0.78em;color:var(--text-dim);">Imagen de fondo (recomendado 1920x1080)
-                <input type="file" id="qsl-bg-input" accept="image/*" style="margin-top:4px;">
-              </label>
-              <div class="qsl-field-row">
-                <button class="qsl-btn" id="qsl-reset-pos">Restablecer posición del cuadro</button>
-                <button class="qsl-btn" id="qsl-clear-bg">Quitar imagen de fondo</button>
-              </div>
-
-              <div class="qsl-section-label" style="margin-top:10px;">Registro de contacto</div>
-              <div class="qsl-field-row">
-                <label>Indicativo operador <input type="text" id="qsl-op-call" value="@@CALL@@"></label>
-                <label>Indicativo del colega <input type="text" id="qsl-dx-call" placeholder="Ej: CE4XYZ"></label>
-              </div>
-              <label class="qsl-checkbox"><input type="checkbox" id="qsl-auto-utc" checked> Fecha/hora UTC automática (al agregar)</label>
-              <div class="qsl-field-row" id="qsl-manual-datetime" style="display:none;">
-                <label>Fecha (UTC) <input type="date" id="qsl-date"></label>
-                <label>Hora (UTC) <input type="time" id="qsl-time"></label>
-              </div>
-              <div class="qsl-field-row">
-                <label>Frecuencia (MHz) <input type="text" id="qsl-freq" placeholder="146.520"></label>
-                <label>Banda
-                  <select id="qsl-band">
-                    <option value="">--</option>
-                    <option>160m</option><option>80m</option><option>40m</option><option>30m</option><option>20m</option>
-                    <option>17m</option><option>15m</option><option>12m</option><option>10m</option>
-                    <option>6m</option><option>2m</option><option>70cm</option>
-                  </select>
-                </label>
-              </div>
-              <div class="qsl-field-row">
-                <label>Modo
-                  <select id="qsl-mode">
-                    <option value="">--</option>
-                    <option>SSB</option><option>USB</option><option>CW</option><option>FM</option><option>AM</option><option>LSB</option><option>FT8</option><option>FT4</option><option>RTTY</option><option>PSK31</option>
-                    <option>DV</option><option>DMR</option><option>PKT</option><option>C4FM</option>
-                    <option>VOI</option><option>SSTV</option>
-                  </select>
-                </label>
-                <label>RST enviado <input type="text" id="qsl-rst-s" placeholder="59"></label>
-                <label>RST recibido <input type="text" id="qsl-rst-r" placeholder="59"></label>
-              </div>
-              <label style="font-size:0.78em;color:var(--text-dim);">Comentarios (reemplaza el texto de agradecimiento)
-                <textarea id="qsl-comments" rows="2" placeholder="Gracias por el contacto — 73!" style="margin-top:4px;"></textarea>
-              </label>
-              <div class="qsl-field-row">
-                <button class="qsl-btn primary" id="qsl-add">Agregar QSO y generar QSL</button>
-                <button class="qsl-btn" id="qsl-clear-form">Limpiar formulario</button>
-              </div>
-            </div>
-
-            <div class="qsl-preview">
-              <canvas id="qsl-canvas" width="960" height="540"></canvas>
-              <div class="qsl-hint">Vista previa — arrastra el cuadro de datos para reubicarlo</div>
-            </div>
-          </div>
-
-          <div class="qsl-section-label" style="margin-top:16px;">QSOs registrados (<span id="qsl-count">0</span>)</div>
-          <div class="qsl-field-row">
-            <label style="flex:1;">Importar ADIF <input type="file" id="qsl-adif-input" accept=".adi,.adif,.txt" style="margin-top:4px;"></label>
-            <button class="qsl-btn" id="qsl-download-all">Descargar QSLs</button>
-            <button class="qsl-btn" id="qsl-download-adif">Descargar ADIF</button>
-            <button class="qsl-btn danger" id="qsl-clear-log">Borrar QSOs cargados</button>
-          </div>
-          <div style="max-height:260px;overflow-y:auto;margin-top:8px;">
-            <table class="lh-table">
-              <thead><tr><th>Fecha/Hora</th><th>Operador</th><th>Colega</th><th>Modo</th><th>Banda</th><th>Freq</th><th>RST S/R</th><th>Acciones</th></tr></thead>
-              <tbody id="qsl-body"><tr><td colspan="8" class="lh-empty">Sin QSOs registrados</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
       <!-- CONFIGURACIÓN -->
 
@@ -1056,10 +772,6 @@ return {list:list,render:render,mount:mount,flag:flag}
             <button class="cfg-tab" data-cfg="sistema">Sistema</button>
             <button class="cfg-tab" data-cfg="hotspot">Hotspot</button>
             <button class="cfg-tab" data-cfg="lastheard">Last Heard</button>
-            <button class="cfg-tab" data-cfg="radioid">RadioID</button>
-            <button class="cfg-tab" data-cfg="brandmeister">BrandMeister</button>
-            <button class="cfg-tab" data-cfg="protocolos">Protocolos</button>
-            <button class="cfg-tab" data-cfg="qsl">Generador QSL</button>
             <button class="cfg-tab" data-cfg="qrz">QRZ.com</button>
             <button class="cfg-tab" data-cfg="tarjetas">Tarjetas</button>
             <!--DMRSHACK:CFGTABS-->
@@ -1275,32 +987,6 @@ return {list:list,render:render,mount:mount,flag:flag}
           <div class="cfg-panel" id="cfg-panel-lastheard">
             <div class="cfg-placeholder">Aún sin opciones configurables para Last Heard.</div>
           </div>
-          <div class="cfg-panel" id="cfg-panel-radioid">
-            <div class="cfg-box"><div class="cfg-box-title">Tarjeta RadioID</div>
-              <label>Segundos antes de ocultar la información (0 = no ocultar) <input type="number" min="0" id="rid-cfg-timeout" style="width:80px"></label></div>
-              <div style="margin:8px 0 4px;font-size:0.9em"><label style="display:block"><input type="checkbox" id="rid-lcd"> Efecto LCD en la ficha (pantalla de segmentos)</label></div>
-              <div style="margin-top:8px;font-size:0.9em"><b>Información a mostrar en la ficha</b>
-                <label style="display:block"><input type="checkbox" id="rid-op-ids"> Otros IDs y observaciones</label>
-                <label style="display:block"><input type="checkbox" id="rid-op-hist"> Historial de transmisiones escuchadas</label>
-                <label style="display:block"><input type="checkbox" id="rid-op-qsl"> QSOs contigo, cola QSL y botón «Agregar a cola QSL»</label>
-                <label style="display:block"><input type="checkbox" id="rid-op-aprs"> Visto en APRS</label>
-                <label style="display:block"><input type="checkbox" id="rid-op-geo"> Ubicación aprox.: distancia, rumbo, hora local y locator (consulta Open-Meteo)</label>
-                <label style="display:block"><input type="checkbox" id="rid-op-links"> Enlaces (QRZ, HamQTH, aprs.fi, RadioID)</label>
-                <div style="opacity:.7">Los cambios se aplican en la próxima consulta.</div>
-              </div>
-          </div>
-          <div class="cfg-panel" id="cfg-panel-brandmeister">
-            <div class="cfg-box"><div class="cfg-box-title">TGs a monitorear (máx. 10)</div>
-              <label>TGs separados por coma <input type="text" id="bm-cfg-tgs" placeholder="730,730911,8730444,97911"></label>
-              <button id="bm-cfg-guardar">Guardar</button>
-              <div class="cfg-status" id="bm-cfg-status"></div></div>
-          </div>
-          <div class="cfg-panel" id="cfg-panel-protocolos">
-            <div class="cfg-placeholder">Aún sin opciones configurables para Protocolos.</div>
-          </div>
-          <div class="cfg-panel" id="cfg-panel-qsl">
-            <div class="cfg-placeholder">Aún sin opciones configurables para Generador QSL.</div>
-          </div>
         </div>
       </section>
 
@@ -1411,13 +1097,6 @@ const EP = {
   lastheard:   'http://' + location.hostname + ':5011/api/lastheard',
   aprs:        'http://' + location.hostname + ':5014/api/aprs',
   ranking:     'http://' + location.hostname + ':5011/api/ranking',
-  bmContactos: 'http://' + location.hostname + ':5007/contactos',
-  bmTgActivo:  'http://' + location.hostname + ':5007/tg-activo',
-  bmTgs:       'http://' + location.hostname + ':5007/tgs',
-  bmInactivos: 'http://' + location.hostname + ':5007/inactivos',
-  bmTgsDetalle:'http://' + location.hostname + ':5007/tgs-detalle',
-  bmConfig:    'http://' + location.hostname + ':5007/config-tgs',
-  protocols:   'http://' + location.hostname + ':5009/api/protocols',
   radioid:     'http://' + location.hostname + ':5012/api/radioid',
   activeQso:   'http://' + location.hostname + ':5009/api/active-qso',
 };
@@ -2275,7 +1954,7 @@ function qcAdifModo(m){
 }
 document.getElementById('qc-adif').addEventListener('click', () => {
   if(!qcCola.length){ qcMsg('La cola está vacía'); return; }
-  const op = (document.getElementById('qsl-op-call').value || '@@CALL@@').trim().toUpperCase();
+  const op = ((document.getElementById('qsl-op-call') || {}).value || '@@CALL@@').trim().toUpperCase();
   let out = 'Cola QSL pcbox\n<ADIF_VER:5>3.1.4 <PROGRAMID:5>pcbox <EOH>\n\n';
   qcCola.slice().reverse().forEach(q => {
     const m = String(q.time_utc || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
@@ -2483,207 +2162,7 @@ var lhCount = Math.min(50, Math.max(5, parseInt(localStorage.getItem('pcbox-lh-c
   });
 })();
 
-/* ---------- RANKING DE ACTIVIDAD ---------- */
-let rkPeriodo = localStorage.getItem('pcbox-rk-periodo') || 'day';
-let rkModo = localStorage.getItem('pcbox-rk-modo') || 'count';
-function rkTiempo(seg){
-  seg = Math.round(seg || 0);
-  const h = Math.floor(seg/3600), m = Math.floor((seg%3600)/60), s = seg%60;
-  return h ? h+'h '+m+'m' : (m ? m+'m '+s+'s' : s+'s');
-}
-function rkMarcar(){
-  document.querySelectorAll('[data-rk-periodo]').forEach(b => b.classList.toggle('on', b.dataset.rkPeriodo === rkPeriodo));
-  document.querySelectorAll('[data-rk-modo]').forEach(b => b.classList.toggle('on', b.dataset.rkModo === rkModo));
-  const rc = document.getElementById('rk-custom');
-  if(rc) rc.style.display = (rkPeriodo === 'custom') ? 'inline' : 'none';
-}
-document.querySelectorAll('[data-rk-periodo]').forEach(b => b.addEventListener('click', () => {
-  rkPeriodo = b.dataset.rkPeriodo;
-  localStorage.setItem('pcbox-rk-periodo', rkPeriodo);
-  rkMarcar(); cargarRanking();
-}));
-document.querySelectorAll('[data-rk-modo]').forEach(b => b.addEventListener('click', () => {
-  rkModo = b.dataset.rkModo;
-  localStorage.setItem('pcbox-rk-modo', rkModo);
-  rkMarcar(); cargarRanking();
-}));
-function rkMesActual(){ const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0'); }
-let rkMes = localStorage.getItem('pcbox-rk-mes') || '';
-let rkD1 = localStorage.getItem('pcbox-rk-d1') || '';
-let rkD2 = localStorage.getItem('pcbox-rk-d2') || '';
-if(!/^\d{4}-\d{2}$/.test(rkMes)) rkMes = rkMesActual();
-(function(){
-  const m = document.getElementById('rk-mes'), a = document.getElementById('rk-d1'),
-        b = document.getElementById('rk-d2'), t = document.getElementById('rk-todo-mes');
-  if(!m || !a || !b || !t) return;
-  m.value = rkMes; m.max = rkMesActual(); a.value = rkD1; b.value = rkD2;
-  const cambio = () => {
-    if(/^\d{4}-\d{2}$/.test(m.value)) rkMes = m.value;
-    rkD1 = a.value; rkD2 = b.value;
-    localStorage.setItem('pcbox-rk-mes', rkMes);
-    localStorage.setItem('pcbox-rk-d1', rkD1);
-    localStorage.setItem('pcbox-rk-d2', rkD2);
-    cargarRanking();
-  };
-  m.addEventListener('change', cambio);
-  a.addEventListener('change', cambio);
-  b.addEventListener('change', cambio);
-  t.addEventListener('click', () => { a.value = ''; b.value = ''; cambio(); });
-})();
-function rkRango(){
-  const y = +rkMes.slice(0,4), mo = +rkMes.slice(5,7), ult = new Date(y, mo, 0).getDate();
-  const cl = (v, def) => { const n = parseInt(v, 10); return isNaN(n) ? def : Math.min(ult, Math.max(1, n)); };
-  return [cl(rkD1, 1), cl(rkD2, ult), ult];
-}
-function rkExtra(){
-  if(rkPeriodo !== 'custom') return '';
-  const r = rkRango(), p = x => String(x).padStart(2,'0');
-  return '&from=' + rkMes + '-' + p(r[0]) + '&to=' + rkMes + '-' + p(r[1]);
-}
-function rkEtiqueta(){
-  const r = rkRango();
-  let t = new Date(+rkMes.slice(0,4), +rkMes.slice(5,7) - 1, 1).toLocaleDateString('es-CL', {month:'long', year:'numeric'});
-  if(r[0] !== 1 || r[1] !== r[2]) t += ' (días ' + Math.min(r[0], r[1]) + '–' + Math.max(r[0], r[1]) + ')';
-  return t;
-}
-async function cargarRanking(){
-  const body = document.getElementById('rk-body');
-  const meta = document.getElementById('rk-meta');
-  try{
-    const min = (typeof lhMinDur !== 'undefined') ? lhMinDur : 0;
-    const d = await getJSON(EP.ranking + '?period=' + rkPeriodo + '&by=' + rkModo + '&min=' + min + '&limit=15' + rkExtra());
-    const rows = d.ranking || [];
-    body.innerHTML = rows.length ? rows.map((r, i) =>
-      '<tr><td>' + (i+1) + '</td><td class="lh-call">' + r.callsign + '</td><td>' + (r.name||'') +
-      '</td><td>' + (r.country||'') + '</td><td>' + r.ptt + '</td><td>' + rkTiempo(r.segundos) + '</td></tr>'
-    ).join('') : '<tr><td colspan="6" class="lh-empty">Sin registros en este período</td></tr>';
-    let t = d.total + ' PTT';
-    if(rkPeriodo === 'custom'){
-      t = rkEtiqueta() + ' · ' + t;
-      if(d.primer_registro && d.desde_utc && d.primer_registro > d.desde_utc){
-        const f = new Date(d.primer_registro.replace(' ', 'T') + 'Z');
-        if(!isNaN(f)) t += ' · historial desde ' + f.toLocaleDateString('es-CL');
-      }
-    }else if(d.primer_registro){
-      const f = new Date(d.primer_registro.replace(' ', 'T') + 'Z');
-      if(!isNaN(f)) t += ' · desde ' + f.toLocaleDateString('es-CL');
-    }
-    if(min > 0) t += ' · mín. ' + min + 's';
-    meta.textContent = t;
-  }catch(e){
-    body.innerHTML = '<tr><td colspan="6" class="lh-empty">Sin datos</td></tr>';
-    meta.textContent = 'sin conexión';
-  }
-}
-rkMarcar();
-cargarRanking();
-setInterval(() => { if(!document.hidden && !cerrada('ranking')) cargarRanking(); }, 60000);
 
-
-/* ---------- BRANDMEISTER ---------- */
-async function cargarBrandMeister(){
-  try{
-    const d = await getJSON(EP.bmTgActivo);
-    document.getElementById('bm-tg').textContent = d.tg ?? '--';
-    document.getElementById('bm-ultimo').textContent = d.eventos?.[0]?.callsign ?? '--';
-  }catch(e){}
-
-  try{
-    const d = await getJSON(EP.bmTgsDetalle);
-    const cont = document.getElementById('bm-tgs-seguidos');
-    const arr = Array.isArray(d) ? d : [];
-    cont.innerHTML = arr.length ? `<table style="width:100%;font-size:0.85em;border-collapse:collapse"><thead><tr style="text-align:left"><th>TG</th><th>Protocolo</th><th>Nombre TG</th><th>Último</th></tr></thead><tbody>${arr.map(t => `<tr><td>${t.tg}</td><td title="${t.red||''}">${t.protocolo||'—'}${t.habilitada===false?' (off)':''}</td><td>${t.nombre||'—'}</td><td class="lh-call">${t.ultimo||'—'}</td></tr>`).join('')}</tbody></table>` : '<div class="empty-state">Sin TGs seguidos</div>';
-  }catch(e){
-    document.getElementById('bm-tgs-seguidos').innerHTML = '<div class="empty-state">Sin datos</div>';
-  }
-
-  try{
-    const d = await getJSON(EP.bmInactivos);
-    const cont = document.getElementById('bm-tgs-inactivos');
-    const arr = Array.isArray(d) ? d : [];
-    cont.innerHTML = arr.length ? arr.map(tg => `
-      <div class="list-row">
-        <span class="list-name">TG ${tg.tg}</span>
-        <span class="list-status">${tg.silencio_min ?? '?'} min</span>
-      </div>`).join('') : '<div class="empty-state">Todos activos</div>';
-  }catch(e){
-    document.getElementById('bm-tgs-inactivos').innerHTML = '<div class="empty-state">Sin datos</div>';
-  }
-}
-
-/* ---------- PROTOCOLOS (listas dinámicas) ---------- */
-// Mapeo de patrones en el nombre de red -> tipo de protocolo DMR conocido.
-// Extensible: si agregas una red nueva con un nombre que no matchea ninguno,
-// se muestra el nombre crudo tal cual (no se pierde información).
-const DMR_TIPOS = [
-  {test: n => /ADN/i.test(n),                    label: 'ADN Systems'},
-  {test: n => /^BM[_-]|BRANDMEISTER/i.test(n),   label: 'DMR BM'},
-  {test: n => /HBLINK|HB[_-]/i.test(n),          label: 'HBLink'},
-  {test: n => /DMR\+|PLUS/i.test(n),             label: 'DMR+'},
-  {test: n => /FREEDMR|^FD[_-](?!ADN)/i.test(n), label: 'FreeDMR'},
-];
-function tipoYMasterDeRed(nombre){
-  const n = nombre || '';
-  const tipo = (DMR_TIPOS.find(t => t.test(n)) || {}).label || n;
-  const masterMatch = n.match(/(\d{4,5})/);
-  const master = masterMatch ? masterMatch[1] : null;
-  return master ? `${tipo} - ${master}` : tipo;
-}
-
-async function cargarProtocolos(){
-  try{
-    const d = await getJSON(EP.protocols);
-
-    const dmrCont = document.getElementById('proto-dmr');
-    const redes = d.dmr_networks || [];
-    dmrCont.innerHTML = redes.length ? redes.map(r => `
-      <div class="list-row">
-        <span class="list-name">${tipoYMasterDeRed(r.name || r.network)}</span>
-        <span class="list-status">${ledHtml(r.status)}</span>
-      </div>`).join('') : '<div class="empty-state">Sin redes configuradas</div>';
-
-    const otros = [
-      {name:'D-Star', status: d.dstar?.status},
-      {name:'YSF / FCS', status: d.ysf?.status},
-      {name:'P25', status: d.p25?.status},
-      {name:'NXDN', status: d.nxdn?.status},
-    ];
-    document.getElementById('proto-otros').innerHTML = otros.map(o => `
-      <div class="list-row">
-        <span class="list-name">${o.name}</span>
-        <span class="list-status">${ledHtml(o.status)}</span>
-      </div>`).join('');
-
-    // Modos cruzados — campos aún no confirmados en el backend
-    // (protocols_status.py); mientras no existan, ledHtml() los
-    // muestra en ⚪ (off) sin romper nada.
-    const dmrCross = [
-      {name:'DMR2YSF',  status: d.dmr2ysf?.status},
-      {name:'DMR2NXDN', status: d.dmr2nxdn?.status},
-    ];
-    document.getElementById('proto-dmr-cross').innerHTML = dmrCross.map(o => `
-      <div class="list-row">
-        <span class="list-name">${o.name}</span>
-        <span class="list-status">${ledHtml(o.status)}</span>
-      </div>`).join('');
-
-    const ysfCross = [
-      {name:'YSF2DMR',  status: d.ysf2dmr?.status},
-      {name:'YSF2NXDN', status: d.ysf2nxdn?.status},
-      {name:'YSF2P25',  status: d.ysf2p25?.status},
-    ];
-    document.getElementById('proto-ysf-cross').innerHTML = ysfCross.map(o => `
-      <div class="list-row">
-        <span class="list-name">${o.name}</span>
-        <span class="list-status">${ledHtml(o.status)}</span>
-      </div>`).join('');
-  }catch(e){
-    document.getElementById('proto-dmr').innerHTML = '<div class="empty-state">Sin datos</div>';
-    document.getElementById('proto-otros').innerHTML = '<div class="empty-state">Sin datos</div>';
-    document.getElementById('proto-dmr-cross').innerHTML = '<div class="empty-state">Sin datos</div>';
-    document.getElementById('proto-ysf-cross').innerHTML = '<div class="empty-state">Sin datos</div>';
-  }
-}
 
 /* ---------- QSO'S ACTIVOS ---------- */
 // El backend (protocols_status.py, /api/active-qso) entrega "inicio" con
@@ -2699,6 +2178,11 @@ function horaDeInicio(inicioRaw){
 }
 async function cargarQsoActivos(){
   const cont = document.getElementById('lh-qso-live');
+  if(window.DMRS_PIEZAS && !window.DMRS_PIEZAS.protocolos){   // sin la pieza Protocolos no hay servicio de QSO activos
+    window.QSO_ACTIVOS = [];
+    if(cont){ cont.classList.add('idle'); cont.textContent = 'SIN QSO ACTIVO'; }
+    return;
+  }
   try{
     const d = await getJSON(EP.activeQso);
     const activos = d.activos || [];
@@ -2725,8 +2209,8 @@ function cargarTodo(){
   cargarSistema();
   cargarHotspot();
   cargarLastHeard();
-  cargarBrandMeister();
-  cargarProtocolos();
+  if(typeof cargarBrandMeister === 'function') cargarBrandMeister();
+  if(typeof cargarProtocolos === 'function') cargarProtocolos();
   cargarQsoActivos();
   cargarHsNx();
 }
@@ -2737,8 +2221,8 @@ const INTERVALOS = {
   sistema:      {seg: 10, nombre: 'Sistema',     fn: () => cargarSistema()},
   hotspot:      {seg: 10, nombre: 'Hotspot WPSD',      fn: () => cargarHotspot()},
   lastheard:    {seg: 2,  nombre: 'Last Heard',        fn: () => cargarLastHeard()},
-  brandmeister: {seg: 5,  nombre: 'BrandMeister',      fn: () => cargarBrandMeister()},
-  protocolos:   {seg: 10, nombre: 'Protocolos MMDVM',  fn: () => cargarProtocolos()},
+  brandmeister: {seg: 5,  nombre: 'BrandMeister',      fn: () => { if(typeof cargarBrandMeister === 'function') cargarBrandMeister(); }},
+  protocolos:   {seg: 10, nombre: 'Protocolos MMDVM',  fn: () => { if(typeof cargarProtocolos === 'function') cargarProtocolos(); }},
   qso:          {seg: 1,  nombre: 'QSO activos',       fn: () => cargarQsoActivos()},
   hsnx:         {seg: 10, nombre: 'Pantalla hotspot',   fn: () => cargarHsNx()}
 };
@@ -2755,501 +2239,6 @@ Object.keys(INTERVALOS).forEach(k => {
 });
 document.addEventListener('visibilitychange', () => { if(!document.hidden) cargarTodo(); });
 
-/* ============================================================
-   GENERADOR DE QSL
-   Inspirado en https://qsl.net/ce4jwi/QSO_logger.html: diseño de
-   QSL personalizable (colores + imagen de fondo opcional + cuadro
-   de datos arrastrable), registro de contactos con generación de
-   imagen PNG por QSO, import/export ADIF. Todo local (localStorage),
-   sin backend — cada QSO se descarga como imagen al agregarlo.
-   ============================================================ */
-const QSL_LS = { design: 'pcbox-qsl-design', bg: 'pcbox-qsl-bg', qsos: 'pcbox-qsl-qsos' };
-const qslDefaults = {
-  colorText:'#566573', colorBox:'#154360', colorTitle:'#ffffff', colorBoxBg:'#ffffff', boxTransp:0,
-  showComments:true, boxX:15, boxY:420, boxW:380, estilo:2,
-};
-let qslDesign = Object.assign({}, qslDefaults, JSON.parse(localStorage.getItem(QSL_LS.design) || 'null') || {});
-if(qslDesign.estilo !== 2){
-  qslDesign.estilo = 2;
-  qslDesign.colorText = qslDefaults.colorText; qslDesign.colorBox = qslDefaults.colorBox;
-  qslDesign.colorTitle = qslDefaults.colorTitle; qslDesign.colorBoxBg = qslDefaults.colorBoxBg;
-  localStorage.setItem(QSL_LS.design, JSON.stringify(qslDesign));
-}
-let qslBgImage = null;
-let qslQsos = JSON.parse(localStorage.getItem(QSL_LS.qsos) || '[]');
-let qslEditIndex = null;
-
-function qslSaveDesign(){ localStorage.setItem(QSL_LS.design, JSON.stringify(qslDesign)); }
-function qslSaveQsos(){
-  qslQsos.forEach(q => { if(q && !q.uid) q.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); });
-  localStorage.setItem(QSL_LS.qsos, JSON.stringify(qslQsos));
-}
-
-(function qslLoadSavedBg(){
-  const saved = localStorage.getItem(QSL_LS.bg);
-  if(saved){
-    const img = new Image();
-    img.onload = () => { qslBgImage = img; qslRenderCanvas(); };
-    img.src = saved;
-  }
-})();
-
-const qslColorText = document.getElementById('qsl-color-text');
-const qslColorBox = document.getElementById('qsl-color-box');
-const qslColorTitle = document.getElementById('qsl-color-title');
-const qslColorBoxBg = document.getElementById('qsl-color-boxbg');
-const qslShowComments = document.getElementById('qsl-show-comments');
-qslColorText.value = qslDesign.colorText;
-qslColorBox.value = qslDesign.colorBox;
-qslColorTitle.value = qslDesign.colorTitle;
-qslColorBoxBg.value = qslDesign.colorBoxBg;
-qslShowComments.checked = qslDesign.showComments;
-const qslBoxTransp = document.getElementById('qsl-box-transp');
-const qslBoxTranspVal = document.getElementById('qsl-box-transp-val');
-qslBoxTransp.value = qslDesign.boxTransp || 0;
-qslBoxTranspVal.textContent = (qslDesign.boxTransp || 0) + '%';
-qslBoxTransp.addEventListener('input', () => {
-  qslDesign.boxTransp = parseInt(qslBoxTransp.value, 10) || 0;
-  qslBoxTranspVal.textContent = qslDesign.boxTransp + '%';
-  qslSaveDesign();
-  qslRenderCanvas();
-});
-
-[qslColorText, qslColorBox, qslColorTitle, qslColorBoxBg].forEach(inp => {
-  inp.addEventListener('input', () => {
-    qslDesign.colorText = qslColorText.value;
-    qslDesign.colorBox = qslColorBox.value;
-    qslDesign.colorTitle = qslColorTitle.value;
-    qslDesign.colorBoxBg = qslColorBoxBg.value;
-    qslSaveDesign();
-    qslRenderCanvas();
-  });
-});
-qslShowComments.addEventListener('change', () => {
-  qslDesign.showComments = qslShowComments.checked;
-  qslSaveDesign();
-  qslRenderCanvas();
-});
-
-document.getElementById('qsl-bg-input').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    const img = new Image();
-    img.onload = () => {
-      qslBgImage = img;
-      localStorage.setItem(QSL_LS.bg, ev.target.result);
-      qslRenderCanvas();
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-});
-document.getElementById('qsl-clear-bg').addEventListener('click', () => {
-  qslBgImage = null;
-  localStorage.removeItem(QSL_LS.bg);
-  document.getElementById('qsl-bg-input').value = '';
-  qslRenderCanvas();
-});
-document.getElementById('qsl-reset-pos').addEventListener('click', () => {
-  qslDesign.boxX = qslDefaults.boxX;
-  qslDesign.boxY = qslDefaults.boxY;
-  qslSaveDesign();
-  qslRenderCanvas();
-});
-
-const qslAutoUtc = document.getElementById('qsl-auto-utc');
-const qslManualDT = document.getElementById('qsl-manual-datetime');
-qslAutoUtc.addEventListener('change', () => {
-  qslManualDT.style.display = qslAutoUtc.checked ? 'none' : 'flex';
-});
-
-function qslCurrentFormData(){
-  let fechaHora;
-  if(qslAutoUtc.checked){
-    const now = new Date();
-    const p = n => String(n).padStart(2,'0');
-    fechaHora = `${now.getUTCFullYear()}-${p(now.getUTCMonth()+1)}-${p(now.getUTCDate())} ${p(now.getUTCHours())}:${p(now.getUTCMinutes())}`;
-  } else {
-    const d = document.getElementById('qsl-date').value;
-    const t = document.getElementById('qsl-time').value;
-    fechaHora = (d && t) ? `${d} ${t}` : '';
-  }
-  return {
-    fechaHora,
-    opCall: document.getElementById('qsl-op-call').value.trim().toUpperCase(),
-    dxCall: document.getElementById('qsl-dx-call').value.trim().toUpperCase(),
-    freq: document.getElementById('qsl-freq').value.trim(),
-    band: document.getElementById('qsl-band').value,
-    mode: document.getElementById('qsl-mode').value,
-    rstS: document.getElementById('qsl-rst-s').value.trim(),
-    rstR: document.getElementById('qsl-rst-r').value.trim(),
-    comments: document.getElementById('qsl-comments').value.trim(),
-  };
-}
-function qslPreviewData(){
-  const d = qslCurrentFormData();
-  if(d.dxCall) return d;
-  return {
-    fechaHora: d.fechaHora || '2026-09-23 20:00', opCall: d.opCall || '@@CALL@@', dxCall: 'CE4XYZ',
-    freq: d.freq || '146.520', band: d.band || '2m', mode: d.mode || 'FM',
-    rstS: d.rstS || '59', rstR: d.rstR || '59', comments: d.comments || 'Gracias por el contacto — 73!',
-  };
-}
-
-/* ---- Canvas: dibujo del QSL (reutilizable a cualquier resolución) ---- */
-const qslCanvas = document.getElementById('qsl-canvas');
-const qslCtx = qslCanvas.getContext('2d');
-
-function qslRR(ctx, x, y, w, h, r){
-  r = Math.min(r, w/2, h/2);
-  ctx.beginPath();
-  ctx.moveTo(x+r, y);
-  ctx.arcTo(x+w, y, x+w, y+h, r);
-  ctx.arcTo(x+w, y+h, x, y+h, r);
-  ctx.arcTo(x, y+h, x, y, r);
-  ctx.arcTo(x, y, x+w, y, r);
-  ctx.closePath();
-}
-function qslFmtFecha(fh){
-  const m = String(fh || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/);
-  return m ? [m[3] + '-' + m[2] + '-' + m[1], m[4] || ''] : [String(fh || ''), ''];
-}
-function qslDrawCard(ctx, w, h, data, design){
-  ctx.clearRect(0,0,w,h);
-  if(qslBgImage){
-    ctx.drawImage(qslBgImage, 0, 0, w, h);
-  } else {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0,0,w,h);
-  }
-  const s = w / qslCanvas.width;
-  const X = design.boxX * s, Y = design.boxY * s, W = design.boxW * s;
-  const gap = 4*s, rad = 5*s, h1 = 28*s, hH = 22*s, hV = 24*s, hC = 26*s;
-  const alpha = 1 - Math.min(100, Math.max(0, Number(design.boxTransp) || 0)) / 100;
-  const fnt = (px, bold) => (bold ? 'bold ' : '') + Math.round(px*s) + 'px sans-serif';
-  const fit = (t, mw) => {
-    t = String(t == null ? '' : t);
-    if(ctx.measureText(t).width <= mw) return t;
-    while(t.length > 1 && ctx.measureText(t + '…').width > mw) t = t.slice(0, -1);
-    return t + '…';
-  };
-  const [fecha, hora] = qslFmtFecha(data.fechaHora);
-  const rst = (data.rstS && data.rstR && data.rstS !== data.rstR) ? data.rstS + '/' + data.rstR : (data.rstS || data.rstR || '');
-  ctx.textBaseline = 'middle';
-
-  let y = Y;
-  const pw1 = W*0.25, vw1 = W*0.27, pw2 = W*0.24, vw2 = W - pw1 - vw1 - pw2;
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = design.colorBoxBg; qslRR(ctx, X, y, W, h1, rad); ctx.fill();
-  ctx.fillStyle = design.colorBox;
-  qslRR(ctx, X, y, pw1, h1, rad); ctx.fill();
-  qslRR(ctx, X + pw1 + vw1, y, pw2, h1, rad); ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.textAlign = 'center';
-  ctx.font = fnt(12, true);
-  ctx.fillStyle = design.colorTitle;
-  ctx.fillText('OPERADOR', X + pw1/2, y + h1/2 + 0.5*s);
-  ctx.fillText('QSO CON', X + pw1 + vw1 + pw2/2, y + h1/2 + 0.5*s);
-  ctx.font = fnt(13, true);
-  ctx.fillStyle = design.colorText;
-  ctx.fillText(fit(data.opCall, vw1 - 8*s), X + pw1 + vw1/2, y + h1/2 + 0.5*s);
-  ctx.fillText(fit(data.dxCall, vw2 - 8*s), X + pw1 + vw1 + pw2 + vw2/2, y + h1/2 + 0.5*s);
-
-  y += h1 + gap;
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = design.colorBoxBg; qslRR(ctx, X, y, W, hH + hV, rad); ctx.fill();
-  ctx.save();
-  qslRR(ctx, X, y, W, hH + hV, rad); ctx.clip();
-  ctx.fillStyle = design.colorBox; ctx.fillRect(X, y, W, hH);
-  ctx.restore();
-  ctx.globalAlpha = 1;
-  const pesos = [1.75, 0.95, 1.0, 0.95, 1.65, 0.8], tot = pesos.reduce((a, b) => a + b, 0);
-  const cab = ['FECHA', 'UTC', 'BANDA', 'MODO', 'FRECUENCIA', 'RST'];
-  const val = [fecha, hora, data.band, data.mode, data.freq, rst];
-  let cx = X;
-  for(let i = 0; i < 6; i++){
-    const cw = W * pesos[i] / tot, mid = cx + cw/2;
-    ctx.font = fnt(11, true); ctx.fillStyle = design.colorTitle;
-    ctx.fillText(fit(cab[i], cw - 4*s), mid, y + hH/2 + 0.5*s);
-    ctx.font = fnt(12, true); ctx.fillStyle = design.colorText;
-    ctx.fillText(fit(val[i], cw - 4*s), mid, y + hH + hV/2 + 0.5*s);
-    cx += cw;
-  }
-  y += hH + hV;
-
-  if(design.showComments && data.comments){
-    y += gap;
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = design.colorBoxBg; qslRR(ctx, X, y, W, hC, rad); ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.textAlign = 'left';
-    ctx.font = fnt(12, false); ctx.fillStyle = design.colorText;
-    ctx.fillText(fit(data.comments, W - 20*s), X + 10*s, y + hC/2 + 0.5*s);
-    y += hC;
-  }
-  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  return {boxX: X, boxY: Y, boxW: W, boxH: y - Y};
-}
-let qslLastBoxRect = null;
-function qslRenderCanvas(){
-  qslLastBoxRect = qslDrawCard(qslCtx, qslCanvas.width, qslCanvas.height, qslPreviewData(), qslDesign);
-}
-['qsl-op-call','qsl-dx-call','qsl-freq','qsl-band','qsl-mode','qsl-rst-s','qsl-rst-r','qsl-comments','qsl-date','qsl-time']
-  .forEach(id => {
-    const el = document.getElementById(id);
-    el.addEventListener('input', qslRenderCanvas);
-    el.addEventListener('change', qslRenderCanvas);
-  });
-
-/* ---- Arrastrar el cuadro de datos sobre la vista previa ---- */
-let qslDragging = false, qslDragOffX = 0, qslDragOffY = 0;
-qslCanvas.addEventListener('mousedown', (e) => {
-  if(!qslLastBoxRect) return;
-  const rect = qslCanvas.getBoundingClientRect();
-  const scaleX = qslCanvas.width / rect.width, scaleY = qslCanvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX, my = (e.clientY - rect.top) * scaleY;
-  const {boxX, boxY, boxW, boxH} = qslLastBoxRect;
-  if(mx >= boxX && mx <= boxX+boxW && my >= boxY && my <= boxY+boxH){
-    qslDragging = true;
-    qslDragOffX = mx - qslDesign.boxX;
-    qslDragOffY = my - qslDesign.boxY;
-    qslCanvas.style.cursor = 'grabbing';
-  }
-});
-window.addEventListener('mousemove', (e) => {
-  if(!qslDragging) return;
-  const rect = qslCanvas.getBoundingClientRect();
-  const scaleX = qslCanvas.width / rect.width, scaleY = qslCanvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX, my = (e.clientY - rect.top) * scaleY;
-  qslDesign.boxX = Math.max(0, Math.min(qslCanvas.width - qslDesign.boxW, mx - qslDragOffX));
-  qslDesign.boxY = Math.max(0, Math.min(qslCanvas.height - 40, my - qslDragOffY));
-  qslRenderCanvas();
-});
-window.addEventListener('mouseup', () => {
-  if(qslDragging){ qslDragging = false; qslCanvas.style.cursor = 'default'; qslSaveDesign(); }
-});
-
-/* ---- Tabla de QSOs registrados ---- */
-function qslRenderTabla(){
-  const body = document.getElementById('qsl-body');
-  document.getElementById('qsl-count').textContent = qslQsos.length;
-  document.getElementById('qsl-count-meta').textContent = qslQsos.length + ' QSOs';
-  if(!qslQsos.length){
-    body.innerHTML = '<tr><td colspan="8" class="lh-empty">Sin QSOs registrados</td></tr>';
-    return;
-  }
-  body.innerHTML = qslQsos.map((q, i) => `
-    <tr>
-      <td>${q.fechaHora}</td>
-      <td class="lh-call">${q.opCall}</td>
-      <td class="lh-call">${q.dxCall}</td>
-      <td class="lh-mode">${q.mode}</td>
-      <td>${q.band}</td>
-      <td>${q.freq}</td>
-      <td>${q.rstS}/${q.rstR}</td>
-      <td>
-        <button class="qsl-mini-btn" data-action="qsl" data-i="${i}">QSL</button>
-        <button class="qsl-mini-btn" data-action="edit" data-i="${i}">Editar</button>
-        <button class="qsl-mini-btn" data-action="del" data-i="${i}">Borrar</button>
-      </td>
-    </tr>`).join('');
-  body.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const i = parseInt(btn.dataset.i);
-      const accion = btn.dataset.action;
-      if(accion === 'qsl') qslDescargarUna(qslQsos[i]);
-      else if(accion === 'edit') qslCargarEnFormulario(i);
-      else if(accion === 'del'){ qslQsos.splice(i,1); qslSaveQsos(); qslRenderTabla(); }
-    });
-  });
-}
-function qslCargarEnFormulario(i){
-  const q = qslQsos[i];
-  qslEditIndex = i;
-  qslAutoUtc.checked = false;
-  qslManualDT.style.display = 'flex';
-  const [fecha, hora] = (q.fechaHora || '').split(' ');
-  document.getElementById('qsl-date').value = fecha || '';
-  document.getElementById('qsl-time').value = hora || '';
-  document.getElementById('qsl-op-call').value = q.opCall;
-  document.getElementById('qsl-dx-call').value = q.dxCall;
-  document.getElementById('qsl-freq').value = q.freq;
-  document.getElementById('qsl-band').value = q.band;
-  document.getElementById('qsl-mode').value = q.mode;
-  document.getElementById('qsl-rst-s').value = q.rstS;
-  document.getElementById('qsl-rst-r').value = q.rstR;
-  document.getElementById('qsl-comments').value = q.comments;
-  document.getElementById('qsl-add').textContent = 'Guardar cambios';
-  qslRenderCanvas();
-}
-function qslLimpiarFormulario(){
-  qslEditIndex = null;
-  document.getElementById('qsl-dx-call').value = '';
-  document.getElementById('qsl-freq').value = '';
-  document.getElementById('qsl-band').value = '';
-  document.getElementById('qsl-mode').value = '';
-  document.getElementById('qsl-rst-s').value = '';
-  document.getElementById('qsl-rst-r').value = '';
-  document.getElementById('qsl-comments').value = '';
-  qslAutoUtc.checked = true;
-  qslManualDT.style.display = 'none';
-  document.getElementById('qsl-add').textContent = 'Agregar QSO y generar QSL';
-  qslRenderCanvas();
-}
-document.getElementById('qsl-clear-form').addEventListener('click', qslLimpiarFormulario);
-
-function qslDescargarCanvasComoImagen(data, nombreArchivo){
-  const off = document.createElement('canvas');
-  off.width = 1920; off.height = 1080;
-  const octx = off.getContext('2d');
-  qslDrawCard(octx, off.width, off.height, data, qslDesign);
-  off.toBlob(function(blob){
-    if(!blob){ alert('No se pudo generar la imagen de la QSL.'); return; }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = nombreArchivo;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 180000);
-    const t = document.createElement('div');
-    t.textContent = 'QSL generada: ' + nombreArchivo + ' (' + Math.round(blob.size / 1024) + ' KB) ';
-    const l = document.createElement('a');
-    l.href = url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = '[Abrir imagen]';
-    l.style.cssText = 'color:#7dffb0;text-decoration:underline;margin-left:8px';
-    t.appendChild(l);
-    t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0b3d1f;color:#fff;border:1px solid #2ecc71;border-radius:8px;padding:10px 16px;font:13px sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5)';
-    document.body.appendChild(t);
-    setTimeout(function(){ t.remove(); }, 10000);
-  }, 'image/png');
-}
-function qslToast(txt, ms){
-  const t = document.createElement('div');
-  t.textContent = txt;
-  t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0b3d1f;color:#fff;border:1px solid #2ecc71;border-radius:8px;padding:10px 16px;font:13px sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5)';
-  document.body.appendChild(t);
-  setTimeout(function(){ t.remove(); }, ms || 6000);
-}
-/* La QSL se dibuja en el servidor (puerto 5017) y llega como descarga normal del navegador.
-   Si el servicio no responde, se usa el dibujo en el navegador como respaldo. */
-function qslDescargarUna(q){
-  const nombre = `QSL_${q.opCall}_${q.dxCall}_${(q.fechaHora||'').replace(/[: ]/g,'-')}.png`;
-  const base = 'http://' + location.hostname + ':5017';
-  const p = new URLSearchParams({call:q.dxCall||'', op:q.opCall||'', fecha:q.fechaHora||'', freq:q.freq||'', band:q.band||'', mode:q.mode||'', rst_s:q.rstS||'', rst_r:q.rstR||'', comments:q.comments||''});
-  const f = document.createElement('iframe');
-  f.style.display = 'none';
-  f.src = base + '/api/qsl/descargar?' + p.toString();
-  document.body.appendChild(f);
-  setTimeout(function(){ f.remove(); }, 180000);
-  qslToast('Preparando la QSL de ' + (q.dxCall || '') + ' en el servidor... la descarga empieza en unos segundos', 8000);
-  fetch(base + '/api/mail/status', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('sin servicio'); }).catch(function(){
-    f.remove();
-    qslDescargarCanvasComoImagen(q, nombre);
-  });
-}
-
-document.getElementById('qsl-add').addEventListener('click', () => {
-  const data = qslCurrentFormData();
-  if(!data.dxCall){ alert('Ingresa el indicativo del colega.'); return; }
-  if(qslEditIndex !== null){ data.uid = qslQsos[qslEditIndex].uid; qslQsos[qslEditIndex] = data; }
-  else qslQsos.push(data);
-  qslSaveQsos();
-  qslRenderTabla();
-  qslDescargarUna(data);
-  qslLimpiarFormulario();
-});
-document.getElementById('qsl-download-all').addEventListener('click', () => {
-  if(!qslQsos.length){ alert('No hay QSOs cargados.'); return; }
-  // Descarga secuencial: el navegador puede pedir permiso para descargas múltiples
-  qslQsos.forEach((q, i) => setTimeout(() => qslDescargarUna(q), i * 400));
-});
-document.getElementById('qsl-clear-log').addEventListener('click', () => {
-  if(!confirm('¿Borrar todos los QSOs cargados? Esta acción no se puede deshacer.')) return;
-  qslQsos = [];
-  qslSaveQsos();
-  qslRenderTabla();
-});
-
-/* ---- ADIF: export/import ---- */
-function qslQsoToAdifRecord(q){
-  const campo = (nombre, valor) => { valor = valor || ''; return `<${nombre}:${valor.length}>${valor}`; };
-  const [fecha, hora] = (q.fechaHora || '').split(' ');
-  const fechaAdif = (fecha || '').replace(/-/g,'');
-  const horaAdif = (hora || '').replace(':','') + '00';
-  let linea = '';
-  linea += campo('CALL', q.dxCall);
-  linea += campo('STATION_CALLSIGN', q.opCall);
-  linea += campo('QSO_DATE', fechaAdif);
-  linea += campo('TIME_ON', horaAdif);
-  linea += campo('FREQ', q.freq);
-  linea += campo('BAND', q.band);
-  linea += campo('MODE', q.mode);
-  linea += campo('RST_SENT', q.rstS);
-  linea += campo('RST_RCVD', q.rstR);
-  if(q.horaFin) linea += campo('TIME_OFF', String(q.horaFin).replace(':', '') + '00');
-  if(q.power) linea += campo('TX_PWR', String(q.power));
-  if(q.comments) linea += campo('COMMENT', q.comments);
-  linea += '<eor>';
-  return linea;
-}
-document.getElementById('qsl-download-adif').addEventListener('click', () => {
-  if(!qslQsos.length){ alert('No hay QSOs cargados.'); return; }
-  const header = `ADIF Export — pcbox\n<adif_ver:5>3.1.4\n<programid:5>pcbox\n<eoh>\n`;
-  const cuerpo = qslQsos.map(qslQsoToAdifRecord).join('\n');
-  const blob = new Blob([header + cuerpo], {type:'text/plain'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `pcbox_qsos_${new Date().toISOString().slice(0,10)}.adi`;
-  a.click();
-});
-function qslParseAdif(texto){
-  const eohMatch = texto.match(/<eoh>/i);
-  const cuerpo = eohMatch ? texto.slice(eohMatch.index + eohMatch[0].length) : texto;
-  const registros = cuerpo.split(/<eor>/i).map(r => r.trim()).filter(Boolean);
-  const campoRe = /<([a-zA-Z_]+):(\d+)(?::[a-zA-Z])?>/g;
-  const nuevos = [];
-  registros.forEach(registro => {
-    const campos = {};
-    [...registro.matchAll(campoRe)].forEach(match => {
-      const nombre = match[1].toUpperCase();
-      const len = parseInt(match[2]);
-      const inicio = match.index + match[0].length;
-      campos[nombre] = registro.substr(inicio, len);
-    });
-    if(!campos.CALL) return;
-    const fecha = campos.QSO_DATE ? `${campos.QSO_DATE.slice(0,4)}-${campos.QSO_DATE.slice(4,6)}-${campos.QSO_DATE.slice(6,8)}` : '';
-    const hora = campos.TIME_ON ? `${campos.TIME_ON.slice(0,2)}:${campos.TIME_ON.slice(2,4)}` : '';
-    nuevos.push({
-      fechaHora: (fecha && hora) ? `${fecha} ${hora}` : (fecha || ''),
-      opCall: (campos.STATION_CALLSIGN || document.getElementById('qsl-op-call').value || '').toUpperCase(),
-      dxCall: (campos.CALL || '').toUpperCase(),
-      freq: campos.FREQ || '', band: campos.BAND || '', mode: campos.MODE || '',
-      rstS: campos.RST_SENT || '', rstR: campos.RST_RCVD || '', comments: campos.COMMENT || '',
-    });
-  });
-  return nuevos;
-}
-document.getElementById('qsl-adif-input').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    const nuevos = qslParseAdif(ev.target.result);
-    if(!nuevos.length){ alert('No se encontraron QSOs válidos en el archivo ADIF.'); return; }
-    qslQsos = qslQsos.concat(nuevos);
-    qslSaveQsos();
-    qslRenderTabla();
-    alert(`Se importaron ${nuevos.length} QSO(s).`);
-  };
-  reader.readAsText(file);
-  e.target.value = '';
-});
-
-qslRenderTabla();
-qslRenderCanvas();
 
 /* ============================================================
    CONFIGURACIÓN / SISTEMA — Hora Local, Hora UTC y Clima
@@ -3692,53 +2681,6 @@ setCfgTab((function(){ var t = localStorage.getItem('pcbox-config-tab') || 'sist
   estado();
 })();
 
-/* ---------- BRANDMEISTER: actividad reciente de los TGs elegidos ---------- */
-(function(){
-  const API = 'http://' + location.hostname + ':5007';
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  async function cargar(){
-    if(document.hidden || cerrada('brandmeister')) return;
-    try{
-      const l = await getJSON(API + '/actividad');
-      $('bm-act-lista').innerHTML = l.length ? l.map(e => '<div class="stat-row"><span class="stat-label">' + esc(e.time) + ' · TG ' + esc(e.destination) +
-        '</span><span class="stat-value">' + esc(e.callsign) + (e.name ? ' <small style="opacity:.7">' + esc(e.name) + '</small>' : '') + (e.rssi ? ' · ' + esc(e.rssi) + ' dBm' : '') + '</span></div>').join('')
-        : '<div class="empty-state">Sin actividad todavía en los TGs elegidos</div>';
-    }catch(e){ $('bm-act-lista').innerHTML = '<div class="empty-state">Sin conexión</div>'; }
-  }
-  $('bm-act-cfg').addEventListener('click', async () => {
-    const f = $('bm-act-form'), ab = f.style.display === 'none';
-    f.style.display = ab ? '' : 'none';
-    if(ab){ try{ const c = await getJSON(API + '/actividad-config'); $('bm-act-tgs').value = (c.actividad || []).join(','); }catch(e){} }
-  });
-  $('bm-act-ok').addEventListener('click', async () => {
-    const m = $('bm-act-msg'); m.textContent = 'Guardando…';
-    try{
-      const r = await fetch(API + '/actividad-config', {method: 'POST', body: JSON.stringify({actividad: $('bm-act-tgs').value})});
-      const c = await r.json();
-      if(!r.ok) throw new Error(c.error || ('HTTP ' + r.status));
-      $('bm-act-tgs').value = c.actividad.join(','); m.textContent = 'Guardado'; cargar();
-    }catch(e){ m.textContent = 'Error: ' + e.message; }
-  });
-  $('bm-seg-cfg').addEventListener('click', async () => {
-    const f = $('bm-seg-form'), ab = f.style.display === 'none';
-    f.style.display = ab ? '' : 'none';
-    if(ab){ try{ const c = await getJSON(API + '/config-tgs'); $('bm-seg-tgs').value = (c.seguimiento || []).join(','); }catch(e){} }
-  });
-  $('bm-seg-ok').addEventListener('click', async () => {
-    const m = $('bm-seg-msg'); m.textContent = 'Guardando…';
-    try{
-      const r = await fetch(API + '/config-tgs', {method: 'POST', body: JSON.stringify({seguimiento: $('bm-seg-tgs').value})});
-      const c = await r.json();
-      if(!r.ok) throw new Error(c.error || ('HTTP ' + r.status));
-      $('bm-seg-tgs').value = c.seguimiento.join(',');
-      const cfg = $('bm-cfg-tgs'); if(cfg) cfg.value = c.seguimiento.join(',');
-      m.textContent = 'Guardado (' + c.seguimiento.length + ' TGs)';
-      cargarBrandMeister();
-    }catch(e){ m.textContent = 'Error: ' + e.message; }
-  });
-  setInterval(cargar, 8000); cargar();
-})();
 
 /* ---------- Filtros plegables: Last Heard, Ranking y APRS ---------- */
 (function(){
@@ -3840,8 +2782,8 @@ setCfgTab((function(){ var t = localStorage.getItem('pcbox-config-tab') || 'sist
 
 /* ---------- TARJETAS: cerrar / reactivar (se guarda por equipo) ---------- */
 var CARD_LS = 'pcbox-cards-cerradas';
-var CARD_NOMBRES = {sistema:'Sistema', hotspot:'Hotspot', lastheard:'Last Heard', ranking:'Ranking', aprs:'APRS',
-  radioid:'RadioID', hsnx:'Pantalla Hotspot', brandmeister:'BrandMeister', protocolos:'Protocolos', qsl:'Generador QSL', grabaciones:'Grabaciones', salud:'Salud del sistema', guardia:'Libro de guardia'/*DMRSHACK:NOMBRES*/};
+var CARD_NOMBRES = {sistema:'Sistema', hotspot:'Hotspot', lastheard:'Last Heard', aprs:'APRS',
+  hsnx:'Pantalla Hotspot', grabaciones:'Grabaciones', salud:'Salud del sistema'/*DMRSHACK:NOMBRES*/};
 var cardsCerradas = (function(){
   try{ const a = JSON.parse(localStorage.getItem(CARD_LS) || '[]'); return Array.isArray(a) ? a.filter(x => CARD_NOMBRES[x]) : []; }
   catch(e){ return []; }
@@ -4247,245 +3189,6 @@ setView(localStorage.getItem('pcbox-dashboard-view') || 'general');
   aplicar();
 })();
 
-/* ---------- RADIOID: ficha del indicativo ---------- */
-(() => {
-  const el = id => document.getElementById(id);
-  let autoLast = null;
-  let ridTimer = null;
-  function limpiarRadioId(){
-    el('rid-id').textContent = '--';
-    el('rid-call').textContent = '--';
-    ['rid-name','rid-city','rid-state','rid-country'].forEach(i => el(i).textContent = '');
-    el('rid-last').textContent = '--';
-    el('rid-tg').textContent = '--';
-    el('rid-extra').style.display = 'none';
-    el('rid-estado').textContent = 'Clic en un indicativo';
-  }
-  function armarOcultar(){
-    clearTimeout(ridTimer);
-    if(window.RID_MANUAL) return;
-    const seg = parseInt(localStorage.getItem('rid_timeout') ?? '10');
-    if(seg > 0) ridTimer = setTimeout(limpiarRadioId, seg * 1000);
-  }
-  const ridInp = document.getElementById('rid-cfg-timeout');
-  if(ridInp){
-    ridInp.value = localStorage.getItem('rid_timeout') ?? '10';
-    ridInp.addEventListener('change', () => {
-      const v = Math.max(0, parseInt(ridInp.value) || 0);
-      ridInp.value = v;
-      localStorage.setItem('rid_timeout', v);
-    });
-  }
-  const st = document.createElement('style');
-  st.textContent = '#lh-body td.lh-call{cursor:pointer;text-decoration:underline dotted}';
-  document.head.appendChild(st);
-
-  // ---- bloques extra: otros IDs, historial propio, QSL, APRS cercano y enlaces ----
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let ridSeq = 0, ridCache = {t: 0, qsos: [], cola: []}, ridTx = null;
-  const dur = s => { s = Math.round(s || 0); const m = Math.floor(s / 60); return m ? m + ' min ' + (s % 60) + ' s' : s + ' s'; };
-  async function ridDatos(){
-    if(Date.now() - ridCache.t > 30000){
-      const base = 'http://' + location.hostname + ':5013/api/store/';
-      const r = await Promise.all([getJSON(base + 'qsos').catch(() => []), getJSON(base + 'qslcola').catch(() => [])]);
-      ridCache = {t: Date.now(), qsos: Array.isArray(r[0]) ? r[0] : [], cola: Array.isArray(r[1]) ? r[1] : []};
-    }
-    return ridCache;
-  }
-  const OPC0 = {ids: 1, hist: 1, qsl: 1, aprs: 1, geo: 1, links: 1};
-  function ridOpc(){ try{ return Object.assign({}, OPC0, JSON.parse(localStorage.getItem('pcbox-rid-mostrar') || '{}')); }catch(e){ return Object.assign({}, OPC0); } }
-  Object.keys(OPC0).forEach(k => {
-    const c = document.getElementById('rid-op-' + k);
-    if(!c) return;
-    c.checked = !!ridOpc()[k];
-    c.addEventListener('change', () => { const o = ridOpc(); o[k] = c.checked ? 1 : 0; localStorage.setItem('pcbox-rid-mostrar', JSON.stringify(o)); });
-  });
-  const geoCache = {}, rad = x => x * Math.PI / 180, PUNTOS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
-  function locator(lat, lon){
-    const A = 'ABCDEFGHIJKLMNOPQRSTUVWX', a = 'abcdefghijklmnopqrstuvwx';
-    lon += 180; lat += 90;
-    return A[Math.floor(lon / 20)] + A[Math.floor(lat / 10)] + Math.floor((lon % 20) / 2) + Math.floor(lat % 10) + a[Math.floor((lon % 2) * 12)] + a[Math.floor((lat % 1) * 24)];
-  }
-  async function ridGeo(d, seq){
-    const box = el('rid-geo'); box.innerHTML = '';
-    if(!ridOpc().geo || !d.city) return;
-    const clave = [d.city, d.state, d.country].join('|');
-    let g = geoCache[clave];
-    if(g === undefined){
-      try{
-        const r = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(d.city) + '&count=10&language=es')).json();
-        const rs = (r.results || []).filter(x => String(x.country || '').toLowerCase() === String(d.country || '').toLowerCase());
-        g = rs.find(x => d.state && String(x.admin1 || '').toLowerCase().includes(String(d.state).toLowerCase())) || rs[0] || null;
-      }catch(e){ g = null; }
-      geoCache[clave] = g;
-    }
-    if(!g || seq !== ridSeq) return;
-    let o = null; try{ o = JSON.parse(localStorage.getItem('pcbox-sys-wx-loc') || 'null'); }catch(e){}
-    const mlat = o && isFinite(o.lat) ? +o.lat : (typeof LAT !== 'undefined' ? LAT : 0), mlon = o && isFinite(o.lon) ? +o.lon : (typeof LON !== 'undefined' ? LON : 0);
-    const dl = rad(g.longitude - mlon), p1 = rad(mlat), p2 = rad(g.latitude);
-    const dist = 6371 * 2 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2));
-    const rumbo = (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) * 180 / Math.PI + 360) % 360;
-    let hora = '';
-    try{ hora = new Date().toLocaleTimeString('es-CL', {timeZone: g.timezone, hour: '2-digit', minute: '2-digit'}); }catch(e){}
-    box.innerHTML = '<div style="margin-top:6px"><b>Ubicación aprox.:</b> ' + esc(g.name) + ' · ' + Math.round(dist).toLocaleString('es-CL') + ' km · rumbo ' +
-      Math.round(rumbo) + '° ' + PUNTOS[Math.round(rumbo / 22.5) % 16] + (hora ? ' · hora allá ' + hora : '') + ' · locator ' + locator(g.latitude, g.longitude) + '</div>';
-  }
-  async function ridExtras(d){
-    const call = String(d.callsign || '').toUpperCase().split('-')[0].split('/')[0];
-    const box = el('rid-extra'), seq = ++ridSeq, op = ridOpc();
-    if(!call){ box.style.display = 'none'; return; }
-    box.style.display = '';
-    let h = '';
-    if(op.ids && (d.otros_ids || []).length) h += '<div><b>Otros IDs:</b> ' + d.otros_ids.map(esc).join(', ') + '</div>';
-    if(op.ids && d.remarks) h += '<div><b>Observaciones:</b> ' + esc(d.remarks) + '</div>';
-    el('rid-ids').innerHTML = h;
-    el('rid-links').innerHTML = !op.links ? '' : '<div style="margin-top:6px"><b>Ver en:</b> ' + [
-      ['QRZ', 'https://www.qrz.com/db/' + call], ['HamQTH', 'https://www.hamqth.com/' + call],
-      ['aprs.fi', 'https://aprs.fi/#!call=a%2F' + call], ['RadioID', 'https://radioid.net/database/view?callsign=' + call]
-    ].map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + x[0] + '</a>').join(' · ') + '</div>';
-    ridGeo(d, seq);
-    el('rid-hist').innerHTML = '<div style="opacity:.7">Cargando historial…</div>';
-    el('rid-aprs').innerHTML = '';
-    const u = (puerto, ruta) => 'http://' + location.hostname + ':' + puerto + ruta;
-    const r = await Promise.all([
-      getJSON(u(5011, '/api/lastheard/search?q=' + encodeURIComponent(call) + '&limit=300')).catch(() => null),
-      ridDatos(),
-      getJSON(EP.aprs + '/stations?limit=50&q=' + encodeURIComponent(call)).catch(() => null)]);
-    if(seq !== ridSeq) return;
-    const lh = r[0], datos = r[1], ap = r[2];
-    let t = '';
-    ridTx = lh && lh.transmissions && lh.transmissions[0] ? lh.transmissions[0] : null;
-    if(!op.hist){ }else if(lh && lh.count){
-      const hoyStr = new Date().toDateString();
-      const hoy = (lh.transmissions || []).filter(x => new Date(String(x.time_utc).replace(' ', 'T') + 'Z').toDateString() === hoyStr).length;
-      t += '<div><b>Escuchado:</b> hoy ' + hoy + ' · total ' + lh.count + ' · ' + dur(lh.segundos) + ' al aire</div>' +
-        '<div style="opacity:.8">Primera ' + utcAFechaHoraLocal(lh.primero) + ' · última ' + utcAFechaHoraLocal(lh.ultimo) + '</div>';
-    }else{
-      t += '<div style="opacity:.7">Sin transmisiones suyas en tu historial.</div>';
-    }
-    const mis = datos.qsos.filter(x => String(x.dxCall || '').toUpperCase().split('/')[0] === call);
-    if(op.qsl) t += '<div><b>QSOs contigo:</b> ' + (mis.length ? mis.length + ' · último ' + esc(mis[mis.length - 1].fechaHora) : 'ninguno registrado') + '</div>';
-    const cc = datos.cola.filter(x => String(x.callsign || '').toUpperCase() === call);
-    if(op.qsl && cc.length) t += '<div><b>Cola QSL:</b> ' + esc(cc[0].estado) + (cc[0].email ? ' · con correo' : ' · sin correo') + '</div>';
-    if(op.qsl) t += '<div style="margin-top:6px"><button type="button" class="lh-chip" data-ridadd="1"' + (ridTx ? '' : ' disabled') + '>Agregar a cola QSL</button> <span id="rid-add-msg" style="opacity:.8"></span></div>';
-    el('rid-hist').innerHTML = t;
-    if(op.aprs && Array.isArray(ap) && ap.length){
-      el('rid-aprs').innerHTML = '<div style="margin-top:6px"><b>Visto en APRS:</b> ' + ap.slice(0, 3).map(e => {
-        const url = typeof aprsUrlMapa === 'function' ? aprsUrlMapa(e) : 'https://aprs.fi/#!call=a%2F' + encodeURIComponent(e.call);
-        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(e.call) + '</a> ' + Math.round(e.dist_km) + ' km · hace ' + Math.max(1, Math.round(e.hace_s / 60)) + ' min';
-      }).join(' · ') + '</div>';
-    }
-  }
-  el('rid-extra').addEventListener('click', async e => {
-    if(!e.target.dataset.ridadd || !ridTx) return;
-    const t = ridTx, msg = el('rid-add-msg');
-    armarOcultar();
-    try{
-      const r = await qcPost('', {items: [{uid: qcKey(t), callsign: t.callsign, time_utc: t.time_utc, target: t.target || '',
-        mode: t.mode || '', name: t.name || '', country: t.country || '', duration: parseFloat(t.duration) || 0}]});
-      msg.textContent = r.agregados ? 'Agregada a la cola' : 'Ya estaba en la cola';
-      ridCache.t = 0; qcCargar();
-    }catch(err){ msg.textContent = 'Error: ' + err.message; }
-  });
-
-  async function cargarRadioId(q){
-    if(cerrada('radioid')) return;
-    el('rid-estado').textContent = 'Consultando ' + q + '...';
-    el('rid-call').textContent = q;
-    armarOcultar();
-    try{
-      const d = await getJSON(EP.radioid + '?q=' + encodeURIComponent(q));
-      if(!d.found){
-        el('rid-id').textContent = '--';
-        el('rid-call').textContent = q;
-        ['rid-name','rid-city','rid-state','rid-country'].forEach(i => el(i).textContent = '');
-        el('rid-last').textContent = '--';
-        el('rid-tg').textContent = '--';
-        el('rid-estado').textContent = 'No está en RadioID';
-        ridExtras(/^\d+$/.test(q) ? {} : {callsign: q});
-        return;
-      }
-      el('rid-id').textContent = d.id ?? '--';
-      el('rid-call').textContent = d.callsign ?? q;
-      el('rid-name').textContent = d.name || '';
-      el('rid-city').textContent = d.city || '';
-      el('rid-state').textContent = d.state || '';
-      el('rid-country').textContent = d.country || '';
-      const f = d.lastheard ? new Date(d.lastheard) : null;
-      el('rid-last').textContent = f && !isNaN(f) ? f.toLocaleString('es-CL') : (d.lastheard || '--');
-      el('rid-tg').textContent = (d.lasttg ? 'TG ' + d.lasttg : '--') + (d.lastmaster ? ' · ' + d.lastmaster : '');
-      el('rid-estado').textContent = 'RadioID';
-      armarOcultar();
-      ridExtras(d);
-    }catch(e){
-      el('rid-estado').textContent = 'Sin conexión';
-    }
-  }
-
-  /* RIDBUSCA: búsqueda manual por indicativo o ID RadioID */
-  (() => {
-    const bus = el('rid-bus'), btn = el('rid-bus-btn'), tipo = el('rid-bus-tipo'), inp = el('rid-bus-q'), msg = el('rid-bus-msg');
-    if(!bus || !btn) return;
-    const ph = () => { inp.placeholder = tipo.value === 'id' ? 'Ej: 7302665' : 'Ej: CA3PVF'; inp.inputMode = tipo.value === 'id' ? 'numeric' : 'text'; };
-    function cerrar(){
-      window.RID_MANUAL = false; bus.style.display = 'none'; msg.textContent = ''; inp.value = '';
-      autoLast = null; limpiarRadioId();
-    }
-    async function buscar(){
-      let q = inp.value.trim().toUpperCase();
-      if(tipo.value === 'id'){
-        q = q.replace(/\D/g, '');
-        if(!q || q.length > 9){ msg.textContent = 'El ID RadioID es numérico (hasta 9 dígitos).'; return; }
-      }else{
-        q = q.split('/')[0];
-        if(!/^[A-Z0-9]{3,10}$/.test(q) || /^\d+$/.test(q)){ msg.textContent = 'Indicativo inválido (letras y números, 3 a 10 caracteres).'; return; }
-      }
-      window.RID_MANUAL = true; clearTimeout(ridTimer);
-      msg.textContent = 'Modo búsqueda: la ficha no se oculta ni sigue el QSO activo. ✕ para volver.';
-      await cargarRadioId(q);
-      if(tipo.value === 'id' && el('rid-estado').textContent === 'No está en RadioID'){ el('rid-id').textContent = q; el('rid-call').textContent = '--'; }
-    }
-    btn.addEventListener('click', () => { if(bus.style.display === 'none'){ bus.style.display = ''; ph(); inp.focus(); } else cerrar(); });
-    tipo.addEventListener('change', () => { ph(); inp.value = ''; inp.focus(); });
-    el('rid-bus-go').addEventListener('click', buscar);
-    el('rid-bus-x').addEventListener('click', cerrar);
-    inp.addEventListener('keydown', e => { if(e.key === 'Enter') buscar(); });
-  })();
-
-  el('lh-body').addEventListener('click', e => {
-    const td = e.target.closest('td.lh-call');
-    if(td && td.textContent.trim()) cargarRadioId(td.textContent.trim());
-  });
-
-  async function seguirQso(){
-    if(!el('rid-auto').checked || window.RID_MANUAL) return;
-    try{
-      const a = (window.QSO_ACTIVOS || [])[0];
-      if(a && a.callsign && a.callsign !== autoLast){ autoLast = a.callsign; cargarRadioId(a.callsign); }
-      else if(a && a.callsign === autoLast){ armarOcultar(); }
-      if(!a) autoLast = null;
-    }catch(e){}
-  }
-  document.addEventListener('qso-activos', seguirQso);
-})();
-
-/* ---------- CONFIG BRANDMEISTER: TGs a monitorear ---------- */
-(async () => {
-  const inp = document.getElementById('bm-cfg-tgs');
-  const st = document.getElementById('bm-cfg-status');
-  try { const c = await getJSON(EP.bmConfig); inp.value = (c.seguimiento || []).join(','); } catch(e) {}
-  document.getElementById('bm-cfg-guardar').addEventListener('click', async () => {
-    st.textContent = 'Guardando...';
-    try {
-      const r = await fetch(EP.bmConfig, {method:'POST', body: JSON.stringify({seguimiento: inp.value})});
-      const c = await r.json();
-      if(!r.ok) throw new Error(c.error || ('HTTP ' + r.status));
-      inp.value = c.seguimiento.join(',');
-      st.textContent = 'Guardado (' + c.seguimiento.length + ' TGs)';
-      cargarBrandMeister();
-    } catch(e) { st.textContent = 'Error: ' + e.message; }
-  });
-})();
 
 /* ---------- CONFIG: intervalos de actualización ---------- */
 (() => {
@@ -4615,7 +3318,7 @@ function hsnxSigDe(call){
   const c = window.hsnxSig = window.hsnxSig || {};
   if(Object.keys(c).length > 50){ for(const k in c) delete c[k]; }
   const s = c[call] || (c[call] = {rssi: null, t: 0, p: false});
-  if(!s.p && Date.now() - s.t > 3000){
+  if(!s.p && Date.now() - s.t > 3000 && (!window.DMRS_PIEZAS || window.DMRS_PIEZAS.brandmeister)){
     s.p = true;
     getJSON('http://' + location.hostname + ':5007/rssi?call=' + encodeURIComponent(call))
       .then(r => { s.rssi = (r && r.rssi != null) ? r.rssi : null; })
@@ -4626,7 +3329,7 @@ function hsnxSigDe(call){
 }
 function hsnxSigHtml(call){
   const r = hsnxSigDe(call);
-  return hsnxBarras(r) + ' <span style="font-size:0.85em;opacity:.8">' + (r == null ? 'sin dato de señal' : r + ' dBm') + '</span>';
+  return '<span data-requiere-pieza="brandmeister">' + hsnxBarras(r) + ' <span style="font-size:0.85em;opacity:.8">' + (r == null ? 'sin dato de señal' : r + ' dBm') + '</span></span>';
 }
 /* ---------- SKINS de la tarjeta Pantalla Hotspot (patch_skins) ---------- */
 var hsnxSkin = localStorage.getItem('pcbox-hs-skin') || 'hs3awo';
@@ -4640,7 +3343,7 @@ function hsnxRidDe(call){
   const c = window.hsnxRid = window.hsnxRid || {};
   if(Object.keys(c).length > 80){ for(const k in c) delete c[k]; }
   const s = c[call] || (c[call] = {d: null, t: 0, p: false});
-  if(!s.d && !s.p && Date.now() - s.t > 10000){
+  if(!s.d && !s.p && Date.now() - s.t > 10000 && (!window.DMRS_PIEZAS || window.DMRS_PIEZAS.radioid)){
     s.p = true;
     getJSON(EP.radioid + '?q=' + encodeURIComponent(call))
       .then(r => { s.d = (r && r.found) ? r : {}; })
@@ -5043,221 +3746,6 @@ setInterval(() => {
 })();
 </script>
 <script>
-/* ---------- LIBRO DE GUARDIA: registro de QSO para QSL (comparte el registro del Generador QSL) ---------- */
-(function(){
-  const $ = id => document.getElementById(id);
-  if(!$('guardia') || typeof qslSaveQsos !== 'function') return;
-  const LSQ = 'pcbox-qsl-qsos', LSM = 'pcbox-gd-modo';
-  const SOLO = !!window.GD_SOLO;
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const BANDAS = [['70cm','70 cm','430.000'],['2m','2 m','144.000'],['6m','6 m','50.000'],['10m','10 m','28.000'],
-    ['12m','12 m','24.890'],['15m','15 m','21.000'],['17m','17 m','18.068'],['20m','20 m','14.000'],
-    ['30m','30 m','10.100'],['40m','40 m','7.000'],['80m','80 m','3.500'],['160m','160 m','1.800']];
-  const MODOS = ['SSB','USB','LSB','CW','FM','AM','DMR','DV','C4FM','FT8','FT4','RTTY','PSK31','SSTV','PKT','VOI'];
-  const utcFecha = () => new Date().toISOString().slice(0, 10);
-  const utcHora = () => new Date().toISOString().slice(11, 16);
-  const rstDef = m => (m === 'CW' || m === 'RTTY' || m === 'PSK31') ? '599' : '59';
-  const selB = $('gd-band'), selF = $('gd-fb'), selM = $('gd-mode'), com = $('gd-com');
-  let editUid = null, editIdx = -1, tMsg = null;
-
-  BANDAS.forEach(b => {
-    selB.insertAdjacentHTML('beforeend', '<option value="' + b[0] + '">' + b[1] + '</option>');
-    selF.insertAdjacentHTML('beforeend', '<option value="' + b[0] + '">' + b[1] + '</option>');
-  });
-  MODOS.forEach(m => selM.insertAdjacentHTML('beforeend', '<option>' + m + '</option>'));
-  const poner = (sel, v) => {
-    if(v && !Array.from(sel.options).some(o => o.value === v)) sel.insertAdjacentHTML('beforeend', '<option>' + esc(v) + '</option>');
-    sel.value = v || '';
-  };
-
-  /* ---- registro compartido ---- */
-  function leer(){
-    try{ const a = JSON.parse(localStorage.getItem(LSQ) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; }
-  }
-  function guardar(arr){
-    qslQsos = arr;
-    qslSaveQsos();
-    try{ qslRenderTabla(); }catch(e){}
-    pintar();
-  }
-  function avisar(t){
-    $('gd-msg').textContent = t;
-    clearTimeout(tMsg);
-    tMsg = setTimeout(() => { $('gd-msg').textContent = ''; }, 3500);
-  }
-  const cuenta = () => { $('gd-cnt').textContent = com.value.length + '/150'; };
-
-  /* ---- formulario ---- */
-  function limpiar(){
-    editUid = null; editIdx = -1;
-    $('gd-dx').value = ''; $('gd-ini').value = ''; $('gd-fin').value = ''; com.value = ''; cuenta(); $('gd-tel').value = '';
-    $('gd-fecha').value = utcFecha();
-    $('gd-rs').value = rstDef(selM.value); $('gd-rr').value = rstDef(selM.value);
-    $('gd-add').textContent = 'Registrar QSO';
-    $('gd-cancel').style.display = 'none';
-    $('gd-tit').textContent = 'Nuevo contacto';
-  }
-  function registrar(){
-    const dx = $('gd-dx').value.trim().toUpperCase();
-    if(!/^[A-Z0-9\/]{3,14}$/.test(dx)){ alert('Ingresa el indicativo del colega (3 a 14 letras o números).'); $('gd-dx').focus(); return; }
-    const pwr = $('gd-pwr').value.trim().replace(',', '.');
-    if(pwr && !/^\d{1,5}(\.\d+)?$/.test(pwr)){ alert('La potencia debe ser un número en watts.'); $('gd-pwr').focus(); return; }
-    const tel = $('gd-tel').value.trim() ? pcboxWa.normalizar($('gd-tel').value) : '';
-    if(tel === null){ alert('El WhatsApp debe tener el formato +56999998888 (signo +, prefijo del país y número, sin espacios).'); $('gd-tel').focus(); return; }
-    const nuevo = {
-      fechaHora: ($('gd-fecha').value || utcFecha()) + ' ' + ($('gd-ini').value || utcHora()),
-      horaFin: $('gd-fin').value || utcHora(),
-      opCall: ($('qsl-op-call') && $('qsl-op-call').value.trim().toUpperCase()) || '@@CALL@@',
-      dxCall: dx, freq: $('gd-freq').value.trim(), band: selB.value, mode: selM.value,
-      rstS: $('gd-rs').value.trim(), rstR: $('gd-rr').value.trim(), power: pwr, comments: com.value.trim().slice(0, 150), tel: tel
-    };
-    const arr = leer();
-    let i = -1;
-    if(editUid || editIdx >= 0){
-      i = editUid ? arr.findIndex(q => q && q.uid === editUid) : editIdx;
-      if(i >= 0 && arr[i]) arr[i] = Object.assign({}, arr[i], nuevo); else i = -1;
-    }
-    if(i < 0){ nuevo.fuente = 'guardia'; arr.push(nuevo); }
-    if(tel) pcboxWa.guardar(dx, tel);
-    guardar(arr);
-    const editado = i >= 0;
-    limpiar();
-    avisar((editado ? 'QSO actualizado: ' : 'QSO registrado: ') + dx);
-  }
-  function editar(q, i){
-    editUid = q.uid || null; editIdx = i;
-    const p = String(q.fechaHora || '').split(' ');
-    $('gd-dx').value = q.dxCall || ''; $('gd-fecha').value = p[0] || ''; $('gd-ini').value = p[1] || ''; $('gd-fin').value = q.horaFin || '';
-    poner(selB, q.band); poner(selM, q.mode);
-    $('gd-freq').value = q.freq || ''; $('gd-rs').value = q.rstS || ''; $('gd-rr').value = q.rstR || '';
-    $('gd-pwr').value = q.power || ''; com.value = q.comments || ''; cuenta(); $('gd-tel').value = q.tel || '';
-    $('gd-add').textContent = 'Guardar cambios';
-    $('gd-cancel').style.display = '';
-    $('gd-tit').textContent = 'Editando contacto con ' + (q.dxCall || '');
-    $('gd-dx').scrollIntoView({block: 'nearest'});
-  }
-
-  selB.addEventListener('change', () => { const b = BANDAS.find(x => x[0] === selB.value); if(b) $('gd-freq').value = b[2]; });
-  selM.addEventListener('change', () => {
-    ['gd-rs', 'gd-rr'].forEach(id => { const e = $(id); if(['', '59', '599'].indexOf(e.value.trim()) >= 0) e.value = rstDef(selM.value); });
-  });
-  $('gd-dx').addEventListener('input', e => {
-    const el = e.target, v = el.value.toUpperCase().replace(/[^A-Z0-9\/]/g, '');
-    if(v !== el.value) el.value = v;
-    if(v && !$('gd-tel').value && pcboxWa.tel(v)) $('gd-tel').value = pcboxWa.tel(v);
-    if(v && editUid === null && editIdx < 0 && !$('gd-ini').value){ $('gd-fecha').value = utcFecha(); $('gd-ini').value = utcHora(); }
-  });
-  $('gd-dx').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); registrar(); } });
-  com.addEventListener('input', cuenta);
-  $('gd-ini-now').addEventListener('click', () => { if(!$('gd-fecha').value) $('gd-fecha').value = utcFecha(); $('gd-ini').value = utcHora(); });
-  $('gd-fin-now').addEventListener('click', () => { $('gd-fin').value = utcHora(); });
-  $('gd-add').addEventListener('click', registrar);
-  $('gd-cancel').addEventListener('click', limpiar);
-  $('gd-limpiar').addEventListener('click', limpiar);
-  $('gd-ir-qsl').addEventListener('click', () => setView('qsl'));
-
-  /* ---- lista ---- */
-  function pintar(){
-    const todos = leer();
-    $('gd-meta').textContent = todos.length + ' QSO';
-    const q = $('gd-q').value.trim().toUpperCase(), fb = selF.value, n = parseInt($('gd-n').value, 10) || 20;
-    let filas = todos.map((x, i) => ({x: x, i: i})).filter(o => o.x);
-    if(q) filas = filas.filter(o => String(o.x.dxCall || '').toUpperCase().indexOf(q) >= 0);
-    if(fb) filas = filas.filter(o => o.x.band === fb);
-    filas.sort((a, b) => String(b.x.fechaHora || '').localeCompare(String(a.x.fechaHora || '')) || (b.i - a.i));
-    const total = filas.length;
-    filas = filas.slice(0, n);
-    $('gd-body').innerHTML = filas.length ? filas.map(o => {
-      const x = o.x, p = String(x.fechaHora || '').split(' '), f = (p[0] || '').split('-').reverse().join('-');
-      const id = x.uid ? ' data-uid="' + esc(x.uid) + '"' : ' data-i="' + o.i + '"';
-      const bt = (a, t) => '<button type="button" class="qsl-mini-btn" data-a="' + a + '"' + id + '>' + t + '</button> ';
-      return '<tr><td>' + esc(f) + '</td><td class="lh-call">' + esc(x.dxCall) + '</td>' +
-        '<td>' + esc(p[1] || '') + (x.horaFin ? '–' + esc(x.horaFin) : '') + '</td>' +
-        '<td>' + esc(x.band) + (x.freq ? '<br>' + esc(x.freq) : '') + '</td>' +
-        '<td class="lh-mode">' + esc(x.mode) + '</td><td>' + esc(x.rstS) + '/' + esc(x.rstR) + '</td>' +
-        '<td>' + esc(x.power || '') + '</td>' +
-        '<td title="' + esc(x.comments) + '" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(x.comments) + '</td>' +
-        '<td style="white-space:nowrap;">' + bt('qsl', 'QSL') + bt('wa', 'WhatsApp') + bt('edit', 'Editar') + bt('del', 'Borrar') + '</td></tr>';
-    }).join('') : '<tr><td colspan="9" class="lh-empty">' + (todos.length ? 'Sin resultados para el filtro' : 'Sin QSOs registrados') + '</td></tr>';
-    $('gd-pie').textContent = total > n ? 'Mostrando ' + n + ' de ' + total + ' QSO' : '';
-  }
-  $('gd-body').addEventListener('click', e => {
-    const b = e.target.closest('button[data-a]');
-    if(!b) return;
-    const arr = leer();
-    const i = b.dataset.uid ? arr.findIndex(q => q && q.uid === b.dataset.uid) : parseInt(b.dataset.i, 10);
-    const q = arr[i];
-    if(!q) return;
-    if(b.dataset.a === 'edit') editar(q, i);
-    else if(b.dataset.a === 'qsl'){ try{ qslDescargarUna(q); }catch(err){ alert('No se pudo generar la QSL: ' + err.message); } }
-    else if(b.dataset.a === 'wa') pcboxWa.qso(q);
-    else if(b.dataset.a === 'del'){
-      if(!confirm('¿Borrar el QSO con ' + (q.dxCall || '') + ' del registro?')) return;
-      arr.splice(i, 1);
-      if(editUid && q.uid === editUid) limpiar();
-      guardar(arr);
-    }
-  });
-  $('gd-q').addEventListener('input', pintar);
-  selF.addEventListener('change', pintar);
-  $('gd-n').addEventListener('change', pintar);
-
-  /* ---- en esta tarjeta / nueva pestaña / nueva ventana ---- */
-  let modo = SOLO ? 'tarjeta' : (localStorage.getItem(LSM) || 'tarjeta');
-  if(['tarjeta', 'pestana', 'ventana'].indexOf(modo) < 0) modo = 'tarjeta';
-  function abrirVentana(m){
-    const u = location.pathname + '?guardia=1';
-    try{
-      return m === 'ventana' ? window.open(u, 'pcbox-guardia', 'popup=yes,width=640,height=880,resizable=yes,scrollbars=yes')
-                             : window.open(u, '_blank');
-    }catch(e){ return null; }
-  }
-  function modoUI(){
-    document.querySelectorAll('#gd-seg button').forEach(b => b.classList.toggle('on', b.dataset.m === modo));
-    const fuera = modo !== 'tarjeta';
-    $('gd-cuerpo').style.display = fuera ? 'none' : '';
-    const av = $('gd-aviso');
-    av.style.display = fuera ? '' : 'none';
-    if(fuera) av.innerHTML = 'El libro de guardia está abierto en ' + (modo === 'pestana' ? 'una nueva pestaña' : 'una nueva ventana') +
-      '. Los QSO se guardan en el mismo registro del Generador QSL.<br><br>' +
-      '<button type="button" class="qsl-btn" data-g="abrir">Abrir de nuevo</button> <button type="button" class="qsl-btn" data-g="aqui">Usar en esta tarjeta</button>';
-  }
-  function elegir(m, abrir){
-    if(m !== 'tarjeta' && abrir && !abrirVentana(m)){
-      alert('El navegador bloqueó la nueva ' + (m === 'pestana' ? 'pestaña' : 'ventana') + '. Permite las ventanas emergentes para este sitio.');
-      m = 'tarjeta';
-    }
-    modo = m;
-    localStorage.setItem(LSM, m);
-    modoUI();
-  }
-  $('gd-seg').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if(b) elegir(b.dataset.m, true); });
-  $('gd-aviso').addEventListener('click', e => {
-    const b = e.target.closest('button[data-g]');
-    if(!b) return;
-    if(b.dataset.g === 'aqui') elegir('tarjeta', false); else elegir(modo, true);
-  });
-
-  /* ---- cambios hechos desde otra pestaña o ventana ---- */
-  window.addEventListener('storage', e => {
-    if(e.storageArea !== window.localStorage || e.key !== LSQ) return;
-    try{ qslQsos = JSON.parse(e.newValue || '[]'); }catch(err){ return; }
-    try{ qslRenderTabla(); }catch(err){}
-    pintar();
-  });
-
-  limpiar(); modoUI(); pintar();
-  if(SOLO){
-    document.title = 'Libro de guardia';
-    $('gd-ir-qsl').style.display = 'none';
-    try{
-      cardsCerradas = Object.keys(CARD_NOMBRES).filter(k => k !== 'guardia');
-      setView('guardia');
-    }catch(e){}
-  }
-})();
-</script>
-<script>
 /* ---------- ENVIAR POR WHATSAPP: abre el chat con el mensaje listo (enlace wa.me); los archivos se adjuntan a mano ---------- */
 window.pcboxWa = (function(){
   const LS = 'pcbox-wa-tel';
@@ -5429,7 +3917,7 @@ function lhQrz(c){
       var uid = decodeURIComponent(x.dataset.uid);
       var q = (qcCola || []).find(function(z){ return z.uid === uid; });
       if(!q || !q.email || q.estado === 'enviada') return;
-      m.insertAdjacentHTML('afterend', ' <button class="qsl-mini-btn" data-requiere-pieza="mail" data-send="' + encodeURIComponent(uid) + '" title="Enviar la QSL a ' + esc(q.email) + '">✉</button>');
+      m.insertAdjacentHTML('afterend', ' <button class="qsl-mini-btn" data-requiere-pieza="mail qsl" data-send="' + encodeURIComponent(uid) + '" title="Enviar la QSL a ' + esc(q.email) + '">✉</button>');
     });
   }
   var pintarOrig = qcPintar;
@@ -5474,7 +3962,7 @@ function lhQrz(c){
 
   // envio automatico: se dispara cuando se ingresa o actualiza un correo (lapiz o busqueda en QRZ)
   async function autoEnviar(emails){
-    if(localStorage.getItem('qc_auto') === '0' || !(window.DMRS_PIEZAS || {}).mail) return;   // sin la pieza Mail no hay envío automático
+    if(localStorage.getItem('qc_auto') === '0' || !(window.DMRS_PIEZAS || {}).mail || !(window.DMRS_PIEZAS || {}).qsl) return;   // sin las piezas Mail y QSL no hay envío automático
     var calls = Object.keys(emails || {}).filter(function(c){ return emails[c]; }).map(function(c){ return c.toUpperCase(); });
     if(!calls.length) return;
     var fresh; try{ fresh = await (await fetch(QC_API)).json(); }catch(e){ return; }
@@ -5500,7 +3988,7 @@ function lhQrz(c){
   if(m && !document.getElementById('qc-auto')){
     var l = document.createElement('label');
     l.style.cssText = 'margin-right:10px;font-size:.9em;cursor:pointer';
-    l.setAttribute('data-requiere-pieza', 'mail');
+    l.setAttribute('data-requiere-pieza', 'mail qsl');
     l.innerHTML = '<input type="checkbox" id="qc-auto"> Envío automático al ingresar el correo';
     m.parentNode.insertBefore(l, m);
     var c = l.firstChild; c.checked = localStorage.getItem('qc_auto') !== '0';
@@ -5671,15 +4159,15 @@ function hsnxFecha(){
    Funciona también con elementos que el JS crea después. El estado cambia al reiniciar, como todo el sistema de piezas. */
 (function(){
   var CARGADAS = {/*DMRSHACK:PIEZAS*/};
-  var NOMBRES = {mail: 'Correo (Gmail)', aprs: 'APRS'};
+  var NOMBRES = {mail: 'Correo (Gmail)', aprs: 'APRS', qsl: 'Generador QSL', protocolos: 'Protocolos', brandmeister: 'BrandMeister', radioid: 'RadioID'};
   window.DMRS_PIEZAS = CARGADAS;
   var nombre = function(id){ return CARGADAS[id] || NOMBRES[id] || id; };
   function marcar(){
     document.querySelectorAll('[data-requiere-pieza]').forEach(function(el){
-      var id = el.getAttribute('data-requiere-pieza'), falta = !CARGADAS[id];
+      var faltan = el.getAttribute('data-requiere-pieza').split(/\s+/).filter(function(i){ return !CARGADAS[i]; }), falta = faltan.length > 0;
       if(el.classList.contains('pz-off') !== falta) el.classList.toggle('pz-off', falta);
       if(falta){
-        var t = 'Necesita la pieza ' + nombre(id);
+        var t = 'Necesita la pieza ' + faltan.map(nombre).join(' y ');
         if(el.getAttribute('title') !== t) el.setAttribute('title', t);
         el.setAttribute('aria-disabled', 'true');
       }
@@ -5694,10 +4182,10 @@ function hsnxFecha(){
   document.addEventListener('click', function(e){
     var el = e.target && e.target.closest ? e.target.closest('[data-requiere-pieza]') : null;
     if(!el) return;
-    var id = el.getAttribute('data-requiere-pieza');
-    if(CARGADAS[id]) return;
+    var faltan = el.getAttribute('data-requiere-pieza').split(/\s+/).filter(function(i){ return !CARGADAS[i]; });
+    if(!faltan.length) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    aviso('Esta función necesita la pieza ' + nombre(id) + '. Actívala o instálala en Configuración → Piezas.');
+    aviso('Esta función necesita la pieza ' + faltan.map(nombre).join(' y ') + '. Actívala o instálala en Configuración → Piezas.');
   }, true);
   var pendiente = null;
   new MutationObserver(function(){ clearTimeout(pendiente); pendiente = setTimeout(marcar, 80); })

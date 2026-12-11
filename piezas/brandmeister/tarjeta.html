@@ -1,0 +1,28 @@
+      <!-- BRANDMEISTER -->
+      <section class="card span2" id="brandmeister" style="--accent:var(--amber)">
+        <div class="card-head">
+          <span class="card-title">BRANDMEISTER</span>
+          <span class="card-meta">TG activo</span>
+        </div>
+        <div class="card-body">
+          <div class="stat-row"><span class="stat-label">TG actual</span><span class="stat-value" id="bm-tg">--</span></div>
+          <div class="stat-row"><span class="stat-label">Último</span><span class="stat-value" id="bm-ultimo">--</span></div>
+          <div style="height:6px"></div>
+          <div class="card-meta" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">TGs seguidos
+            <button type="button" class="lh-chip" id="bm-seg-cfg" title="Elegir los TGs seguidos (los mismos de Configuración → BrandMeister)">⚙ TGs</button></div>
+          <div id="bm-seg-form" style="display:none;margin-bottom:6px;">
+            <input type="text" id="bm-seg-tgs" placeholder="TGs separados por coma (máx. 10)" style="width:65%">
+            <button type="button" class="lh-chip" id="bm-seg-ok">Guardar</button> <span id="bm-seg-msg" style="opacity:.8"></span>
+          </div>
+          <div id="bm-tgs-seguidos"><div class="empty-state">Cargando...</div></div>
+          <div style="height:6px"></div>
+          <div class="card-meta" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;">Actividad reciente
+            <button type="button" class="lh-chip" id="bm-act-cfg" title="Elegir los TGs cuya actividad se muestra abajo">⚙ Vigilar</button></div>
+          <div id="bm-act-form" style="display:none;margin-bottom:6px;">
+            <input type="text" id="bm-act-tgs" placeholder="TGs separados por coma (máx. 5)" style="width:65%">
+            <button type="button" class="lh-chip" id="bm-act-ok">Guardar</button> <span id="bm-act-msg" style="opacity:.8"></span>
+          </div>
+          <div id="bm-act-lista"><div class="empty-state">Sin TGs elegidos (pulsa ⚙ Vigilar)</div></div>
+          <div id="bm-tgs-inactivos" style="display:none"></div>
+        </div>
+      </section>
