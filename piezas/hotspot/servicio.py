@@ -347,3 +347,11 @@ if __name__ == "__main__":
     for s in range(1, SLOTS + 1):
         threading.Thread(target=worker, args=(s,), daemon=True).start()
     app.run(host="0.0.0.0", port=PORT)
+
+
+# --- DMRShack: arranque como pieza (el bloque __main__ de pcbox no corre cuando se carga como módulo) ---
+def arrancar_workers():
+    if not os.path.exists(HOTSPOTS_PATH):
+        escribir_lista([dict(h) for h in DEFAULT_LIST])
+    for s in range(1, SLOTS + 1):
+        threading.Thread(target=worker, args=(s,), daemon=True).start()

@@ -1,0 +1,42 @@
+<style>
+#hsnx .nx{background:#05070d;padding:10px;color:#cfd8ff;}
+#hsnx.nx-off .nx{filter:grayscale(1);opacity:.55;}
+.nx-top{display:flex;justify-content:space-between;align-items:center;border:1px solid #2a3a5c;border-radius:6px;padding:6px 8px;gap:8px;}
+.nx-mm{font:900 22px sans-serif;color:#4d7cff;letter-spacing:1px;}
+.nx-bd{display:inline-block;font:900 18px sans-serif;color:#05070d;border-radius:5px;padding:2px 10px;}
+.nx-sm{font-size:11px;color:#9fb0e0;font-family:var(--mono);}
+.nx-fr{text-align:right;font-size:13px;font-family:var(--mono);}
+.nx .nx-fr b,.nx-row b{color:#fff;}
+.nx-row{display:flex;gap:4px;margin:6px 0;font-size:10px;color:#9fb0e0;}
+.nx-row span{flex:1;border:1px solid #2a3a5c;border-radius:5px;padding:4px;text-align:center;}
+.nx-row b{display:block;font-size:13px;font-family:var(--mono);}
+.nx-main{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #2a3a5c;border-radius:6px;padding:6px;}
+.nx-big{font:700 clamp(28px,3.4vw,44px) var(--mono);color:#4d7cff;line-height:1.15;}
+.nx-mid{font-size:13px;font-family:var(--mono);}
+.nx-seg{color:#fff;margin-left:.4em;text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 26px #cfeaff;}
+.nx-foot{margin-top:6px;font-size:11px;color:#9fb0e0;font-family:var(--mono);border:1px solid #2a3a5c;border-radius:5px;padding:4px 6px;}
+.nx-skin-on{padding:0 !important;background:transparent !important;}
+#nx-skin .hs{border-radius:6px;}
+.nx-flg{font-size:.8em;margin-right:.3em;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+</style>
+      <!-- PANTALLA HOTSPOT (estilo Nextion) -->
+      <section class="card" id="hsnx" style="--accent:#4d7cff">
+        <div class="card-head">
+          <span class="card-title">PANTALLA HOTSPOT</span>
+          <button type="button" class="nx-opt-btn" id="nx-opt-btn" title="Cambiar skin de la pantalla">⚙ Opciones</button>
+          <button type="button" class="nx-live-btn" id="nx-live-btn" data-requiere-pieza="grabaciones" title="Escuchar en vivo la transmisión activa">🔊</button>
+          <span class="card-meta" id="nx-estado">--</span>
+        </div>
+        <div class="card-body nx">
+          <div class="nx-top">
+            <div><div id="nx-logo"></div><div class="nx-sm" id="nx-dt">--</div></div>
+            <div class="nx-fr">TX <b id="nx-tx">--</b> MHz<br>RX <b id="nx-rx">--</b> MHz</div>
+          </div>
+          <div class="nx-row">
+            <span>TEMP<b id="nx-t">--</b></span><span>CPU<b id="nx-f">--</b></span><span>CARGA<b id="nx-l">--</b></span><span data-requiere-pieza="ranking">PTT HOY<b id="nx-q">--</b></span>
+          </div>
+          <div class="nx-main" id="nx-main"></div>
+          <div class="nx-foot" id="nx-foot">MMDVM GATEWAY</div>
+          <div id="nx-skin" style="display:none"></div>
+        </div>
+      </section>

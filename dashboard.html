@@ -362,177 +362,7 @@ body.sb-fijo.sb-oculto #sb-toggle{left:0}
 .card.hs-solo1 .card-head::after{content:'solo HS 1';font-size:0.7em;color:var(--amber);margin-left:10px;letter-spacing:1px;}
 
 /* ---------- Tarjeta Pantalla Hotspot (estilo Nextion MMDVM) ---------- */
-#hsnx .nx{background:#05070d;padding:10px;color:#cfd8ff;}
-#hsnx.nx-off .nx{filter:grayscale(1);opacity:.55;}
-.nx-top{display:flex;justify-content:space-between;align-items:center;border:1px solid #2a3a5c;border-radius:6px;padding:6px 8px;gap:8px;}
-.nx-mm{font:900 22px sans-serif;color:#4d7cff;letter-spacing:1px;}
-.nx-bd{display:inline-block;font:900 18px sans-serif;color:#05070d;border-radius:5px;padding:2px 10px;}
-.nx-sm{font-size:11px;color:#9fb0e0;font-family:var(--mono);}
-.nx-fr{text-align:right;font-size:13px;font-family:var(--mono);}
-.nx .nx-fr b,.nx-row b{color:#fff;}
-.nx-row{display:flex;gap:4px;margin:6px 0;font-size:10px;color:#9fb0e0;}
-.nx-row span{flex:1;border:1px solid #2a3a5c;border-radius:5px;padding:4px;text-align:center;}
-.nx-row b{display:block;font-size:13px;font-family:var(--mono);}
-.nx-main{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #2a3a5c;border-radius:6px;padding:6px;}
-.nx-big{font:700 clamp(28px,3.4vw,44px) var(--mono);color:#4d7cff;line-height:1.15;}
-.nx-mid{font-size:13px;font-family:var(--mono);}
-.nx-seg{color:#fff;margin-left:.4em;text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 26px #cfeaff;}
-.nx-foot{margin-top:6px;font-size:11px;color:#9fb0e0;font-family:var(--mono);border:1px solid #2a3a5c;border-radius:5px;padding:4px 6px;}
-.nx-skin-on{padding:0 !important;background:transparent !important;}
-#nx-skin .hs{border-radius:6px;}
-.nx-flg{font-size:.8em;margin-right:.3em;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 </style>
-<script>
-window.HSSkins=(function(){
-var CC={'chile':'CL','argentina':'AR','brasil':'BR','brazil':'BR','uruguay':'UY','paraguay':'PY','bolivia':'BO','peru':'PE','per\u00fa':'PE','ecuador':'EC','colombia':'CO','venezuela':'VE','mexico':'MX','m\u00e9xico':'MX','spain':'ES','espa\u00f1a':'ES','united states':'US','usa':'US','canada':'CA','germany':'DE','france':'FR','italy':'IT','portugal':'PT','united kingdom':'GB','england':'GB','japan':'JP','australia':'AU','cuba':'CU','costa rica':'CR','panama':'PA','panam\u00e1':'PA','guatemala':'GT','el salvador':'SV','honduras':'HN','nicaragua':'NI','dominican republic':'DO','puerto rico':'PR'};
-function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
-var CCX={'afghanistan':'AF','albania':'AL','algeria':'DZ','andorra':'AD','angola':'AO','armenia':'AM','austria':'AT','azerbaijan':'AZ','bahamas':'BS','bahrain':'BH','bangladesh':'BD','barbados':'BB','belarus':'BY','belgium':'BE','belize':'BZ','bermuda':'BM','bosnia and herzegovina':'BA','bulgaria':'BG','cambodia':'KH','china':'CN','croatia':'HR','cyprus':'CY','czech republic':'CZ','czechia':'CZ','denmark':'DK','egypt':'EG','estonia':'EE','finland':'FI','georgia':'GE','greece':'GR','guyana':'GY','haiti':'HT','hong kong':'HK','hungary':'HU','iceland':'IS','india':'IN','indonesia':'ID','iran':'IR','iraq':'IQ','ireland':'IE','israel':'IL','jamaica':'JM','jordan':'JO','kazakhstan':'KZ','kenya':'KE','south korea':'KR','republic of korea':'KR','korea':'KR','kuwait':'KW','latvia':'LV','lebanon':'LB','lithuania':'LT','luxembourg':'LU','malaysia':'MY','malta':'MT','moldova':'MD','monaco':'MC','morocco':'MA','netherlands':'NL','new zealand':'NZ','nigeria':'NG','north macedonia':'MK','norway':'NO','pakistan':'PK','philippines':'PH','poland':'PL','qatar':'QA','romania':'RO','russia':'RU','russian federation':'RU','saudi arabia':'SA','serbia':'RS','singapore':'SG','slovakia':'SK','slovenia':'SI','south africa':'ZA','sweden':'SE','switzerland':'CH','taiwan':'TW','thailand':'TH','trinidad and tobago':'TT','tunisia':'TN','turkey':'TR','ukraine':'UA','united arab emirates':'AE','vietnam':'VN','scotland':'GB','wales':'GB','northern ireland':'GB','great britain':'GB','uk':'GB','fed. rep. of germany':'DE','estados unidos':'US','alemania':'DE','francia':'FR','italia':'IT','reino unido':'GB','rep\u00fablica dominicana':'DO','suriname':'SR','french guiana':'GF','martinique':'MQ','guadeloupe':'GP','aruba':'AW','curacao':'CW','guam':'GU','hawaii':'US','alaska':'US','canary islands':'ES','balearic islands':'ES','easter island':'CL','juan fernandez islands':'CL','galapagos islands':'EC'};
-var PF=[[/^(KP4|NP4|WP4)/,'PR'],[/^(CA|CB|CC|CD|CE|XQ|XR|3G)/,'CL'],[/^(LO|LP|LQ|LR|LS|LT|LU|LV|LW|AY|AZ|L[2-9])/,'AR'],[/^(PP|PQ|PR|PS|PT|PU|PV|PW|PX|PY|ZV|ZW|ZX|ZY|ZZ)/,'BR'],[/^(CV|CW|CX)/,'UY'],[/^ZP/,'PY'],[/^CP/,'BO'],[/^(OA|OB|OC|4T)/,'PE'],[/^(HC|HD)/,'EC'],[/^(HJ|HK|5J|5K)/,'CO'],[/^(YV|YW|YX|YY|4M)/,'VE'],[/^(XA|XB|XC|XD|XE|XF|4A|4B|4C|6D|6E|6F|6G|6H|6I|6J)/,'MX'],[/^(EA|EB|EC|ED|EE|EF|EG|EH)/,'ES'],[/^(CQ|CR|CS|CT)/,'PT'],[/^D[A-R]/,'DE'],[/^(F|HW|HX|HY|TM)/,'FR'],[/^I[0-9A-Z]/,'IT'],[/^(G|M|2E|2I|2M|2W)/,'GB'],[/^(J[A-S]|7[J-N]|8[J-N])/,'JP'],[/^(VK|AX)/,'AU'],[/^(VE|VA|VO|VY|C[F-K])/,'CA'],[/^(CM|CO|T4)/,'CU'],[/^(TI|TE)/,'CR'],[/^(HP|HO|H3|H8|H9|3E|3F)/,'PA'],[/^(TG|TD)/,'GT'],[/^(YS|HU)/,'SV'],[/^(HR|HQ)/,'HN'],[/^(YN|HT|H6|H7)/,'NI'],[/^HI/,'DO'],[/^(W|K|N|A[A-L])/,'US']];
-function flag(c,call){c=String(c||'').trim();var l=c.toLowerCase(),k=CC[l]||CCX[l]||(/^[A-Za-z]{2}$/.test(c)?c.toUpperCase():'');
- if(!k&&call){var p=String(call).toUpperCase().split('/')[0];for(var i=0;i<PF.length;i++){if(PF[i][0].test(p)){k=PF[i][1];break}}}
- return k?{cc:k,e:String.fromCodePoint(127397+k.charCodeAt(0),127397+k.charCodeAt(1))}:{cc:'',e:''}}
-function flagInject(id,el,d){
- if(!act(d)||id==='ea5sw'||id==='bandera')return;var f=flag(d.country,d.call);if(!f.e)return;
- var mk=function(){var i=document.createElement('i');i.className='flg';i.textContent=f.e;i.title=d.country||f.cc;return i},t;
- if(id==='g4klx'){t=el.querySelector('.sl b');if(t)t.insertBefore(mk(),t.firstChild)}
- else if(id==='on7lds'){t=el.querySelector('.call');if(t)t.insertBefore(mk(),t.firstChild)}
- else if(id==='wablue'||id==='wagreen'){t=el.querySelector('.pn .badge');if(t){var w=document.createElement('div');w.className='bdrow';t.parentNode.insertBefore(w,t);w.appendChild(t);w.appendChild(mk())}}}
-function bars(r){var n=(r==null||isNaN(r))?0:Math.max(0,Math.min(4,Math.round((r+110)/12)));
- return '<span class="bars">'+[1,2,3,4].map(function(i){return '<i'+(i<=n?' class="on"':'')+' style="height:'+(i*25)+'%"></i>'}).join('')+'</span>'}
-function act(d){return d.mode==='active'}
-function own(d){return (d.owner&&d.owner.call||'')}
-function oid(d){return (d.owner&&d.owner.id||'')}
-function lh(d,n){return (d.lh||[]).slice(0,n).map(function(x){return '<div class="li"><b>'+E(x.call)+'</b><span>'+E(x.proto||'')+'</span><em>TG '+E(x.tg)+'</em><u>'+E(x.time||'')+'</u></div>'}).join('')}
-function foot(d){return '<div class="ft"><span>TX '+E(d.tx)+'</span><span>RX '+E(d.rx)+'</span><span>'+E(d.temp)+'\u00b0C</span><span>Carga '+E(d.cpu)+(d.mhz?' '+E(d.mhz)+'MHz':'')+'</span></div>'}
-function wa(d){
- return '<div class="top"><span>MMDVM Voice Modem \u00b7 Simplex</span><span>'+E(d.time)+'</span></div>'+
- (act(d)
-  ?'<div class="pn"><i class="badge">'+E(d.proto)+'</i><div class="call">'+E(d.call)+'</div><div class="sub">'+E(d.name)+' \u00b7 TG '+E(d.tg)+' '+E(d.tgName)+'</div><div class="row">'+bars(d.rssi)+'<b>'+E(d.secs)+' s</b><span>BER '+E(d.ber)+'%</span></div></div>'
-  :'<div class="pn"><div class="clock">'+E(d.time)+'</div><div class="sub">'+E(d.date)+'</div><div class="sub">\u00daltimo: '+E(d.lh&&d.lh[0]?d.lh[0].call+' \u00b7 TG '+d.lh[0].tg:'-')+' \u00b7 QSO hoy '+E(d.qsoHoy)+'</div></div>')+foot(d)}
-/* PISTAR-INICIO: skin LCD Pi-Star (segmentos oscuros sobre panel retroiluminado) */
-function psH(y){return '1,'+y+' 1.8,'+(y-.8)+' 4.2,'+(y-.8)+' 5,'+y+' 4.2,'+(y+.8)+' 1.8,'+(y+.8)}
-function psV(x,a,b){return x+','+a+' '+(x+.8)+','+(a+.8)+' '+(x+.8)+','+(b-.8)+' '+x+','+b+' '+(x-.8)+','+(b-.8)+' '+(x-.8)+','+(a+.8)}
-var PS_SP={a:psH(.8),g:psH(5),d:psH(9.2),f:psV(.8,1.2,4.4),b:psV(5.2,1.2,4.4),e:psV(.8,5.6,8.8),c:psV(5.2,5.6,8.8)};
-var PS_SM={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgecd','7':'abc','8':'abcdefg','9':'abcdfg','-':'g'};
-function psSeg(s,h){
- s=String(s==null?'':s);var x=0,o='';
- for(var i=0;i<s.length;i++){var c=s.charAt(i);
-  if(c===':'){o+='<rect class="on" x="'+(x+.9)+'" y="2.8" width="1.3" height="1.3"/><rect class="on" x="'+(x+.9)+'" y="5.9" width="1.3" height="1.3"/>';x+=3}
-  else if(c==='.'){o+='<rect class="on" x="'+(x+.6)+'" y="8.5" width="1.4" height="1.4"/>';x+=2.6}
-  else if(PS_SM[c]!==undefined){var on=PS_SM[c];'abcdefg'.split('').forEach(function(k){o+='<polygon class="'+(on.indexOf(k)>=0?'on':'off')+'" points="'+PS_SP[k]+'" transform="translate('+x+',0)"/>'});x+=7}
-  else x+=3.5}
- var w=x+1.2;
- return '<svg viewBox="0 0 '+w.toFixed(1)+' 10" style="height:'+h+'cqw;width:'+(w*h/10).toFixed(2)+'cqw"><g transform="translate(1.05,0) skewX(-6)">'+o+'</g></svg>'}
-function pistar(d){
- var f=flag(d.country,d.call),a=act(d);
- var hd='<div class="r1"><b>'+E(own(d))+'</b>'+(a?'<span class="tag">'+E(d.proto)+'</span>':'<span>En espera</span>')+'</div>';
- var fr='<div class="lc"><span>TX</span>'+psSeg(d.tx,5.2)+'<span class="u">MHz</span><span>RX</span>'+psSeg(d.rx,5.2)+'<span class="u">MHz</span></div>';
- var st=function(t,v,u){return '<div class="st"><small>'+t+'</small><div>'+psSeg(v,5.2)+(u?'<span class="u">'+u+'</span>':'')+'</div></div>'};
- var sts='<div class="sts">'+st('TEMP',d.temp,'\u00b0C')+st('CPU',d.mhz!=null?d.mhz:'--')+st('CARGA',d.cpu)+st('PTT HOY',d.qsoHoy)+'</div>';
- var body=a
-  ?'<div class="call">'+(f.e?'<i class="flg">'+f.e+'</i>':'')+E(d.call)+'</div><div class="sub">'+E(d.name)+(d.country?' \u00b7 '+E(d.country):'')+'</div>'+
-   '<div class="lc"><span>TG '+E(d.tg)+(d.tgName?' '+E(d.tgName):'')+'</span>'+bars(d.rssi)+psSeg(String(d.secs),6.4)+'<span class="u">s</span><span>BER '+E(d.ber)+'%</span></div>'
-  :'<div class="clk">'+psSeg(d.time,17)+'</div><div class="sub">'+E(d.date)+(d.lh&&d.lh[0]?' \u00b7 \u00daltimo '+E(d.lh[0].call)+' TG '+E(d.lh[0].tg):'')+'</div>';
- return hd+body+fr+sts}
-var PISTAR_CSS=['.hs-pistar{background-color:#c9d1b2;background-image:radial-gradient(ellipse at 50% 35%,#dde4cb 0%,#c9d1b2 60%,#b9c19f 100%);color:#2f3629;box-shadow:inset 0 0 5cqw rgba(70,80,45,.45);padding:3.5cqw;gap:0;justify-content:space-between;box-sizing:border-box}',
-'.hs-pistar>*{flex:none;box-sizing:border-box;overflow:visible;margin:0}',
-'.hs-pistar .r1{height:7.5cqw;display:flex;align-items:center;justify-content:space-between;font-size:5.4cqw;line-height:1;border-bottom:.4cqw solid rgba(47,54,41,.35)}',
-'.hs-pistar .tag{background:#2f3629;color:#cfd7b8;font-weight:700;font-size:4.2cqw;line-height:1;padding:.9cqw 2.6cqw;border-radius:1cqw}',
-'.hs-pistar .call{height:15cqw;display:flex;align-items:center;justify-content:center;font-size:12.5cqw;line-height:1;white-space:nowrap;color:#2f3629;text-shadow:.3cqw .3cqw 0 rgba(255,255,255,.25)}',
-'.hs-pistar .call .flg{font-size:7.5cqw;line-height:1;margin-right:2cqw}',
-'.hs-pistar .sub{height:5cqw;line-height:5cqw;font-size:3.9cqw;text-align:center;white-space:nowrap;opacity:.85}',
-'.hs-pistar .clk{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:0}',
-'.hs-pistar .lc{height:7cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;white-space:nowrap;font-size:3.8cqw;line-height:1}',
-'.hs-pistar svg{display:block;flex:none;overflow:visible}',
-'.hs-pistar .u{font-size:3.2cqw;opacity:.8}.hs-pistar .bars{color:#2f3629}',
-'.hs-pistar .sts{height:12.5cqw;display:flex;gap:1.6cqw}',
-'.hs-pistar .st{flex:1;min-width:0;height:100%;border:.4cqw solid rgba(47,54,41,.4);border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;font-size:3cqw;line-height:1;white-space:nowrap}',
-'.hs-pistar .st small{font-size:3cqw;line-height:1;opacity:.8}.hs-pistar .st>div{display:flex;align-items:center;gap:1cqw;height:5.2cqw}',
-'.hs-pistar svg .on{fill:#2f3629}.hs-pistar svg .off{fill:#2f3629;opacity:.07}'].join('');
-/* PISTAR-FIN */
-/* BANDERA-INICIO: skin con la bandera del pais de fondo */
-function bandera(d){
- if(!act(d))return '<div class="clock">'+E(d.time)+'</div><div class="sub">'+E(d.date)+' \u00b7 QSO hoy '+E(d.qsoHoy)+'</div>'+foot(d);
- var f=flag(d.country,d.call),cc=f.cc.toLowerCase(),nm=String(d.name||'').trim().split(/\s+/)[0],
-  pl=[d.city,(d.state&&d.state!==d.city)?d.state:''].filter(function(x){return x}).join(' - ');
- return (cc?'<img class="bgf" alt="" data-cc="'+cc+'" src="flags/'+cc+'.svg" onerror="this.onerror=null;this.src=\'https://flagcdn.com/w640/'+cc+'.png\'">':'')+'<div class="vel"></div>'+
-  '<div class="bx1"><div class="call">'+E(d.call)+'</div></div>'+
-  (nm?'<div class="bx2"><div class="sub">'+E(nm)+'</div></div>':'')+
-  (pl||d.country?'<div class="bx3">'+(pl?'<div class="mid">'+E(pl)+'</div>':'')+(d.country?'<div class="sub">'+E(d.country)+'</div>':'')+'</div>':'')+
-  '<div class="pill">'+E(d.proto)+(d.tg?' \u00b7 TG '+E(d.tg):'')+' \u00b7 '+E(d.secs)+' s</div>'}
-var BANDERA_CSS='.hs-bandera{position:relative;background-color:#0b1426;background-image:radial-gradient(ellipse at 50% 30%,#16264a 0%,#0b1426 70%);color:#fff;justify-content:center;align-items:center;gap:2.2cqw;padding:4cqw}'+
-'.hs-bandera>*{position:relative;z-index:2;flex:none}'+
-'.hs-bandera>.bgf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}'+
-'.hs-bandera>.vel{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.12)}'+
-'.hs-bandera>.ft{align-self:stretch}'+
-'.hs-bandera .bx1{width:86%;background:rgba(18,72,160,.93);border:.6cqw solid rgba(255,255,255,.9);border-radius:2.4cqw;padding:2cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.45)}'+
-'.hs-bandera .bx1 .call{font-size:14cqw;color:#fff}'+
-'.hs-bandera .bx2{width:56%;background:rgba(14,48,120,.93);border:.5cqw solid rgba(255,255,255,.8);border-radius:2cqw;padding:1.2cqw 2cqw}'+
-'.hs-bandera .bx2 .sub{font-size:6cqw;font-weight:700;color:#ffd54f;text-transform:uppercase}'+
-'.hs-bandera .bx3{width:80%;background:rgba(40,10,14,.55);border:.4cqw solid rgba(255,255,255,.25);border-radius:2cqw;padding:1.6cqw 2cqw;text-shadow:0 .2cqw .6cqw #000}'+
-'.hs-bandera .bx3 .mid{font-size:5.4cqw;font-weight:700;color:#fff;text-transform:uppercase}'+
-'.hs-bandera .bx3 .sub{font-size:5cqw;font-weight:700;color:#7fffd4;text-transform:uppercase}'+
-'.hs-bandera .pill{font-size:3.2cqw;background:rgba(0,0,0,.55);padding:.6cqw 2.4cqw;border-radius:3cqw;white-space:nowrap}';
-/* BANDERA-FIN */
-var skins={
- pistar:pistar,
- bandera:bandera,
- g4klx:function(d){return '<div class="r1"><b>'+E(own(d))+'</b><span>'+E(oid(d))+'</span></div>'+
-  (act(d)?'<div class="pg">'+E(d.proto)+'</div><div class="sl"><span>Slot 2</span><b>'+E(d.call)+'</b><em>TG '+E(d.tg)+'</em></div><div class="mid">'+E(d.name)+' \u00b7 '+E(d.secs)+' s</div>'
-         :'<div class="pg">MMDVM</div><div class="mid big">Listening</div>')+'<div class="ft"><span>'+E(d.date)+'</span><span>'+E(d.time)+'</span></div>'},
- on7lds:function(d){return '<div class="r1"><b>'+E(own(d))+'</b><span>'+E(oid(d))+'</span><em>'+E(d.time)+'</em></div>'+
-  (act(d)?'<div class="pg">'+E(d.proto)+' \u00b7 TG '+E(d.tg)+'</div><div class="call">'+E(d.call)+'</div><div class="mid">'+E(d.name)+' \u00b7 '+E(d.secs)+' s \u00b7 BER '+E(d.ber)+'%</div>'
-         :'<div class="pg">MMDVM</div><div class="mid big">'+E(d.date)+'</div><div class="mid">QSO hoy '+E(d.qsoHoy)+'</div>')+
-  '<div class="ft"><span>'+E(d.iface)+' '+E(d.ip)+'</span><span>'+E(d.temp)+'\u00b0C</span><span>Carga '+E(d.cpu)+'</span></div>'},
- wablue:wa, wagreen:wa,
- ea5sw:function(d){var f=flag(d.country,d.call);
-  var head=act(d)
-   ?'<div class="hd"><div class="fl">'+(f.e||'')+'<small>'+E(f.cc)+'</small></div><div class="who"><div class="call">'+E(d.call)+'</div><div class="sub">'+E(d.name)+'</div><div class="sub">'+E(d.country)+'</div><div class="chip">'+E(d.proto)+' \u00b7 TG '+E(d.tg)+' \u00b7 '+E(d.secs)+' s</div></div></div>'
-   :'<div class="hd"><div class="who"><div class="clock">'+E(d.time)+'</div><div class="sub">'+E(d.date)+' \u00b7 QSO hoy '+E(d.qsoHoy)+'</div></div></div>';
-  return head+'<div class="lhl">'+lh(d,6)+'</div>'+foot(d)}
-};
-var list=[
- {id:'g4klx',name:'G4KLX cl\u00e1sico',src:'g4klx/MMDVMHost'},
- {id:'on7lds',name:'ON7LDS con IP',src:'ON7LDS / Nextion Driver'},
- {id:'wablue',name:'WA6HXG azul',src:'WA6HXG Blue1'},
- {id:'wagreen',name:'WA6HXG verde',src:'WA6HXG Green1'},
- {id:'ea5sw',name:'EA5SW banderas',src:'ea5gvk EA5SW-Flags'},
- {id:'pistar',name:'LCD Pi-Star',src:'Pi-Star MCP'},
- {id:'bandera',name:'Bandera completa',src:'bandera del pa\u00eds de fondo'}];
-var CSS='.hs{container-type:inline-size;aspect-ratio:3/2;width:100%;box-sizing:border-box;padding:3cqw;display:flex;flex-direction:column;gap:1.6cqw;overflow:hidden;font-family:"DejaVu Sans Mono",monospace;font-size:3.6cqw;line-height:1.15}'+
-'.hs b{font-weight:700}.hs em{font-style:normal}.hs u{text-decoration:none}.hs>*{font-size:3.6cqw}'+
-'.hs .r1,.hs .ft,.hs .top,.hs .sl,.hs .row{display:flex;justify-content:space-between;align-items:center;gap:2cqw}'+
-'.hs .ft{margin-top:auto;font-size:3.1cqw;opacity:.85}.hs .big{font-size:10cqw;text-align:center;margin:auto 0}.hs .mid{text-align:center}'+
-'.hs .call{font-size:13cqw;font-weight:700;text-align:center;line-height:1}.hs .clock{font-size:16cqw;font-weight:700;text-align:center;line-height:1}.hs .sub{text-align:center;font-size:3.6cqw}'+
-'.hs .pg{text-align:center;font-size:5cqw;font-weight:700}.hs .sl{font-size:5cqw}'+
-'.hs-g4klx{background:#000;color:#fff}.hs-g4klx .pg{color:#4dd0e1}.hs-g4klx .sl{border-top:.4cqw solid #4dd0e1;border-bottom:.4cqw solid #4dd0e1;padding:1.5cqw 0}.hs-g4klx .sl em{color:#ffd54f}.hs-g4klx .call{font-size:11cqw}'+
-'.hs-on7lds{background:#0a0a14;color:#e6e6e6}.hs-on7lds .pg{color:#ffd54f}.hs-on7lds .r1 em{color:#ffd54f}.hs-on7lds .call{color:#fff}'+
-'.hs-wablue,.hs-wagreen{font-family:system-ui,sans-serif}.hs-wablue{--bg:#0b3a7e;--pn:#0a2f66;--ln:#4aa3ff;--tx:#d6ebff;--ac:#ffffff}.hs-wagreen{--bg:#0a4a1c;--pn:#073a15;--ln:#3dff7a;--tx:#d6ffe0;--ac:#ffffff}'+
-'.hs-wablue,.hs-wagreen{background:var(--bg);color:var(--tx)}.hs .top{font-size:3cqw;opacity:.9}.hs .pn{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;background:var(--pn);border:.5cqw solid var(--ln);border-radius:1.5cqw;padding:2cqw}.hs .pn .call,.hs .pn .clock{color:var(--ac)}'+
-'.hs .badge{align-self:center;font-style:normal;font-weight:700;font-size:4cqw;padding:.4cqw 3cqw;border:.4cqw solid var(--ln);border-radius:5cqw}.hs .row{justify-content:center;gap:4cqw}'+
-'.hs .bars{display:inline-flex;align-items:flex-end;gap:.6cqw;height:5cqw}.hs .bars i{width:1.4cqw;background:currentColor;opacity:.25}.hs .bars i.on{opacity:1}'+
-'.hs-ea5sw{background:#14110d;color:#f2e6c9}.hs-ea5sw .hd{display:flex;gap:3cqw;align-items:center;justify-content:center}.hs-ea5sw .fl{width:24cqw;height:16cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11cqw;border:.4cqw solid #ff9800;border-radius:1cqw;line-height:1}.hs-ea5sw .fl small{font-size:3cqw;color:#ff9800}'+
-'.hs-ea5sw .who{flex:1}.hs-ea5sw .who .call,.hs-ea5sw .who .clock{text-align:left;font-size:10cqw}.hs-ea5sw .who .sub{text-align:left}.hs-ea5sw .chip{display:inline-block;margin-top:1cqw;background:#ff9800;color:#14110d;font-weight:700;padding:.4cqw 2cqw;border-radius:1cqw;font-size:3.2cqw}'+
-'.hs-ea5sw .lhl{flex:1;border-top:.3cqw solid #5a4a30;padding-top:1cqw;font-size:3.2cqw;display:flex;flex-direction:column;gap:.4cqw;overflow:hidden}.hs-ea5sw .li{display:flex;gap:2cqw}.hs-ea5sw .li b{width:22cqw;color:#ffcc80}.hs-ea5sw .li span{width:10cqw;opacity:.7}.hs-ea5sw .li em{width:18cqw}.hs-ea5sw .li u{margin-left:auto;opacity:.7}'+
-'.hs .call,.hs .clock,.hs .big,.hs .sub,.hs .mid,.hs .pg{white-space:nowrap;overflow:hidden;max-width:100%;min-width:0;line-height:1.12}.hs-ea5sw .who{min-width:0}'+
-'.hs .r1,.hs .ft,.hs .top,.hs .sl,.hs .row,.hs .chip,.hs .li{white-space:nowrap;overflow:hidden;min-width:0;max-width:100%}'+
-'.hs .flg{font-style:normal;display:inline-block;line-height:1;vertical-align:middle;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}'+
-'.hs-g4klx .sl .flg{font-size:6.5cqw;margin-right:1.6cqw}.hs-on7lds .call .flg{font-size:9cqw;margin-right:2.2cqw}'+
-'.hs .bdrow{display:flex;justify-content:center;align-items:center;gap:2.5cqw}.hs .bdrow .flg{font-size:6cqw}'+PISTAR_CSS+BANDERA_CSS;
-function css(){if(!document.getElementById('hs-skins-css')){var s=document.createElement('style');s.id='hs-skins-css';s.textContent=CSS;document.head.appendChild(s)}}
-function fit(el){if(!el.clientWidth)return;var n=el.querySelectorAll('.call,.clock,.big,.sub,.mid,.pg,.chip,.r1,.ft,.top,.sl,.row');for(var i=0;i<n.length;i++){var x=n[i];x.style.fontSize='';var f=parseFloat(getComputedStyle(x).fontSize),k=0;while(x.scrollWidth>x.clientWidth+1&&f>7&&k<40){f*=0.93;x.style.fontSize=f+'px';k++}}}
-function render(id,el,d){css();if(!skins[id])id='g4klx';var h=skins[id](d),w=el.clientWidth,fk=act(d)?flag(d.country,d.call).e:'';if(el._k===id+h+fk&&el._w===w)return;el._k=id+h+fk;el._w=w;el.className='hs hs-'+id;var ob=el.querySelector('.bgf');el.innerHTML=h;if(ob){var nb=el.querySelector('.bgf');if(nb&&nb.getAttribute('data-cc')&&nb.getAttribute('data-cc')===ob.getAttribute('data-cc'))nb.parentNode.replaceChild(ob,nb)}flagInject(id,el,d);fit(el)}
-function mount(w,id,d,alto){css();if(alto)w.style.height=alto+'px';w.style.position='relative';w.style.overflow='hidden';w.style.width='100%';
-var c=w._c;if(!c){c=w._c=document.createElement('div');w.innerHTML='';w.appendChild(c)}
-c.style.width='480px';c.style.height='320px';c.style.aspectRatio='auto';c.style.position='absolute';c.style.left='0';c.style.top='0';c.style.transformOrigin='0 0';
-render(id,c,d);
-var W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;var M=5,k=Math.min(W/480,Math.max(10,H-2*M)/320);
-c.style.transform='translate('+((W-480*k)/2)+'px,'+((H-320*k)/2)+'px) scale('+k+')';
-var bg=getComputedStyle(c).backgroundColor;if(w._bg!==bg){w._bg=bg;w.style.background=bg}}
-return {list:list,render:render,mount:mount,flag:flag}
-})();
-
-</script>
 <style id="m-menu-css">
 #m-menu-btn{display:none;}
 @media (max-width: 600px){
@@ -595,9 +425,6 @@ return {list:list,render:render,mount:mount,flag:flag}
     </div>
     <nav class="nav">
       <button data-view="general" class="active">Vista General</button>
-      <button data-view="sistema">Sistema</button>
-      <button data-view="hotspot">Hotspot</button>
-      <button data-view="lastheard">Last Heard</button>
       <!--DMRSHACK:NAV-->
       <button data-view="config">Configuración</button>
     </nav>
@@ -651,112 +478,14 @@ return {list:list,render:render,mount:mount,flag:flag}
     <!-- ---- GRID DE TARJETAS ---- -->
     <div class="grid">
 
-      <!-- SISTEMA + HOTSPOT: fila propia, 50/50 -->
-      <div class="row-pair">
-      <section class="card" id="sistema" style="--accent:var(--green)">
-        <div class="card-head">
-          <span class="card-title">SISTEMA</span>
-          <span class="card-meta"><button type="button" class="lh-chip" id="sis-vnc" style="display:none" title="Clic para activar o desactivar el VNC">VNC: --</button> <button type="button" class="lh-chip" id="sis-vista" title="Clic para cambiar la vista">Vista: clásica</button> <span id="sistema-meta">--</span></span>
-        </div>
-        <div class="card-body" style="padding:0;">
-          <div class="stat-strip" id="sis-clasica">
-            <div class="stat-box"><div class="stat-box-value" id="sis-ram">--</div><div class="stat-box-label">RAM libre (GB)</div></div>
-            <div class="stat-box"><div class="stat-box-value" id="sis-disco">--</div><div class="stat-box-label">Disco libre (GB)</div></div>
-            <div class="stat-box"><div class="stat-box-value" id="sis-temp">--</div><div class="stat-box-label">Temp °C</div></div>
-            <div class="stat-box"><div class="stat-box-value" id="sis-temp-f">--</div><div class="stat-box-label">Temp °F</div></div>
-          </div>
-          <div id="sis-grafica" style="display:none"></div>
-          <div id="sis-servicios" style="padding:8px 14px;"></div>
-        </div>
       </section>
 
-      <!-- HOTSPOT WPSD -->
-      <section class="card" id="hotspot" style="--accent:var(--amber)">
-        <div class="card-head">
-          <span class="card-title">HOTSPOT WPSD <span class="hs-led wait" id="hs-led">VERIFICANDO</span></span>
-          <span class="card-meta" id="hs-meta">--</span>
-        </div>
-        <div class="card-body" style="padding:0;">
-          <div class="stat-strip">
-            <div class="stat-box"><div class="stat-box-value" id="hs-dmr">--</div><div class="stat-box-label">DMR</div></div>
-            <div class="stat-box"><div class="stat-box-value" id="hs-uptime">--</div><div class="stat-box-label">Uptime</div></div>
-            <div class="stat-box"><div class="stat-box-value" id="hs-bm">--</div><div class="stat-box-label">BrandMeister</div></div>
-            <div class="stat-box"><div class="stat-box-value" id="hs-callsign">--</div><div class="stat-box-label">Indicativo</div></div>
-          </div>
-        </div>
-      </section>
-      </div>
-      <!-- fin row-pair -->
-      </section>
 
-      <!-- LAST HEARD (ancha) -->
-      <section class="card span2" id="lastheard" style="--accent:var(--green)">
-        <div class="card-head">
-          <span class="card-title">LAST HEARD — MULTIPROTOCOLO</span>
-          <span class="card-meta" id="lh-meta">--</span>
-        </div>
-        <div class="card-body">
-          <div id="lh-qso-live" class="lh-qso-live idle">SIN QSO ACTIVO</div>
-          <div class="lh-filters" id="lh-filters"></div>
-          <div style="margin:6px 0;font-size:0.85em;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input type="text" id="lh-q" placeholder="Buscar indicativo o parte (mín. 3)" maxlength="10" style="width:230px;text-transform:uppercase">
-            <button type="button" class="lh-chip" id="lh-q-x" style="display:none">✕ Limpiar</button>
-            <span id="lh-q-info" style="opacity:.8"></span>
-          </div>
-          <div style="margin:6px 0;font-size:0.85em"><label>Ocultar PTT menores a <input type="number" min="0" step="1" id="lh-mindur" style="width:60px"> s</label> <label style="margin-left:14px">Mostrar últimos <input type="number" min="5" max="50" step="5" id="lh-count" style="width:60px"></label></div>
-          <div style="margin:6px 0;font-size:0.85em;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <button class="qsl-btn primary" id="qc-add">Agregar a cola QSL (<span id="qc-sel-n">0</span>)</button>
-            <button class="qsl-btn" id="qc-ver">Ver cola (<span id="qc-n">0</span>)</button>
-            <button class="qsl-btn" id="lh-recup" title="Compara el historial con el log del hotspot (últimas 48 h) y recupera los QSO que no se alcanzaron a registrar, por ejemplo si pcbox estuvo apagado">Recuperar QSO perdidos</button>
-            <span id="qc-msg" style="opacity:.75"></span>
-          </div>
-          <div id="qc-box" style="display:none;margin:6px 0;font-size:0.85em">
-            <div style="max-height:180px;overflow-y:auto"><table class="lh-table">
-              <thead><tr><th></th><th>Call</th><th>Hora UTC</th><th>Target</th><th>Modo</th><th>Estado</th><th>Email</th><th>WhatsApp</th></tr></thead>
-              <tbody id="qc-body"></tbody></table></div>
-            <div class="qsl-field-row" style="margin-top:6px">
-              <button class="qsl-btn" id="qc-mail">Buscar correos en QRZ</button>
-              <button class="qsl-btn primary" id="qc-gen" data-requiere-pieza="qsl">Generar QSL (ZIP)</button>
-              <button class="qsl-btn primary" id="qc-enviar" data-requiere-pieza="mail qsl">Enviar por correo</button>
-              <button class="qsl-btn" id="qc-adif">Exportar ADIF</button>
-              <button class="qsl-btn danger" id="qc-vaciar">Vaciar cola</button>
-            </div>
-          </div>
-          <div style="max-height:300px;overflow-y:auto;">
-            <table class="lh-table">
-              <thead><tr><th></th><th>Fecha y hora</th><th>Call</th><th>Nombre</th><th>País</th><th>Modo</th><th>Target</th><th>Dur.</th></tr></thead>
-              <tbody id="lh-body"><tr><td colspan="8" class="lh-empty">Cargando...</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
 
 
       <!-- RADIOID -->
       <!--DMRSHACK:CARDS-->
-
-      <!-- PANTALLA HOTSPOT (estilo Nextion) -->
-      <section class="card" id="hsnx" style="--accent:#4d7cff">
-        <div class="card-head">
-          <span class="card-title">PANTALLA HOTSPOT</span>
-          <button type="button" class="nx-opt-btn" id="nx-opt-btn" title="Cambiar skin de la pantalla">⚙ Opciones</button>
-          <button type="button" class="nx-live-btn" id="nx-live-btn" title="Escuchar en vivo la transmisión activa">🔊</button>
-          <span class="card-meta" id="nx-estado">--</span>
-        </div>
-        <div class="card-body nx">
-          <div class="nx-top">
-            <div><div id="nx-logo"></div><div class="nx-sm" id="nx-dt">--</div></div>
-            <div class="nx-fr">TX <b id="nx-tx">--</b> MHz<br>RX <b id="nx-rx">--</b> MHz</div>
-          </div>
-          <div class="nx-row">
-            <span>TEMP<b id="nx-t">--</b></span><span>CPU<b id="nx-f">--</b></span><span>CARGA<b id="nx-l">--</b></span><span>PTT HOY<b id="nx-q">--</b></span>
-          </div>
-          <div class="nx-main" id="nx-main"></div>
-          <div class="nx-foot" id="nx-foot">MMDVM GATEWAY</div>
-          <div id="nx-skin" style="display:none"></div>
-        </div>
-      </section>
 
       <!-- GENERADOR DE QSL -->
 
@@ -770,13 +499,10 @@ return {list:list,render:render,mount:mount,flag:flag}
         <div class="card-body">
           <div class="cfg-tabs" id="cfg-tabs">
             <button class="cfg-tab" data-cfg="sistema">Sistema</button>
-            <button class="cfg-tab" data-cfg="hotspot">Hotspot</button>
-            <button class="cfg-tab" data-cfg="lastheard">Last Heard</button>
             <button class="cfg-tab" data-cfg="qrz">QRZ.com</button>
             <button class="cfg-tab" data-cfg="tarjetas">Tarjetas</button>
             <!--DMRSHACK:CFGTABS-->
             <button class="cfg-tab" data-cfg="piezas">Piezas</button>
-            <button class="cfg-tab" data-cfg="pantalla">Pantalla</button>
             <button class="cfg-tab" data-cfg="apariencia">Apariencia</button>
             <button class="cfg-tab" data-cfg="actualizaciones">Actualizaciones</button>
           </div>
@@ -951,16 +677,6 @@ return {list:list,render:render,mount:mount,flag:flag}
 
 
 
-          <div class="cfg-panel" id="cfg-panel-pantalla">
-            <div class="cfg-box"><div class="cfg-box-title">Skin de la tarjeta Pantalla Hotspot</div>
-              <div id="nx-cfg-lista"></div>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
-                <div style="width:300px"><div class="nx-sm">Reposo</div><div id="nx-cfg-p1"></div></div>
-                <div style="width:300px"><div class="nx-sm">QSO activo (demo)</div><div id="nx-cfg-p2"></div></div>
-              </div>
-              <div class="qsl-hint" style="margin-top:8px">El cambio se aplica al instante y se guarda en pcbox (igual en todos tus equipos).</div>
-            </div>
-          </div>
           <div class="cfg-panel" id="cfg-panel-tarjetas">
             <div class="cfg-box"><div class="cfg-box-title">Tarjetas visibles (en este equipo)</div>
               <div id="tarjetas-lista"></div>
@@ -980,12 +696,6 @@ return {list:list,render:render,mount:mount,flag:flag}
               <div class="qsl-hint" style="margin-top:8px">Sube el .zip de la pieza (con su pieza.json). Una pieza ejecuta código en este equipo: instala solo piezas de confianza. Por seguridad, solo se puede instalar desde el equipo donde corre DMRShack.</div>
               <div class="cfg-status" id="pz-msg"></div>
             </div>
-          </div>
-          <div class="cfg-panel" id="cfg-panel-hotspot">
-            <div class="cfg-placeholder">Aún sin opciones configurables para Hotspot.</div>
-          </div>
-          <div class="cfg-panel" id="cfg-panel-lastheard">
-            <div class="cfg-placeholder">Aún sin opciones configurables para Last Heard.</div>
           </div>
         </div>
       </section>
@@ -1164,10 +874,10 @@ function hsPintarStrip(){
 function hsAlCambiar(){
   hsPintarStrip();
   hsAplicarSolo1();
-  cargarHotspot();
-  cargarLastHeard();
+  if(typeof cargarHotspot === 'function') cargarHotspot();
+  if(typeof cargarLastHeard === 'function') cargarLastHeard();
   if(typeof cargarRanking === 'function') cargarRanking();
-  hsnxPttT = 0; cargarHsNx();
+  if(typeof cargarHsNx === 'function'){ hsnxPttT = 0; cargarHsNx(); }
 }
 async function hsCargarLista(){
   try{
@@ -1213,80 +923,6 @@ setInterval(() => { if(!document.hidden) hsCargarLista(); }, 10000);
     marcar();
     if(typeof cargarRanking === 'function') cargarRanking();
   });
-})();
-
-/* Configuración -> Hotspot: lista de hasta 5 hotspots (la contraseña NO se guarda aquí) */
-(() => {
-  const panel = document.getElementById('cfg-panel-hotspot');
-  if(!panel) return;
-  panel.querySelectorAll('.cfg-placeholder').forEach(x => x.remove());
-  const box = document.createElement('div');
-  box.className = 'cfg-box';
-  box.innerHTML = '<div class="cfg-box-title">Hotspots monitoreados (máx. 5)</div>' +
-    '<div style="overflow-x:auto"><table id="hs-cfg-tabla" style="border-collapse:collapse;font-size:0.9em"></table></div>' +
-    '<button id="hs-cfg-guardar" style="margin-top:10px">Guardar</button> ' +
-    '<button id="hs-cfg-descartar" style="margin-top:10px">Descartar cambios</button>' +
-    '<div class="cfg-status" id="hs-cfg-status"></div>' +
-    '<div style="font-size:0.8em;opacity:.7;margin-top:8px">Una fila sin IP no se usa. Marca "SSH vinculado" solo si pcbox ya entra a ese hotspot por SSH ' +
-    'sin contraseña; sin SSH se muestran estado, Last Heard y BrandMeister (si pones el DMR ID).</div>';
-  panel.insertBefore(box, panel.firstChild);
-  const tabla = box.querySelector('#hs-cfg-tabla');
-  const status = box.querySelector('#hs-cfg-status');
-  function dibujar(lista){
-    const por = {};
-    lista.forEach(x => { por[x.id] = x; });
-    let html = '<tr><th>HS</th><th>Activo</th><th>Nombre</th><th>IP</th><th>Usuario SSH</th><th>Puerto Remote</th><th>DMR ID</th><th>SSH vinculado</th></tr>';
-    for(let i = 1; i <= 5; i++){
-      const x = por[i];
-      const v = x || {name: '', ip: '', user: 'pi-star', remote_port: '7642', dmr_id: '', ssh: false, enabled: true};
-      html += '<tr data-slot="' + i + '"><td style="padding:3px 8px">' + i + '</td>' +
-        '<td style="text-align:center"><input type="checkbox" data-c="enabled"' + (v.enabled ? ' checked' : '') + '></td>' +
-        '<td><input type="text" data-c="name" maxlength="24" style="width:120px" value="' + hsEsc(v.name) + '"></td>' +
-        '<td><input type="text" data-c="ip" style="width:130px" placeholder="192.168.1.x" value="' + hsEsc(v.ip) + '"></td>' +
-        '<td><input type="text" data-c="user" style="width:90px" value="' + hsEsc(v.user) + '"></td>' +
-        '<td><input type="text" data-c="remote_port" style="width:70px" value="' + hsEsc(v.remote_port) + '"></td>' +
-        '<td><input type="text" data-c="dmr_id" style="width:100px" value="' + hsEsc(v.dmr_id) + '"></td>' +
-        '<td style="text-align:center"><input type="checkbox" data-c="ssh"' + (v.ssh ? ' checked' : '') + '></td></tr>';
-    }
-    tabla.innerHTML = html;
-  }
-  function leer(){
-    const lista = [];
-    tabla.querySelectorAll('tr[data-slot]').forEach(tr => {
-      const g = c => tr.querySelector('[data-c="' + c + '"]');
-      const ip = g('ip').value.trim();
-      if(!ip) return;
-      lista.push({id: parseInt(tr.dataset.slot, 10), name: g('name').value.trim(), ip: ip,
-        user: g('user').value.trim(), remote_port: g('remote_port').value.trim(), dmr_id: g('dmr_id').value.trim(),
-        ssh: g('ssh').checked, enabled: g('enabled').checked});
-    });
-    return lista;
-  }
-  async function cargar(){
-    try{
-      const d = await getJSON(HS_API);
-      dibujar(d.hotspots || []);
-    }catch(e){
-      status.textContent = 'No se pudo leer la lista (¿está activo wpsd-dashboard?)';
-    }
-  }
-  box.querySelector('#hs-cfg-descartar').addEventListener('click', () => { status.textContent = ''; cargar(); });
-  box.querySelector('#hs-cfg-guardar').addEventListener('click', async () => {
-    const lista = leer();
-    if(!lista.length){ status.textContent = 'Ingresa al menos un hotspot (IP).'; return; }
-    try{
-      const r = await fetch(HS_API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({hotspots: lista})});
-      const d = await r.json().catch(() => ({}));
-      if(!r.ok) throw new Error(d.error || ('error ' + r.status));
-      dibujar(d.hotspots || []);
-      status.textContent = 'Guardado.';
-      hsCargarLista();
-    }catch(e){
-      status.textContent = 'No se guardó: ' + e.message;
-    }
-  });
-  dibujar([]);
-  cargar();
 })();
 
 async function getJSON(url){
@@ -1447,213 +1083,6 @@ async function cargarClima(){
 }
 cargarClima(); setInterval(cargarClima, 10*60*1000);
 
-/* ---------- SISTEMA: vista gráfica (anillos + historial) ---------- */
-const SIS_VISTA_LS = 'pcbox-sis-vista';
-const SIS_C = 2 * Math.PI * 26;
-let sisVista = 'clasica', sisLib = null, sisCharts = {}, sisHistTs = 0, sisRO = null;
-try{ sisVista = localStorage.getItem(SIS_VISTA_LS) === 'grafica' ? 'grafica' : 'clasica'; }catch(e){}
-
-function sisColor(p, a, b){ return p >= b ? 'var(--bad)' : (p >= a ? 'var(--warn)' : 'var(--ok)'); }
-
-function sisAnilloHtml(id, etiqueta){
-  return '<div style="text-align:center">' +
-    '<svg viewBox="0 0 64 64" width="100%" style="max-width:84px">' +
-    '<circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="6"/>' +
-    '<circle id="sis-r-' + id + '" cx="32" cy="32" r="26" fill="none" stroke="var(--ok)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 ' + SIS_C.toFixed(1) + '" transform="rotate(-90 32 32)"/>' +
-    '<text id="sis-t-' + id + '" x="32" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)" style="font-family:var(--mono)">--</text></svg>' +
-    '<div style="font-size:11px;color:var(--text-dim)">' + etiqueta + '</div>' +
-    '<div id="sis-s-' + id + '" style="font-size:10px;color:var(--text-dim)">&nbsp;</div></div>';
-}
-
-function sisMontar(){
-  const g = document.getElementById('sis-grafica');
-  if(g.dataset.ok) return;
-  g.dataset.ok = '1';
-  const tit = {cpu: 'CPU %', ram: 'RAM %', temp: 'Temp °C'};
-  g.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 14px 4px">' +
-      sisAnilloHtml('ram', 'RAM') + sisAnilloHtml('disco', 'Disco') + sisAnilloHtml('cpu', 'CPU') + sisAnilloHtml('temp', 'Temp') + '</div>' +
-    '<div id="sis-hist" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 14px 8px">' +
-      ['cpu', 'ram', 'temp'].map(k => '<div style="overflow:hidden"><div style="font-size:10px;color:var(--text-dim)">' + tit[k] + ' · historial</div><div id="sis-h-' + k + '"></div></div>').join('') + '</div>';
-}
-
-function sisPintarAnillo(id, pct, txt, sub, a, b){
-  const r = document.getElementById('sis-r-' + id);
-  if(!r) return;
-  const p = Math.max(0, Math.min(100, pct));
-  r.setAttribute('stroke-dasharray', (p / 100 * SIS_C).toFixed(1) + ' ' + SIS_C.toFixed(1));
-  r.setAttribute('stroke', sisColor(p, a, b));
-  document.getElementById('sis-t-' + id).textContent = txt;
-  document.getElementById('sis-s-' + id).textContent = sub;
-}
-
-function sisGrafica(d){
-  if(sisVista !== 'grafica') return;
-  sisMontar();
-  const rT = d.ram && d.ram.total_gb, rL = d.ram && d.ram.libre_gb;
-  if(rT){ const u = (1 - rL / rT) * 100; sisPintarAnillo('ram', u, Math.round(u) + '%', rL + ' GB libres', 70, 90); }
-  const dT = d.disco && d.disco.total_gb, dL = d.disco && d.disco.libre_gb;
-  if(dT){ const u = (1 - dL / dT) * 100; sisPintarAnillo('disco', u, Math.round(u) + '%', dL + ' GB libres', 80, 92); }
-  if(d.cpu_pct !== null && d.cpu_pct !== undefined) sisPintarAnillo('cpu', d.cpu_pct, Math.round(d.cpu_pct) + '%', 'uso', 70, 90);
-  if(d.temp_c !== null && d.temp_c !== undefined) sisPintarAnillo('temp', d.temp_c, d.temp_c + '°', d.temp_f + ' °F', 65, 80);
-  sisHistorial();
-}
-
-function sisCargarLib(){
-  if(window.uPlot) return Promise.resolve(true);
-  if(sisLib) return sisLib;
-  sisLib = new Promise(res => {
-    const l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'vendor/uPlot.min.css';
-    document.head.appendChild(l);
-    const s = document.createElement('script');
-    s.src = 'vendor/uPlot.iife.min.js';
-    s.onload = () => res(!!window.uPlot);
-    s.onerror = () => res(false);
-    document.head.appendChild(s);
-  });
-  return sisLib;
-}
-
-function sisRango(k, mn, mx){
-  if(k === 'cpu') return [0, Math.min(100, Math.max(20, mx * 1.3))];
-  if(k === 'ram') return [Math.max(0, mn - 5), Math.min(100, mx + 5)];
-  return [Math.max(0, mn - 5), mx + 5];
-}
-
-async function sisHistorial(){
-  if(Date.now() - sisHistTs < 28000) return;
-  sisHistTs = Date.now();
-  const ok = await sisCargarLib();
-  const cont = document.getElementById('sis-hist');
-  if(!ok){ if(cont) cont.style.display = 'none'; return; }
-  let h;
-  try{ h = await getJSON(EP.system + '/history'); }catch(e){ sisHistTs = 0; return; }
-  if(!h || !h.t || h.t.length < 2) return;
-  const cols = {cpu: '--green', ram: '--amber', temp: '--bad'};
-  ['cpu', 'ram', 'temp'].forEach(k => {
-    const el = document.getElementById('sis-h-' + k);
-    if(!el) return;
-    const datos = [h.t, h[k]];
-    if(sisCharts[k]){ sisCharts[k].setData(datos); return; }
-    const color = getComputedStyle(document.documentElement).getPropertyValue(cols[k]).trim() || '#39ff14';
-    sisCharts[k] = new uPlot({
-      width: Math.max(60, el.clientWidth), height: 48,
-      cursor: {show: false}, legend: {show: false}, select: {show: false},
-      axes: [{show: false}, {show: false}],
-      scales: {x: {time: true}, y: {range: (u, mn, mx) => sisRango(k, mn, mx)}},
-      series: [{}, {stroke: color, width: 1.5, fill: color + '22'}]
-    }, datos, el);
-  });
-  sisObservar();
-}
-
-function sisObservar(){
-  if(sisRO || !window.ResizeObserver) return;
-  let t = null;
-  sisRO = new ResizeObserver(() => {
-    clearTimeout(t);
-    t = setTimeout(() => {
-      for(const k in sisCharts){
-        const el = document.getElementById('sis-h-' + k);
-        if(el) sisCharts[k].setSize({width: Math.max(60, el.clientWidth), height: 48});
-      }
-    }, 150);
-  });
-  sisRO.observe(document.getElementById('sis-grafica'));
-}
-
-function sisAplicarVista(){
-  const g = sisVista === 'grafica';
-  document.getElementById('sis-clasica').style.display = g ? 'none' : '';
-  document.getElementById('sis-grafica').style.display = g ? '' : 'none';
-  document.getElementById('sis-vista').textContent = g ? 'Vista: gráfica' : 'Vista: clásica';
-}
-(function(){
-  const b = document.getElementById('sis-vista');
-  ['mousedown', 'pointerdown', 'touchstart'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
-  b.addEventListener('click', () => {
-    sisVista = sisVista === 'grafica' ? 'clasica' : 'grafica';
-    try{ localStorage.setItem(SIS_VISTA_LS, sisVista); }catch(e){}
-    sisAplicarVista();
-    sisHistTs = 0;
-    cargarSistema();
-  });
-  sisAplicarVista();
-})();
-
-/* ---------- BOTÓN VNC (Sistema pcbox) ---------- */
-let vncActivo = null, vncBusy = false;
-function vncPintar(){
-  const b = document.getElementById('sis-vnc');
-  if(!b) return;
-  b.classList.toggle('on', vncActivo === true);
-  b.textContent = vncBusy ? 'VNC: …' : (vncActivo === null ? 'VNC: --' : (vncActivo ? 'VNC: activo' : 'VNC: apagado'));
-}
-async function vncCargar(){
-  const b = document.getElementById('sis-vnc');
-  if(!b || vncBusy) return;
-  try{
-    const d = await getJSON(EP.vnc);
-    if(!d.soportado){ b.style.display = 'none'; return; }
-    b.style.display = '';
-    vncActivo = !!d.activo;
-  }catch(e){ vncActivo = null; }
-  vncPintar();
-}
-(function(){
-  const b = document.getElementById('sis-vnc');
-  if(!b) return;
-  ['mousedown', 'pointerdown', 'touchstart'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
-  b.addEventListener('click', async () => {
-    if(vncBusy || vncActivo === null) return;
-    const accion = vncActivo ? 'stop' : 'start';
-    if(accion === 'stop' && !confirm('¿Apagar el VNC? Si estás conectado por VNC se cerrará tu sesión y perderás lo que tengas abierto ahí.')) return;
-    vncBusy = true; vncPintar();
-    try{
-      const r = await fetch(EP.vnc, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({accion})});
-      const d = await r.json();
-      vncActivo = !!d.activo;
-      if(!r.ok) alert('No se pudo cambiar el VNC: ' + (d.error || ('HTTP ' + r.status)));
-    }catch(e){
-      alert('No se pudo cambiar el VNC (sin respuesta del servicio de sistema)');
-    }
-    vncBusy = false; vncPintar();
-  });
-  vncPintar();
-})();
-
-/* ---------- SISTEMA ---------- */
-async function cargarSistema(){
-  try{
-    const d = await getJSON(EP.system);
-    document.getElementById('sis-ram').textContent = (d.ram?.libre_gb ?? '--') + ' GB';
-    document.getElementById('sis-disco').textContent = (d.disco?.libre_gb ?? '--') + ' GB';
-    document.getElementById('sis-temp').textContent = (d.temp_c ?? '--') + '°C';
-    document.getElementById('sis-temp-f').textContent = (d.temp_f ?? '--') + '°F';
-    document.getElementById('sistema-meta').textContent = 'OK';
-    sisGrafica(d);
-    vncCargar();
-  }catch(e){
-    document.getElementById('sistema-meta').textContent = 'sin datos';
-  }
-  try{
-    const d = await getJSON(EP.services);
-    const cont = document.getElementById('sis-servicios');
-    cont.innerHTML = '';
-    const OCULTOS = ['dm1701-watchdog', 'dmrgateway', 'mmdvmhost', 'vncserver@1'];
-    Object.entries(d)
-      .filter(([nombre]) => !OCULTOS.includes(nombre))
-      .forEach(([nombre, estado])=>{
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML = `<span class="list-name">${nombre}</span><span class="list-status">${ledHtml(estado)}</span>`;
-        cont.appendChild(row);
-      });
-  }catch(e){
-    document.getElementById('sis-servicios').innerHTML = '<div class="empty-state">Sin datos</div>';
-  }
-}
-
 /* ---------- HOTSPOT WPSD ---------- */
 function formatUptime(raw){
   if(raw === null || raw === undefined || raw === '') return '--';
@@ -1683,59 +1112,6 @@ function formatUptime(raw){
   return s;
 }
 
-function hsEstado(ok, texto){
-  const led = document.getElementById('hs-led');
-  const card = document.getElementById('hotspot');
-  if(led){ led.className = 'hs-led ' + (ok ? 'ok' : 'down'); led.textContent = texto; }
-  if(card){
-    card.style.setProperty('--accent', ok ? '#39ff14' : '#ff1744');
-    card.classList.toggle('hs-ok', ok);
-    card.classList.toggle('hs-down', !ok);
-  }
-}
-async function cargarHotspot(){
-  try{
-    const d = await getJSON(EP.wpsd);
-    document.getElementById('hs-callsign').textContent = d.brandmeister?.callsign ?? '--';
-    document.getElementById('hs-dmr').textContent = d.wpsd?.network_status?.dmr ?? '--';
-    document.getElementById('hs-bm').textContent = d.brandmeister?.status_text ?? '--';
-    document.getElementById('hs-uptime').textContent = formatUptime(d.wpsd?.uptime);
-    const edad = d.updated_at ? (Date.now() - new Date(d.updated_at).getTime()) / 1000 : Infinity;
-    if(d.wpsd?.reachable === false){
-      document.getElementById('hs-meta').textContent = 'sin respuesta';
-      hsEstado(false, 'HOTSPOT CAÍDO');
-    }else if(edad > 60){
-      document.getElementById('hs-meta').textContent = 'datos antiguos';
-      hsEstado(false, 'SIN DATOS');
-    }else{
-      document.getElementById('hs-meta').textContent = 'en línea';
-      hsEstado(true, 'ACCESIBLE');
-    }
-  }catch(e){
-    document.getElementById('hs-meta').textContent = 'sin conexión';
-    hsEstado(false, 'SIN CONEXIÓN');
-  }
-}
-
-/* ---------- LAST HEARD ---------- */
-// Protocolos detectables por texto del campo "mode" que devuelve la API.
-// El filtro es puramente visual, independiente de si ese protocolo está
-// habilitado o no en MMDVMHost — solo oculta/muestra filas ya recibidas.
-const LH_PROTOCOLOS = [
-  {key:'dmr',    label:'DMR',    test: m => /dmr/i.test(m)},
-  {key:'dstar',  label:'D-Star', test: m => /d-star|dstar/i.test(m)},
-  {key:'ysf',    label:'YSF',    test: m => /ysf|fusion/i.test(m)},
-  {key:'p25',    label:'P25',    test: m => /p25/i.test(m)},
-  {key:'nxdn',   label:'NXDN',   test: m => /nxdn/i.test(m)},
-  {key:'pocsag', label:'POCSAG', test: m => /pocsag/i.test(m)},
-];
-let lhFiltrosActivos = new Set(
-  JSON.parse(localStorage.getItem('pcbox-lh-filtros') || 'null')
-  || LH_PROTOCOLOS.map(p => p.key) // por defecto, todos activos
-);
-let lhMinDur = parseFloat(localStorage.getItem('pcbox-lh-mindur')) || 0;
-let lhUltimosDatos = [];
-
 function utcAHoraLocal(utcString){
   // El backend entrega "YYYY-MM-DD HH:MM:SS" en UTC sin sufijo de zona.
   if(!utcString) return '--';
@@ -1762,283 +1138,6 @@ function utcAFechaHoraLocal(utcString){
   const p = n => String(n).padStart(2, '0');
   return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
 }
-
-function protocoloDe(modeTexto){
-  const match = LH_PROTOCOLOS.find(p => p.test(modeTexto||''));
-  return match ? match.key : null;
-}
-
-function renderLhFiltros(){
-  const cont = document.getElementById('lh-filters');
-  cont.innerHTML = LH_PROTOCOLOS.map(p => `
-    <button class="lh-chip ${lhFiltrosActivos.has(p.key) ? 'on' : ''}" data-proto="${p.key}">${p.label}</button>
-  `).join('');
-  cont.querySelectorAll('.lh-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const key = chip.dataset.proto;
-      if(lhFiltrosActivos.has(key)) lhFiltrosActivos.delete(key);
-      else lhFiltrosActivos.add(key);
-      localStorage.setItem('pcbox-lh-filtros', JSON.stringify([...lhFiltrosActivos]));
-      chip.classList.toggle('on');
-      renderLhTabla();
-    });
-  });
-}
-renderLhFiltros();
-(() => {
-  const inp = document.getElementById('lh-mindur');
-  inp.value = lhMinDur;
-  inp.addEventListener('input', () => {
-    lhMinDur = Math.max(0, parseFloat(inp.value) || 0);
-    localStorage.setItem('pcbox-lh-mindur', String(lhMinDur));
-    renderLhTabla();
-  });
-})();
-
-/* ---- Last Heard: búsqueda por indicativo en el historial ---- */
-let lhBusq = '', lhBusqTimer = null, lhBusqSeq = 0;
-function lhFmtDur(s){
-  s = Math.round(s || 0);
-  const m = Math.floor(s / 60);
-  return m ? (m + ' min ' + (s % 60) + ' s') : (s + ' s');
-}
-async function lhBuscar(){
-  const info = document.getElementById('lh-q-info'), body = document.getElementById('lh-body');
-  const seq = ++lhBusqSeq;
-  body.innerHTML = '<tr><td colspan="8" class="lh-empty">Buscando...</td></tr>';
-  try{
-    const d = await getJSON(EP.lastheard + '/search?q=' + encodeURIComponent(lhBusq) + '&limit=300');
-    if(seq !== lhBusqSeq) return;
-    lhUltimosDatos = d.transmissions || [];
-    info.textContent = d.count
-      ? (d.count + ' transmisiones · ' + lhFmtDur(d.segundos) + ' al aire · Primera: ' + utcAFechaHoraLocal(d.primero) + ' · Última: ' + utcAFechaHoraLocal(d.ultimo)
-         + (d.count > d.mostrando ? ' · mostrando las ' + d.mostrando + ' más recientes' : ''))
-      : 'Sin registros para ese indicativo';
-    renderLhTabla();
-  }catch(e){
-    if(seq !== lhBusqSeq) return;
-    info.textContent = 'Error en la búsqueda';
-    body.innerHTML = '<tr><td colspan="8" class="lh-empty">Error en la búsqueda</td></tr>';
-  }
-}
-(function(){
-  const inp = document.getElementById('lh-q'), x = document.getElementById('lh-q-x'), info = document.getElementById('lh-q-info');
-  function limpiar(){
-    inp.value = ''; lhBusq = ''; lhBusqSeq++; clearTimeout(lhBusqTimer);
-    x.style.display = 'none'; info.textContent = '';
-    cargarLastHeard();
-  }
-  inp.addEventListener('input', () => {
-    clearTimeout(lhBusqTimer);
-    const v = inp.value.toUpperCase().replace(/[^A-Z0-9\/\-]/g, '');
-    if(inp.value !== v) inp.value = v;
-    if(!v){ limpiar(); return; }
-    x.style.display = '';
-    lhBusqTimer = setTimeout(() => {
-      if(v.length < 3){ lhBusq = ''; lhBusqSeq++; info.textContent = 'Escribe al menos 3 caracteres'; cargarLastHeard(); return; }
-      lhBusq = v;
-      lhBuscar();
-    }, 400);
-  });
-  x.addEventListener('click', limpiar);
-})();
-
-function renderLhTabla(){
-  const body = document.getElementById('lh-body');
-  const rows = lhUltimosDatos.filter(t => {
-    if(lhBusq) return true;
-    const proto = protocoloDe(t.mode);
-    // si el modo no matchea ningún protocolo conocido, se muestra igual
-    // (mejor mostrar de más que ocultar algo sin explicación)
-    if(lhMinDur > 0 && parseFloat(t.duration) < lhMinDur) return false;
-    return proto === null || lhFiltrosActivos.has(proto);
-  });
-  if(!rows.length){
-    body.innerHTML = '<tr><td colspan="8" class="lh-empty">' + (lhBusq ? 'Sin registros para ese indicativo' : 'Sin transmisiones para los protocolos seleccionados') + '</td></tr>';
-  } else {
-    body.innerHTML = rows.slice(0, lhBusq ? rows.length : lhCount).map(t => `
-      <tr>
-        <td><input type="checkbox" class="qc-sel" data-k="${encodeURIComponent(qcKey(t))}"${qcSel&&qcSel.has(qcKey(t))?' checked':''}></td>
-        <td style="white-space:nowrap">${utcAFechaCortaHora(t.time_utc)}</td>
-        <td class="lh-call">${t.callsign||''}</td>
-        <td>${t.name||''}</td>
-        <td>${t.country||''}</td>
-        <td class="lh-mode">${t.mode||''}</td>
-        <td>${t.target||''}</td>
-        <td>${t.duration||''}s</td>
-      </tr>`).join('');
-  }
-  document.getElementById('lh-meta').textContent = lhBusq ? (rows.length + ' en registro') : (Math.min(rows.length, lhCount) + ' / ' + lhUltimosDatos.length);
-}
-
-async function cargarLastHeard(){
-  try{
-    if(lhBusq) return;
-    const d = await getJSON(EP.lastheard);
-    lhUltimosDatos = d.transmissions || [];
-    renderLhTabla();
-  }catch(e){
-    document.getElementById('lh-body').innerHTML = '<tr><td colspan="8" class="lh-empty">Sin datos</td></tr>';
-    document.getElementById('lh-meta').textContent = 'sin conexión';
-  }
-}
-
-/* ---------- COLA DE QSL (desde Last Heard) ---------- */
-var qcSel = new Map();
-var qcCola = [];
-const QC_API = 'http://' + location.hostname + ':5013/api/store/qslcola';
-function qcKey(t){ return [t.callsign, t.time_utc, t.target, t.mode].map(x => x || '').join('|'); }
-function qcEsc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function qcMsg(t){ const m = document.getElementById('qc-msg'); m.textContent = t; setTimeout(() => { if(m.textContent === t) m.textContent = ''; }, 5000); }
-function qcSelMarcar(){ document.getElementById('qc-sel-n').textContent = qcSel.size; }
-function qcPintar(){
-  document.getElementById('qc-n').textContent = qcCola.length;
-  document.getElementById('qc-body').innerHTML = qcCola.length ? qcCola.map(q =>
-    '<tr><td><button class="qsl-mini-btn" data-uid="' + encodeURIComponent(q.uid) + '" title="Quitar">✕</button></td>' +
-    '<td class="lh-call">' + qcEsc(q.callsign) + '</td><td>' + qcEsc(q.time_utc) + '</td><td>' + qcEsc(q.target) +
-    '</td><td>' + qcEsc(q.mode) + '</td><td>' + qcEsc(q.estado) + '</td><td>' + (q.email ? qcEsc(q.email) : '—') + ' <button class="qsl-mini-btn" data-mail="' + encodeURIComponent(q.callsign) + '" title="Editar correo">✎</button></td><td>' + (typeof waCelda === 'function' ? waCelda(q.callsign) : '') + '</td></tr>').join('')
-    : '<tr><td colspan="8" class="lh-empty">Cola vacía</td></tr>';
-}
-async function qcCargar(){
-  try{ const r = await fetch(QC_API); qcCola = await r.json(); }catch(e){ qcCola = []; }
-  qcPintar();
-}
-async function qcPost(path, body){
-  const r = await fetch(QC_API + path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
-  if(!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
-}
-document.getElementById('lh-body').addEventListener('change', e => {
-  const c = e.target.closest('.qc-sel'); if(!c) return;
-  const k = decodeURIComponent(c.dataset.k);
-  if(c.checked){
-    const t = lhUltimosDatos.find(x => qcKey(x) === k);
-    if(t) qcSel.set(k, t); else c.checked = false;
-  } else qcSel.delete(k);
-  qcSelMarcar();
-});
-document.getElementById('qc-add').addEventListener('click', async () => {
-  if(!qcSel.size){ qcMsg('Marca primero algún colega en la tabla'); return; }
-  const items = [...qcSel.values()].map(t => ({uid: qcKey(t), callsign: t.callsign, time_utc: t.time_utc,
-    target: t.target || '', mode: t.mode || '', name: t.name || '', country: t.country || '',
-    duration: parseFloat(t.duration) || 0}));
-  try{
-    const r = await qcPost('', {items});
-    qcSel.clear(); qcSelMarcar();
-    document.querySelectorAll('.qc-sel:checked').forEach(c => c.checked = false);
-    qcMsg(r.agregados + ' agregados' + (r.agregados < items.length ? ' (' + (items.length - r.agregados) + ' ya estaban)' : ''));
-    qcCargar();
-  }catch(e){ qcMsg('Error: ' + e.message); }
-});
-document.getElementById('qc-ver').addEventListener('click', () => {
-  const b = document.getElementById('qc-box');
-  b.style.display = b.style.display === 'none' ? '' : 'none';
-});
-document.getElementById('qc-body').addEventListener('click', async e => {
-  const b = e.target.closest('[data-uid]'); if(!b) return;
-  try{ await qcPost('/delete', {uids: [decodeURIComponent(b.dataset.uid)]}); qcCargar(); }
-  catch(err){ qcMsg('Error: ' + err.message); }
-});
-document.getElementById('qc-vaciar').addEventListener('click', async () => {
-  if(!confirm('¿Vaciar toda la cola de QSL?')) return;
-  try{ await qcPost('/delete', {all: true}); qcCargar(); }
-  catch(err){ qcMsg('Error: ' + err.message); }
-});
-function qcAdifCampo(n, v){ v = String(v == null ? '' : v); return v ? '<' + n + ':' + v.length + '>' + v + ' ' : ''; }
-function qcAdifModo(m){
-  const x = String(m || '').toLowerCase();
-  if(x.includes('dmr')) return ['DIGITALVOICE', 'DMR'];
-  if(x.includes('d-star') || x.includes('dstar')) return ['DSTAR', ''];
-  if(x.includes('ysf') || x.includes('c4fm')) return ['DIGITALVOICE', 'C4FM'];
-  return [String(m || '').toUpperCase(), ''];
-}
-document.getElementById('qc-adif').addEventListener('click', () => {
-  if(!qcCola.length){ qcMsg('La cola está vacía'); return; }
-  const op = ((document.getElementById('qsl-op-call') || {}).value || '@@CALL@@').trim().toUpperCase();
-  let out = 'Cola QSL pcbox\n<ADIF_VER:5>3.1.4 <PROGRAMID:5>pcbox <EOH>\n\n';
-  qcCola.slice().reverse().forEach(q => {
-    const m = String(q.time_utc || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
-    const mm = qcAdifModo(q.mode);
-    out += qcAdifCampo('CALL', q.callsign) + qcAdifCampo('STATION_CALLSIGN', op) +
-      (m ? qcAdifCampo('QSO_DATE', m[1] + m[2] + m[3]) + qcAdifCampo('TIME_ON', m[4] + m[5] + m[6]) : '') +
-      qcAdifCampo('MODE', mm[0]) + qcAdifCampo('SUBMODE', mm[1]) + qcAdifCampo('NAME', q.name) + qcAdifCampo('EMAIL', q.email) +
-      qcAdifCampo('COMMENT', q.target ? 'TG ' + q.target : '') + '<EOR>\n';
-  });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([out], {type: 'text/plain'}));
-  a.download = 'cola_qsl_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.adi';
-  a.click(); URL.revokeObjectURL(a.href);
-});
-qcCargar();
-
-/* ---- QSL masivas desde la cola (ZIP sin dependencias) ---- */
-const QC_CRC = (() => { const t = []; for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-function qcCrc(u8){ let c = 0xFFFFFFFF; for(let i = 0; i < u8.length; i++) c = QC_CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-function qcZip(files){
-  const enc = new TextEncoder(), parts = [], central = [];
-  let offset = 0;
-  const now = new Date();
-  const dd = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
-  const tt = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
-  files.forEach(f => {
-    const nm = enc.encode(f.name), crc = qcCrc(f.data), sz = f.data.length;
-    const lh = new DataView(new ArrayBuffer(30));
-    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
-    lh.setUint16(8, 0, true); lh.setUint16(10, tt, true); lh.setUint16(12, dd, true);
-    lh.setUint32(14, crc, true); lh.setUint32(18, sz, true); lh.setUint32(22, sz, true);
-    lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
-    parts.push(new Uint8Array(lh.buffer), nm, f.data);
-    const ch = new DataView(new ArrayBuffer(46));
-    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
-    ch.setUint16(10, 0, true); ch.setUint16(12, tt, true); ch.setUint16(14, dd, true);
-    ch.setUint32(16, crc, true); ch.setUint32(20, sz, true); ch.setUint32(24, sz, true);
-    ch.setUint16(28, nm.length, true); ch.setUint32(42, offset, true);
-    central.push(new Uint8Array(ch.buffer), nm);
-    offset += 30 + nm.length + sz;
-  });
-  const csize = central.reduce((a, b) => a + b.length, 0);
-  const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
-  end.setUint32(12, csize, true); end.setUint32(16, offset, true);
-  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type: 'application/zip'});
-}
-document.getElementById('qc-gen').addEventListener('click', async () => {
-  let lista = qcCola.filter(q => q.estado === 'pendiente');
-  if(!lista.length){
-    if(!qcCola.length){ qcMsg('La cola está vacía'); return; }
-    if(!confirm('Todas las QSL de la cola ya fueron generadas. ¿Regenerar todas?')) return;
-    lista = qcCola.slice();
-  }
-  const val = id => document.getElementById(id).value;
-  const op = (val('qsl-op-call') || '@@CALL@@').trim().toUpperCase();
-  const comunes = {freq: val('qsl-freq'), band: val('qsl-band'), rstS: val('qsl-rst-s') || '59',
-                   rstR: val('qsl-rst-r') || '59', comments: val('qsl-comments')};
-  qcMsg('Generando ' + lista.length + ' QSL...');
-  const files = [], usados = new Set();
-  try{
-    for(const q of lista){
-      const data = Object.assign({opCall: op, dxCall: q.callsign,
-        fechaHora: String(q.time_utc || '').slice(0, 16),
-        mode: (q.mode || '') + (q.target ? ' · ' + q.target : '')}, comunes);
-      const off = document.createElement('canvas');
-      off.width = 1920; off.height = 1080;
-      qslDrawCard(off.getContext('2d'), off.width, off.height, data, qslDesign);
-      const blob = await new Promise(r => off.toBlob(r, 'image/png'));
-      const base = 'QSL_' + op + '_' + q.callsign.replace(/[^A-Za-z0-9]/g, '') + '_' + data.fechaHora.replace(/[: ]/g, '-');
-      let n = base, i = 2;
-      while(usados.has(n)) n = base + '_' + (i++);
-      usados.add(n);
-      files.push({name: n + '.png', data: new Uint8Array(await blob.arrayBuffer())});
-    }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(qcZip(files));
-    a.download = 'QSL_cola_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.zip';
-    a.click(); URL.revokeObjectURL(a.href);
-    await qcPost('/estado', {uids: lista.map(q => q.uid), estado: 'generada'});
-    qcMsg(files.length + ' QSL generadas');
-    qcCargar();
-  }catch(e){ qcMsg('Error: ' + e.message); }
-});
 
 /* ---------- QRZ.COM ---------- */
 const QZ_API = 'http://' + location.hostname + ':5015/api/qrz';
@@ -2075,94 +1174,9 @@ document.getElementById('qz-quitar').addEventListener('click', async () => {
 document.querySelector('[data-cfg="qrz"]').addEventListener('click', qzCargar);
 qzCargar();
 
-document.getElementById('qc-mail').addEventListener('click', async () => {
-  const llamadas = [...new Set(qcCola.filter(q => !q.email).map(q => q.callsign))];
-  if(!llamadas.length){ qcMsg('Todos los colegas de la cola ya tienen correo'); return; }
-  qcMsg('Consultando QRZ (' + llamadas.length + ' indicativos, ~1 s cada uno)...');
-  const emails = {}; let sin = 0, err = '';
-  try{
-    for(let i = 0; i < llamadas.length; i += 40){
-      const r = await fetch(QZ_API + '/lookup-batch', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({calls: llamadas.slice(i, i + 40)})});
-      const d = await r.json();
-      Object.entries(d.results || {}).forEach(([c, x]) => {
-        if(x.email) emails[c] = x.email; else { sin++; if(x.error) err = x.error; }
-      });
-    }
-    if(Object.keys(emails).length) await qcPost('/email', {emails});
-    qcMsg(Object.keys(emails).length + ' correos encontrados, ' + sin + ' sin correo público' + (err ? ' (error: ' + err + ')' : ''));
-    qcCargar();
-  }catch(e){ qcMsg('Error: ' + e.message); }
-});
-document.getElementById('qc-body').addEventListener('click', async e => {
-  const b = e.target.closest('[data-mail]'); if(!b) return;
-  const call = decodeURIComponent(b.dataset.mail);
-  const actual = (qcCola.find(q => q.callsign === call) || {}).email || '';
-  const nuevo = prompt('Correo para ' + call + ' (vacío = quitar):', actual);
-  if(nuevo === null) return;
-  try{ await qcPost('/email', {emails: {[call]: nuevo.trim()}}); qcCargar(); }
-  catch(err){ qcMsg('Error: ' + err.message); }
-});
-
 /* ---------- CORREO (GMAIL): la configuración vive en la pieza Mail (piezas/mail/config.js) ---------- */
 const ML_API = 'http://' + location.hostname + ':5017/api/mail';
 let mlCargar = async function(){ return null; };   // la pieza Mail lo reemplaza; sin la pieza no hay estado de correo
-
-document.getElementById('qc-enviar').addEventListener('click', async () => {
-  const st = await mlCargar();
-  if(!st || !st.configured){ qcMsg('Configura primero la cuenta en Configuración → Correo (Gmail)'); return; }
-  const lista = qcCola.filter(q => q.email && q.estado !== 'enviada');
-  const sinCorreo = qcCola.filter(q => !q.email && q.estado !== 'enviada').length;
-  if(!lista.length){ qcMsg(sinCorreo ? 'Ninguna QSL pendiente tiene correo (usa "Buscar correos en QRZ")' : 'No hay QSL por enviar'); return; }
-  if(!confirm('Se enviarán ' + lista.length + ' QSL desde ' + st.address + (sinCorreo ? ' (' + sinCorreo + ' sin correo se omiten)' : '') + '. ¿Continuar?')) return;
-  const val = id => document.getElementById(id).value;
-  const op = (val('qsl-op-call') || '@@CALL@@').trim().toUpperCase();
-  const comunes = {freq: val('qsl-freq'), band: val('qsl-band'), rstS: val('qsl-rst-s') || '59',
-                   rstR: val('qsl-rst-r') || '59', comments: val('qsl-comments')};
-  let ok = 0, fallo = 0, ultimo = '';
-  for(let i = 0; i < lista.length; i++){
-    const q = lista[i];
-    qcMsg('Enviando ' + (i + 1) + ' de ' + lista.length + ' (' + q.callsign + ')...');
-    try{
-      const data = Object.assign({opCall: op, dxCall: q.callsign,
-        fechaHora: String(q.time_utc || '').slice(0, 16),
-        mode: (q.mode || '') + (q.target ? ' · ' + q.target : '')}, comunes);
-      const off = document.createElement('canvas');
-      off.width = 1920; off.height = 1080;
-      qslDrawCard(off.getContext('2d'), off.width, off.height, data, qslDesign);
-      const blob = await new Promise(r => off.toBlob(r, 'image/png'));
-      const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
-      const r = await fetch(ML_API + '/send', {method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({to: q.email, call: q.callsign, fecha: (String(data.fechaHora).match(/^(\d{4})-(\d{2})-(\d{2})/) || []).slice(1).reverse().join('-'),
-          filename: 'QSL_' + op + '_' + q.callsign.replace(/[^A-Za-z0-9]/g, '') + '.png', png_b64: b64})});
-      const d = await r.json();
-      if(!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
-      await qcPost('/estado', {uids: [q.uid], estado: 'enviada'});
-      ok++;
-    }catch(e){
-      fallo++; ultimo = e.message;
-      if(/límite|limite|rechaz|sin configurar/i.test(ultimo)) break;
-    }
-  }
-  qcMsg(ok + ' enviadas' + (fallo ? ', ' + fallo + ' con error (' + ultimo + ')' : ''));
-  qcCargar(); mlCargar();
-});
-
-/* ---------- LAST HEARD: cantidad de filas ---------- */
-var lhCount = Math.min(50, Math.max(5, parseInt(localStorage.getItem('pcbox-lh-count'), 10) || 30));
-(function(){
-  const inp = document.getElementById('lh-count');
-  inp.value = lhCount;
-  inp.addEventListener('change', () => {
-    let n = parseInt(inp.value, 10);
-    if(!(n >= 5)) n = 5;
-    if(n > 50) n = 50;
-    inp.value = n; lhCount = n;
-    localStorage.setItem('pcbox-lh-count', n);
-    try{ renderLhTabla(); }catch(e){}
-  });
-})();
-
-
 
 /* ---------- QSO'S ACTIVOS ---------- */
 // El backend (protocols_status.py, /api/active-qso) entrega "inicio" con
@@ -2188,7 +1202,9 @@ async function cargarQsoActivos(){
     const activos = d.activos || [];
     window.QSO_ACTIVOS = activos;
     document.dispatchEvent(new Event('qso-activos'));
-    if(activos.length){
+    if(!cont){
+      /* sin la pieza Last Heard no hay dónde mostrarlo */
+    } else if(activos.length){
       cont.classList.remove('idle');
       cont.innerHTML = activos.map(q => `
         <span class="lh-qso-item">${q.callsign || '--'} → ${q.target || '--'}
@@ -2199,32 +1215,31 @@ async function cargarQsoActivos(){
       cont.textContent = 'SIN QSO ACTIVO';
     }
   }catch(e){
-    cont.classList.add('idle');
-    cont.textContent = 'SIN QSO ACTIVO';
+    if(cont){ cont.classList.add('idle'); cont.textContent = 'SIN QSO ACTIVO'; }
   }
 }
 
 /* ---------- POLLING GENERAL ---------- */
 function cargarTodo(){
-  cargarSistema();
-  cargarHotspot();
-  cargarLastHeard();
+  if(typeof cargarSistema === 'function') cargarSistema();
+  if(typeof cargarHotspot === 'function') cargarHotspot();
+  if(typeof cargarLastHeard === 'function') cargarLastHeard();
   if(typeof cargarBrandMeister === 'function') cargarBrandMeister();
   if(typeof cargarProtocolos === 'function') cargarProtocolos();
   cargarQsoActivos();
-  cargarHsNx();
+  if(typeof cargarHsNx === 'function') cargarHsNx();
 }
 cargarTodo();
 /* Intervalos de actualización configurables (segundos). Se guardan en
    localStorage ('int_<clave>') y se aplican sin recargar la página. */
 const INTERVALOS = {
-  sistema:      {seg: 10, nombre: 'Sistema',     fn: () => cargarSistema()},
-  hotspot:      {seg: 10, nombre: 'Hotspot WPSD',      fn: () => cargarHotspot()},
-  lastheard:    {seg: 2,  nombre: 'Last Heard',        fn: () => cargarLastHeard()},
+  sistema:      {seg: 10, nombre: 'Sistema',     fn: () => { if(typeof cargarSistema === 'function') cargarSistema(); }},
+  hotspot:      {seg: 10, nombre: 'Hotspot WPSD',      fn: () => { if(typeof cargarHotspot === 'function') cargarHotspot(); }},
+  lastheard:    {seg: 2,  nombre: 'Last Heard',        fn: () => { if(typeof cargarLastHeard === 'function') cargarLastHeard(); }},
   brandmeister: {seg: 5,  nombre: 'BrandMeister',      fn: () => { if(typeof cargarBrandMeister === 'function') cargarBrandMeister(); }},
   protocolos:   {seg: 10, nombre: 'Protocolos MMDVM',  fn: () => { if(typeof cargarProtocolos === 'function') cargarProtocolos(); }},
   qso:          {seg: 1,  nombre: 'QSO activos',       fn: () => cargarQsoActivos()},
-  hsnx:         {seg: 10, nombre: 'Pantalla hotspot',   fn: () => cargarHsNx()}
+  hsnx:         {seg: 10, nombre: 'Pantalla hotspot',   fn: () => { if(typeof cargarHsNx === 'function') cargarHsNx(); }}
 };
 function segIntervalo(k){
   const v = parseFloat(localStorage.getItem('int_' + k));
@@ -2782,8 +1797,8 @@ setCfgTab((function(){ var t = localStorage.getItem('pcbox-config-tab') || 'sist
 
 /* ---------- TARJETAS: cerrar / reactivar (se guarda por equipo) ---------- */
 var CARD_LS = 'pcbox-cards-cerradas';
-var CARD_NOMBRES = {sistema:'Sistema', hotspot:'Hotspot', lastheard:'Last Heard', aprs:'APRS',
-  hsnx:'Pantalla Hotspot', grabaciones:'Grabaciones', salud:'Salud del sistema'/*DMRSHACK:NOMBRES*/};
+var CARD_NOMBRES = {aprs:'APRS',
+  grabaciones:'Grabaciones', salud:'Salud del sistema'/*DMRSHACK:NOMBRES*/};
 var cardsCerradas = (function(){
   try{ const a = JSON.parse(localStorage.getItem(CARD_LS) || '[]'); return Array.isArray(a) ? a.filter(x => CARD_NOMBRES[x]) : []; }
   catch(e){ return []; }
@@ -3219,328 +2234,6 @@ setView(localStorage.getItem('pcbox-dashboard-view') || 'general');
   });
 })();
 
-/* ---------- PANTALLA HOTSPOT (estilo Nextion MMDVM) ---------- */
-// Datos del equipo: pcbox-hscard.service (puerto 5016). QSO activo: window.QSO_ACTIVOS
-// (lo llena cargarQsoActivos cada 1 s; esta tarjeta no hace consultas extra para eso).
-var hsnxHw = null, hsnxT0 = 0, hsnxPtt = null, hsnxPttT = 0;
-function hsnxApi(){ return 'http://' + location.hostname + ':5016/api/hscard'; }
-function hsnxSet(id, h){ const e = document.getElementById(id); if(e && e._h !== h){ e._h = h; e.innerHTML = h; } }
-function hsnxTxt(id, t){ const e = document.getElementById(id); if(e && e.textContent !== t) e.textContent = t; }
-function hsnxModo(m){
-  const COL = {DMR:'#ff9800', YSF:'#ab47bc', P25:'#29b6f6', NXDN:'#26a69a', 'D-STAR':'#ef5350', POCSAG:'#8d6e63'};
-  m = String(m || '').toUpperCase();
-  const x = m.match(/(DMR|YSF|P25|NXDN)2(DMR|YSF|P25|NXDN)/);
-  if(x) return [x[1] + '→' + x[2], COL[x[1]]];
-  for(const k of ['DMR', 'YSF', 'P25', 'NXDN', 'POCSAG']) if(m.includes(k)) return [k, COL[k]];
-  if(/D-?STAR/.test(m)) return ['D-STAR', COL['D-STAR']];
-  return [m || '?', '#78909c'];
-}
-function hsnxReloj(){
-  if(!hsnxHw || !hsnxHw.hora) return '--:--:--';
-  const a = hsnxHw.hora.split(':').map(Number), p = n => String(n).padStart(2, '0');
-  const t = (a[0] * 3600 + a[1] * 60 + a[2] + Math.floor((Date.now() - hsnxT0) / 1000)) % 86400;
-  return p(Math.floor(t / 3600)) + ':' + p(Math.floor(t % 3600 / 60)) + ':' + p(t % 60);
-}
-var hsnxVisto = {};
-function hsnxSegundos(q){
-  const k = (q.callsign || '') + '|' + (q.inicio || '');
-  if(hsnxVisto.k !== k) hsnxVisto = {k: k, t0: Date.now()};
-  const f = (Date.now() - hsnxVisto.t0) / 1000;
-  const t = Date.parse(String(q.inicio || '').replace(' ', 'T').split('.')[0] + 'Z');
-  let seg = (Date.now() - t) / 1000;
-  if(!(seg >= 0 && seg < 3600)) seg = f;   // hora de inicio inválida o reloj del hotspot adelantado: contar desde que se vio
-  return Math.floor(seg);
-}
-function hsnxPintarHw(){
-  const h = hsnxHw || {};
-  hsnxTxt('nx-tx', h.tx || '--'); hsnxTxt('nx-rx', h.rx || '--');
-  hsnxTxt('nx-t', h.temp != null ? h.temp + ' °C' : '--');
-  const t = document.getElementById('nx-t');
-  if(t) t.style.color = h.temp >= 70 ? '#ff5252' : h.temp >= 60 ? '#ffb300' : '#69f0ae';
-  hsnxTxt('nx-f', h.mhz != null ? h.mhz + ' MHz' : '--');
-  hsnxTxt('nx-l', h.load || '--');
-  hsnxTxt('nx-q', hsnxPtt != null ? String(hsnxPtt) : '--');
-  hsnxTxt('nx-foot', h.ok ? 'MMDVM GATEWAY  ' + (h.iface || '') + ': ' + (h.ip || '') : 'sin conexión con el hotspot');
-}
-function nxFlag(q){
-  try{
-    const f = (Array.isArray(lhUltimosDatos) ? lhUltimosDatos : []).find(x => x.callsign === q.callsign) || {};
-    const b = HSSkins.flag(f.country, q.callsign);
-    return b.e ? '<span class="nx-flg" title="' + hsEsc(f.country || b.cc) + '">' + b.e + '</span>' : '';
-  }catch(e){ return ''; }
-}
-function hsnxPintar(){
-  const card = document.getElementById('hsnx');
-  if(!card || cerrada('hsnx') || card.classList.contains('hidden')) return;
-  const on = !!(hsnxHw && hsnxHw.ok);
-  card.classList.toggle('nx-off', !on);
-  hsnxTxt('nx-estado', on ? 'en línea' : (hsnxHw ? 'sin conexión' : '--'));
-  hsnxTxt('nx-dt', on ? (window.hsnxFecha ? hsnxFecha() : '') + ' ' + hsnxReloj() : '');
-  const q = (hsSel === 1) ? ((window.QSO_ACTIVOS || [])[0] || null) : null;
-  if(q){
-    const m = hsnxModo(q.protocolo), col = m[1];
-    hsnxSet('nx-logo', '<span class="nx-bd" style="background:' + col + '">' + hsEsc(m[0]) + '</span>');
-    const dir = q.via === 'RF' ? 'RF → RED' : 'RED → RF';
-    hsnxSet('nx-main', '<div class="nx-big" style="color:' + col + '">' + nxFlag(q) + hsEsc(q.callsign || '--') + '<span class="nx-seg" id="nx-seg"></span></div>' +
-      '<div class="nx-mid">' + (q.target ? hsEsc(q.target) : '') + (q.slot ? ' · TS' + hsEsc(q.slot) : '') + ' · ' + dir + '</div>' +
-      '<div class="nx-sm">desde ' + hsEsc(horaDeInicio(q.inicio)) + '</div><div class="nx-sm" id="nx-sig"></div>');
-    hsnxTxt('nx-seg', String(hsnxSegundos(q)));
-    const sg = document.getElementById('nx-sig'); if(sg) sg.innerHTML = hsnxSigHtml(q.callsign);
-  }else{
-    hsnxSet('nx-logo', '<span class="nx-mm">MMDVM</span>');
-    hsnxSet('nx-main', on ? '<div class="nx-big">' + hsnxReloj() + '</div><div class="nx-sm">' + hsEsc(window.hsnxFecha ? hsnxFecha() : '') + '</div>'
-                          : '<div class="nx-sm">sin conexión con el hotspot</div>');
-  }
-}
-async function cargarHsNx(){
-  if(cerrada('hsnx')) return;
-  try{ hsnxHw = await getJSON(hsnxApi() + '?hs=' + hsSel); hsnxT0 = Date.now(); }
-  catch(e){ hsnxHw = {ok: false}; }
-  if(Date.now() - hsnxPttT > 30000){
-    hsnxPttT = Date.now();
-    try{
-      const by = (typeof rkModo !== 'undefined') ? rkModo : 'ptt';
-      const r = await getJSON(EP.ranking + '?period=day&by=' + by + '&min=0&limit=1&hs=' + hsSel);
-      hsnxPtt = (r && r.total != null) ? r.total : null;
-    }catch(e){ hsnxPtt = null; }
-  }
-  hsnxPintarHw(); hsnxPintar();
-}
-/* ---------- Pantalla Hotspot: barras de intensidad de señal (RSSI de BrandMeister) ---------- */
-function hsnxBarras(r){
-  const n = (r == null || isNaN(r)) ? 0 : Math.max(0, Math.min(5, Math.round((r + 110) / 10)));
-  const col = n >= 4 ? '#39ff14' : (n >= 2 ? '#ffb000' : '#ff4d4d');
-  return '<span style="display:inline-flex;align-items:flex-end;gap:3px;height:16px;vertical-align:middle">' +
-    [1, 2, 3, 4, 5].map(i => '<i style="display:inline-block;width:20px;height:' + (i * 20) + '%;background:' + (i <= n ? col : 'rgba(255,255,255,.18)') + '"></i>').join('') + '</span>';
-}
-function hsnxSigDe(call){
-  if(!call) return null;
-  const c = window.hsnxSig = window.hsnxSig || {};
-  if(Object.keys(c).length > 50){ for(const k in c) delete c[k]; }
-  const s = c[call] || (c[call] = {rssi: null, t: 0, p: false});
-  if(!s.p && Date.now() - s.t > 3000 && (!window.DMRS_PIEZAS || window.DMRS_PIEZAS.brandmeister)){
-    s.p = true;
-    getJSON('http://' + location.hostname + ':5007/rssi?call=' + encodeURIComponent(call))
-      .then(r => { s.rssi = (r && r.rssi != null) ? r.rssi : null; })
-      .catch(() => {})
-      .finally(() => { s.t = Date.now(); s.p = false; });
-  }
-  return s.rssi;
-}
-function hsnxSigHtml(call){
-  const r = hsnxSigDe(call);
-  return '<span data-requiere-pieza="brandmeister">' + hsnxBarras(r) + ' <span style="font-size:0.85em;opacity:.8">' + (r == null ? 'sin dato de señal' : r + ' dBm') + '</span></span>';
-}
-/* ---------- SKINS de la tarjeta Pantalla Hotspot (patch_skins) ---------- */
-var hsnxSkin = localStorage.getItem('pcbox-hs-skin') || 'hs3awo';
-function hsnxHoraLocal(u){
-  const t = Date.parse(String(u || '').replace(' ', 'T').split('.')[0] + 'Z');
-  return isNaN(t) ? '' : new Date(t).toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit', hour12: false});
-}
-/* BANDERA: datos del colega (ciudad/pais) desde RadioID, con cache */
-function hsnxRidDe(call){
-  if(!call) return null;
-  const c = window.hsnxRid = window.hsnxRid || {};
-  if(Object.keys(c).length > 80){ for(const k in c) delete c[k]; }
-  const s = c[call] || (c[call] = {d: null, t: 0, p: false});
-  if(!s.d && !s.p && Date.now() - s.t > 10000 && (!window.DMRS_PIEZAS || window.DMRS_PIEZAS.radioid)){
-    s.p = true;
-    getJSON(EP.radioid + '?q=' + encodeURIComponent(call))
-      .then(r => { s.d = (r && r.found) ? r : {}; })
-      .catch(() => {})
-      .finally(() => { s.t = Date.now(); s.p = false; });
-  }
-  return s.d;
-}
-function hsnxDatos(q){
-  const h = hsnxHw || {};
-  const lh = (typeof lhUltimosDatos !== 'undefined' && Array.isArray(lhUltimosDatos)) ? lhUltimosDatos : [];
-  const tg = s => String(s || '').replace(/^TG\s*/i, '');
-  let id = '@@DMR@@';
-  try{ const i = JSON.parse(localStorage.getItem('pcbox-identidad') || '{}'); id = i.dmrid || i.dmrId || i.dmr_id || id; }catch(e){}
-  const cs = document.querySelector('.identity .callsign');
-  const d = {mode: q ? 'active' : 'idle', owner: {call: cs ? cs.textContent.trim() : '', id: id},
-    date: (window.hsnxFecha ? hsnxFecha() : ''), time: hsnxReloj(), tx: h.tx || '--', rx: h.rx || '--', temp: h.temp != null ? h.temp : '--',
-    cpu: h.load || '--', mhz: h.mhz, ip: h.ip || '--', iface: h.iface || '', qsoHoy: hsnxPtt != null ? hsnxPtt : '--',
-    lh: lh.slice(0, 6).map(x => ({call: x.callsign, proto: hsnxModo(x.mode)[0], tg: tg(x.target), time: hsnxHoraLocal(x.time_utc)}))};
-  if(q){
-    const f = lh.find(x => x.callsign === q.callsign) || {};
-    const rr = hsnxRidDe(q.callsign) || {}, lim = s => { s = String(s == null ? '' : s).trim(); return /^(undefined|null|none|nan|-+)$/i.test(s) ? '' : s; };
-    d.call = lim(q.callsign) || '--'; d.name = lim(f.name) || lim(rr.name); d.country = lim(f.country) || lim(rr.country); d.city = lim(rr.city); d.state = lim(rr.state);
-    d.proto = hsnxModo(q.protocolo)[0]; d.tg = lim(tg(q.target)); d.tgName = ''; d.secs = hsnxSegundos(q);
-    d.rssi = hsnxSigDe(q.callsign); d.ber = '--';
-  }
-  return d;
-}
-var hsnxPintarOrig = hsnxPintar;
-hsnxPintar = function(){
-  const card = document.getElementById('hsnx');
-  if(!card || cerrada('hsnx') || card.classList.contains('hidden')) return;
-  const sk = document.getElementById('nx-skin'), body = sk ? sk.parentNode : null;
-  if(!sk || hsnxSkin === 'hs3awo' || !window.HSSkins){
-    if(sk) sk.style.display = 'none';
-    if(body){ body.classList.remove('nx-skin-on'); for(const e of body.children) if(e !== sk) e.style.display = ''; }
-    return hsnxPintarOrig();
-  }
-  body.classList.add('nx-skin-on');
-  for(const e of body.children) if(e !== sk) e.style.display = 'none';
-  sk.style.display = '';
-  const on = !!(hsnxHw && hsnxHw.ok);
-  card.classList.toggle('nx-off', !on);
-  hsnxTxt('nx-estado', on ? 'en línea' : (hsnxHw ? 'sin conexión' : '--'));
-  const q = (hsSel === 1) ? ((window.QSO_ACTIVOS || [])[0] || null) : null;
-  const lib = document.querySelector('.grid').classList.contains('libre'), hd = card.querySelector('.card-head');
-  const alto = lib ? Math.max(60, card.clientHeight - (hd ? hd.offsetHeight : 0) - 2) : Math.round(sk.parentNode.clientWidth * 2 / 3);
-  if(!card._ro && window.ResizeObserver){ card._ro = new ResizeObserver(function(){ hsnxPintar(); }); card._ro.observe(card); }
-  HSSkins.mount(sk, hsnxSkin, hsnxDatos(q), alto);
-};
-function hsnxCfgPrev(){
-  const e1 = document.getElementById('nx-cfg-p1'), e2 = document.getElementById('nx-cfg-p2');
-  if(!e1 || !e2 || !window.HSSkins) return;
-  if(hsnxSkin === 'hs3awo'){
-    e1.innerHTML = '<div class="qsl-hint">Skin original: se ve directamente en la tarjeta.</div>'; e2.innerHTML = ''; return;
-  }
-  const base = hsnxDatos(null);
-  HSSkins.render(hsnxSkin, e1, base);
-  HSSkins.render(hsnxSkin, e2, Object.assign({}, base, {mode: 'active', call: 'CE1ABC', name: 'Colega (demo)', country: 'Chile', city: 'Santiago',
-    proto: 'DMR', tg: '730', tgName: 'Chile', secs: 12, rssi: -80, ber: '0.3'}));
-}
-/* HSOPC-INICIO: botón Opciones en Pantalla Hotspot (cambio rápido de skin) */
-(function(){
-  var st = document.createElement('style');
-  st.textContent = '.nx-opt-btn{margin-left:auto;margin-right:8px;background:transparent;color:inherit;border:1px solid var(--accent,#4d7cff);border-radius:4px;padding:1px 8px;font-size:11px;cursor:pointer;font-family:inherit}'
-    + '.nx-opt-btn:hover{background:var(--accent,#4d7cff);color:#fff}'
-    + '#nx-opt-pan{position:fixed;z-index:99999;min-width:230px;max-width:90vw;padding:10px 12px;border:1px solid var(--accent,#4d7cff);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px}'
-    + '#nx-opt-pan .nx-opt-tit{font-weight:bold;margin-bottom:6px}';
-  document.head.appendChild(st);
-  var btn = document.getElementById('nx-opt-btn'), pan = null;
-  if(!btn) return;
-  function cerrar(){ if(pan){ pan.remove(); pan = null; } }
-  ['mousedown','pointerdown','touchstart','dblclick'].forEach(function(t){
-    btn.addEventListener(t, function(e){ e.stopPropagation(); });
-  });
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    if(pan){ cerrar(); return; }
-    if(!window.HSSkins) return;
-    var card = document.getElementById('hsnx'), cs = getComputedStyle(card);
-    var bg = cs.backgroundColor;
-    if(!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(document.body).backgroundColor;
-    var L = [{id: 'hs3awo', name: 'Actual (HS3AWO)', src: 'diseño original de pcbox'}].concat(HSSkins.list);
-    pan = document.createElement('div');
-    pan.id = 'nx-opt-pan';
-    pan.style.background = bg;
-    pan.style.color = cs.color;
-    pan.innerHTML = '<div class="nx-opt-tit">Skin de la pantalla</div>' + L.map(function(x){
-      return '<label style="display:block;margin:4px 0;cursor:pointer"><input type="radio" name="nx-opt-skin" value="' + x.id + '"' +
-        (x.id === hsnxSkin ? ' checked' : '') + '> ' + x.name + '</label>';
-    }).join('') + '<div style="margin-top:8px;border-top:1px solid currentColor;padding-top:6px"><div class="nx-opt-tit">Retardo de audio en vivo (🔊): <span id="nx-jit-v"></span> s</div><input type="range" id="nx-jit" min="0.1" max="1.5" step="0.05" style="width:100%"><div style="font-size:11px;opacity:.75">Menos = más en tiempo real, pero puede cortarse. Más = más estable. Rige desde la próxima transmisión.</div></div>';
-    (function(){
-      var s = pan.querySelector('#nx-jit'), l = pan.querySelector('#nx-jit-v');
-      var v = parseFloat(localStorage.getItem('pcbox-hs-jit')); if(!(v >= 0.1 && v <= 1.5)) v = 0.35;
-      s.value = v; l.textContent = v.toFixed(2);
-      s.oninput = function(){ l.textContent = parseFloat(s.value).toFixed(2); };
-    })();
-    pan.onchange = function(ev){
-      if(ev.target.id === 'nx-jit'){ if(window.hsJitSet) window.hsJitSet(parseFloat(ev.target.value)); return; }
-      var v = ev.target.value; if(!v) return;
-      hsnxSkin = v; localStorage.setItem('pcbox-hs-skin', v);
-      hsnxCfgPrev(); hsnxPintar();
-      var l = document.getElementById('nx-cfg-lista');
-      if(l){ var r = l.querySelector('input[value="' + v + '"]'); if(r) r.checked = true; }
-    };
-    document.body.appendChild(pan);
-    var r = btn.getBoundingClientRect(), w = pan.offsetWidth;
-    pan.style.top = (r.bottom + 4) + 'px';
-    pan.style.left = Math.max(4, Math.min(r.left, window.innerWidth - w - 4)) + 'px';
-  });
-  document.addEventListener('click', function(e){ if(pan && !pan.contains(e.target)) cerrar(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') cerrar(); });
-})();
-/* HSOPC-FIN */
-/* VIVO-INICIO: escucha en vivo de la transmisión activa (Pantalla Hotspot) */
-(function(){
-  var st = document.createElement('style');
-  st.textContent = '.nx-live-btn{margin-right:8px;background:transparent;color:inherit;border:1px solid var(--accent,#4d7cff);border-radius:4px;padding:1px 8px;font-size:11px;cursor:pointer;font-family:inherit}'
-    + '.nx-live-btn:hover{background:var(--accent,#4d7cff);color:#fff}'
-    + '.nx-live-btn.on{background:#2e7d32;border-color:#2e7d32;color:#fff}'
-    + '.nx-live-btn.tx{background:#c62828;border-color:#c62828;color:#fff}'
-    + '.nx-live-btn.err{background:#ef6c00;border-color:#ef6c00;color:#fff}';
-  document.head.appendChild(st);
-  var btn = document.getElementById('nx-live-btn');
-  if(!btn) return;
-  var ctx = null, gn = null, es = null, t = 0, JIT = (function(){ var v = parseFloat(localStorage.getItem('pcbox-hs-jit')); return v >= 0.1 && v <= 1.5 ? v : 0.35; })();
-  window.hsJitSet = function(v){ if(v >= 0.1 && v <= 1.5){ JIT = v; try{ localStorage.setItem('pcbox-hs-jit', v); }catch(e){} } };
-  var TIP = 'Escuchar en vivo la transmisión activa';
-  function estado(cls, tip, txt){ btn.className = 'nx-live-btn' + (cls ? ' ' + cls : ''); btn.title = tip; btn.textContent = txt || '🔊'; }
-  function pcm(s){
-    var x = atob(s), n = x.length >> 1, f = new Float32Array(n);
-    for(var i = 0; i < n; i++){ var v = x.charCodeAt(2 * i) | (x.charCodeAt(2 * i + 1) << 8); if(v & 32768) v -= 65536; f[i] = v / 32768; }
-    return f;
-  }
-  function play(f){
-    var bf = ctx.createBuffer(1, f.length, 8000); bf.copyToChannel(f, 0);
-    var s = ctx.createBufferSource(); s.buffer = bf; s.connect(gn);
-    var n = ctx.currentTime; if(t < n + 0.02) t = n + JIT;
-    s.start(t); t += bf.duration;
-  }
-  function parar(){ if(es){ es.close(); es = null; } t = 0; estado('', TIP); }
-  ['mousedown','pointerdown','touchstart','dblclick'].forEach(function(ev){ btn.addEventListener(ev, function(e){ e.stopPropagation(); }); });
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    if(es){ parar(); return; }
-    try{
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      ctx.resume();
-      if(!gn){ gn = ctx.createGain(); gn.connect(ctx.destination); }
-    }catch(x){ estado('err', 'Este navegador no puede reproducir audio', '🔊 ⚠'); return; }
-    estado('', 'Conectando…', '🔊…');
-    es = new EventSource('http://' + location.hostname + ':5021/api/rec/live/stream');
-    es.onmessage = function(ev){
-      var m; try{ m = JSON.parse(ev.data); }catch(x){ return; }
-      if(m.t === 'a') play(pcm(m.p));
-      else if(m.t === 'ini'){ t = 0; estado('tx', 'En vivo: ' + (m.call || m.src) + ' → TG ' + m.dst + ' (TS' + m.slot + ')', '🔊 ' + (m.call || m.src)); }
-      else if(m.t === 'call'){ estado('tx', 'En vivo: ' + m.call, '🔊 ' + m.call); }
-      else if(m.t === 'fin'){ t = 0; estado('on', 'Escuchando, en espera. Pulsa para detener', '🔊 ON'); }
-      else if(m.t === 'estado'){
-        if(m.error) estado('err', m.error, '🔊 ⚠');
-        else if(m.conectado) estado('on', 'Escuchando, en espera. Pulsa para detener', '🔊 ON');
-        else estado('', 'Conectando con el hotspot…', '🔊…');
-      }
-    };
-    es.onerror = function(){ estado('err', 'Sin respuesta del servicio de grabaciones (puerto 5021). Reintentando…', '🔊 ⚠'); };
-  });
-})();
-/* VIVO-FIN */
-
-function hsnxCfgInit(){
-  const p = document.getElementById('nx-cfg-lista');
-  if(!p || !window.HSSkins) return;
-  const L = [{id: 'hs3awo', name: 'Actual (HS3AWO)', src: 'diseño original de pcbox'}].concat(HSSkins.list);
-  p.innerHTML = L.map(s => '<label style="display:block;margin:4px 0"><input type="radio" name="nx-skin" value="' + s.id + '"' +
-    (s.id === hsnxSkin ? ' checked' : '') + '> ' + s.name + ' <span class="nx-sm">' + s.src + '</span></label>').join('');
-  p.onchange = ev => { hsnxSkin = ev.target.value; localStorage.setItem('pcbox-hs-skin', hsnxSkin); hsnxCfgPrev(); hsnxPintar(); };
-  const tab = document.querySelector('[data-cfg="pantalla"]');
-  if(tab) tab.addEventListener('click', hsnxCfgPrev);
-  hsnxCfgPrev();
-}
-hsnxCfgInit();
-document.addEventListener('qso-activos', hsnxPintar);
-setInterval(() => { if(!document.hidden) hsnxPintar(); }, 1000);
-cargarHsNx();
-// Primera vez: ubicar la tarjeta en el primer hueco libre de la disposición libre
-(function(){
-  try{
-    if(localStorage.getItem('pcbox-hsnx-colocada')) return;
-    const l = JSON.parse(localStorage.getItem('pcbox-layout-v1') || '{}');
-    if(l && l.hsnx && window.pcboxLayout){
-      localStorage.setItem('pcbox-hsnx-colocada', '1');
-      window.pcboxLayout.colocar(['hsnx']);
-      tarjetasRefrescar();
-    }
-  }catch(e){}
-})();
-
 /* ---------- LAST HEARD: segundos del QSO activo (en vez de "desde HH:MM:SS") ---------- */
 var lhVistoQso = null;
 function lhSegQso(q){
@@ -3572,9 +2265,9 @@ setInterval(() => {
     b.addEventListener('click',function(e){e.stopPropagation();window.open('manuales/index.html','_blank');});
     nav.appendChild(b);
   }
-  ['sistema','hotspot','lastheard','brandmeister','protocolos','qsl','aprs','qrz','gmail','bot','tarjetas','pantalla','apariencia'].forEach(function(k){
+  ['sistema','hotspot','lastheard','brandmeister','protocolos','qsl','aprs','qrz','gmail','bot','tarjetas','hsnx','apariencia'].forEach(function(k){
     var p=document.getElementById('cfg-panel-'+k); if(!p||p.querySelector('.man-link'))return;
-    var a=document.createElement('a'); a.className='man-link'; a.href='manuales/index.html#'+k; a.target='_blank';
+    var a=document.createElement('a'); a.className='man-link'; a.href='manuales/index.html#'+(k==='hsnx'?'pantalla':k); a.target='_blank';
     a.textContent='Ver manual de esta sección ↗';
     a.style.cssText='display:inline-block;margin:0 0 10px;font-size:12px;color:var(--amber)';
     p.insertBefore(a,p.firstChild);
@@ -3920,8 +2613,10 @@ function lhQrz(c){
       m.insertAdjacentHTML('afterend', ' <button class="qsl-mini-btn" data-requiere-pieza="mail qsl" data-send="' + encodeURIComponent(uid) + '" title="Enviar la QSL a ' + esc(q.email) + '">✉</button>');
     });
   }
-  var pintarOrig = qcPintar;
-  qcPintar = function(){ pintarOrig.apply(this, arguments); botones(); };
+  if(typeof qcPintar === 'function'){
+    var pintarOrig = qcPintar;
+    qcPintar = function(){ pintarOrig.apply(this, arguments); botones(); };
+  }
 
   async function enviarUno(q){
     var val = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
@@ -3969,12 +2664,14 @@ function lhQrz(c){
     var lista = fresh.filter(function(q){ return calls.indexOf(String(q.callsign).toUpperCase()) >= 0 && q.email && q.estado !== 'enviada'; });
     if(lista.length) await enviarLista(lista);
   }
-  var qcPostOrig = qcPost;
-  qcPost = async function(path, body){
-    var r = await qcPostOrig(path, body);
-    if(path === '/email' && body && body.emails) setTimeout(function(){ autoEnviar(body.emails); }, 0);
-    return r;
-  };
+  if(typeof qcPost === 'function'){
+    var qcPostOrig = qcPost;
+    qcPost = async function(path, body){
+      var r = await qcPostOrig(path, body);
+      if(path === '/email' && body && body.emails) setTimeout(function(){ autoEnviar(body.emails); }, 0);
+      return r;
+    };
+  }
 
   var qb = document.getElementById('qc-body');
   if(qb) qb.addEventListener('click', function(e){
@@ -4159,7 +2856,7 @@ function hsnxFecha(){
    Funciona también con elementos que el JS crea después. El estado cambia al reiniciar, como todo el sistema de piezas. */
 (function(){
   var CARGADAS = {/*DMRSHACK:PIEZAS*/};
-  var NOMBRES = {mail: 'Correo (Gmail)', aprs: 'APRS', qsl: 'Generador QSL', protocolos: 'Protocolos', brandmeister: 'BrandMeister', radioid: 'RadioID'};
+  var NOMBRES = {sistema: 'Sistema', hotspot: 'Hotspot', lastheard: 'Last Heard', mail: 'Correo (Gmail)', aprs: 'APRS', qsl: 'Generador QSL', protocolos: 'Protocolos', brandmeister: 'BrandMeister', radioid: 'RadioID'};
   window.DMRS_PIEZAS = CARGADAS;
   var nombre = function(id){ return CARGADAS[id] || NOMBRES[id] || id; };
   function marcar(){

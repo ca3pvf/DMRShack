@@ -1,0 +1,20 @@
+{
+  "id": "sistema",
+  "nombre": "Sistema",
+  "version": "1.0.0",
+  "autor": "CA3PVF",
+  "orden": 1,
+  "descripcion": "Estado del equipo donde corre DMRShack: RAM, disco, temperatura, CPU, servicios, vista gráfica con historial y botón para activar o desactivar el VNC.",
+  "backend": {
+    "archivo": "servicio.py",
+    "arranque": [
+      "muestrear"
+    ],
+    "alias": "system_status"
+  },
+  "frontend": {
+    "menu": "Sistema",
+    "tarjeta": "tarjeta.html",
+    "js": "pieza.js"
+  }
+}

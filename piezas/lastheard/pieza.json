@@ -1,0 +1,25 @@
+{
+  "id": "lastheard",
+  "nombre": "Last Heard",
+  "version": "1.0.0",
+  "autor": "CA3PVF",
+  "orden": 5,
+  "descripcion": "Últimas transmisiones del hotspot (DMR, D-Star, YSF, P25, NXDN), búsqueda en el historial propio y cola de QSL. Incluye el servicio que guarda el historial y calcula el ranking.",
+  "backend": {
+    "archivo": "servicio.py",
+    "init": [
+      "init_db",
+      "arrancar_polls"
+    ],
+    "alias": "lastheard_service"
+  },
+  "frontend": {
+    "menu": "Last Heard",
+    "tarjeta": "tarjeta.html",
+    "js": "pieza.js",
+    "config": {
+      "pestana": "Last Heard",
+      "panel": "config.html"
+    }
+  }
+}

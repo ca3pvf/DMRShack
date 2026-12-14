@@ -1,0 +1,25 @@
+{
+  "id": "hsnx",
+  "nombre": "Pantalla Hotspot",
+  "version": "1.0.1",
+  "descripcion": "Pantalla estilo Nextion del hotspot: hora, frecuencias, temperatura, carga, QSO en vivo con bandera y señal, skins y escucha en vivo.",
+  "autor": "CA3PVF",
+  "orden": 95,
+  "backend": {
+    "archivo": "servicio.py",
+    "alias": "hscard_service"
+  },
+  "frontend": {
+    "tarjeta": "tarjeta.html",
+    "js": "tarjeta.js",
+    "config": {
+      "pestana": "Pantalla",
+      "panel": "config.html"
+    }
+  },
+  "requiere": [
+    "protocolos",
+    "brandmeister",
+    "radioid"
+  ]
+}

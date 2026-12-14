@@ -9,5 +9,8 @@
     "menu": "Ranking",
     "tarjeta": "tarjeta.html",
     "js": "tarjeta.js"
-  }
+  },
+  "requiere": [
+    "lastheard"
+  ]
 }

@@ -390,3 +390,9 @@ if __name__ == "__main__":
     for s in range(1, SLOTS + 1):
         threading.Thread(target=poll_loop, args=(s,), daemon=True).start()
     app.run(host="0.0.0.0", port=PORT)
+
+
+# --- DMRShack: arranque como pieza (el bloque __main__ de pcbox no corre cuando se carga como módulo) ---
+def arrancar_polls():
+    for s in range(1, SLOTS + 1):
+        threading.Thread(target=poll_loop, args=(s,), daemon=True).start()

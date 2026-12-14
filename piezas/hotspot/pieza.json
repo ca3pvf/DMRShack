@@ -1,0 +1,24 @@
+{
+  "id": "hotspot",
+  "nombre": "Hotspot",
+  "version": "1.0.0",
+  "autor": "CA3PVF",
+  "orden": 3,
+  "descripcion": "Estado del hotspot elegido (DMR, uptime, BrandMeister) y la lista de hasta 5 hotspots. Incluye el servicio que consulta los hotspots por SSH o por conexión directa.",
+  "backend": {
+    "archivo": "servicio.py",
+    "init": [
+      "arrancar_workers"
+    ],
+    "alias": "wpsd_dashboard_service"
+  },
+  "frontend": {
+    "menu": "Hotspot",
+    "tarjeta": "tarjeta.html",
+    "js": "pieza.js",
+    "config": {
+      "pestana": "Hotspot",
+      "panel": "config.html"
+    }
+  }
+}

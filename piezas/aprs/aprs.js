@@ -269,6 +269,18 @@ async function cargarAprs(){
       (s.baliza.ultima ? ' · última ' + new Date(s.baliza.ultima * 1000).toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit', hour12: false}) : '');
     bal.classList.toggle('on', s.baliza.activa);
     document.getElementById('aprs-badge').textContent = s.sin_leer ? '(' + s.sin_leer + ')' : '';
+    /* alerta: parpadeo cian mientras haya mensajes sin leer */
+    if(!document.getElementById('aprs-alerta-css')){
+      const st = document.createElement('style'); st.id = 'aprs-alerta-css';
+      st.textContent = '@keyframes aprsalerta{0%,100%{box-shadow:0 0 0 2px #00e5ff,0 0 24px rgba(0,229,255,.85);}50%{box-shadow:0 0 0 2px rgba(0,229,255,.12),0 0 4px rgba(0,229,255,.1);}}' +
+        '@keyframes aprsnav{0%,100%{color:#00e5ff;text-shadow:0 0 8px #00e5ff;}50%{opacity:.45;text-shadow:none;}}' +
+        '#aprs.aprs-alerta{animation:aprsalerta 1s ease-in-out infinite;}' +
+        '[data-view="aprs"].aprs-alerta{animation:aprsnav 1s ease-in-out infinite;}';
+      document.head.appendChild(st);
+    }
+    const _ac = document.getElementById('aprs'), _an = document.querySelector('[data-view="aprs"]');
+    if(_ac) _ac.classList.toggle('aprs-alerta', !!s.sin_leer);
+    if(_an) _an.classList.toggle('aprs-alerta', !!s.sin_leer);
     const nav = document.querySelector('[data-view="aprs"]');
     if(nav) nav.textContent = 'APRS' + (s.sin_leer ? ' (' + s.sin_leer + ')' : '');
     if(document.getElementById('aprs').classList.contains('hidden')) return;
@@ -280,8 +292,8 @@ async function cargarAprs(){
     }else{
       const ms = await getJSON(EP.aprs + '/messages');
       const lista = document.getElementById('aprs-msglist');
-      const abajo = lista.scrollTop + lista.clientHeight >= lista.scrollHeight - 20;
-      lista.innerHTML = ms.length ? ms.map(m => {
+      const arriba = lista.scrollTop <= 20;
+      lista.innerHTML = ms.length ? ms.slice().reverse().map(m => {
         const hora = (typeof aprsFechaHora === 'function') ? aprsFechaHora(m.ts) : new Date(m.ts * 1000).toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit'});
         const est = m.dir === 'out'
           ? ' <span style="opacity:.6">(' + aprsEsc(m.estado) + (m.estado === 'pendiente' ? ' ' + m.intentos + '/6' : '') + ')</span>' : '';
@@ -289,7 +301,7 @@ async function cargarAprs(){
           ' <b class="aprs-peer" data-call="' + aprsEsc(m.peer) + '" style="cursor:pointer">' + aprsEsc(m.peer) + '</b>: ' +
           aprsLink(m.text) + est + ' <span class="aprs-del" data-id="' + m.id + '" title="Borrar" style="cursor:pointer;opacity:.5;margin-left:6px">✕</span></div>';
       }).join('') : '<div class="lh-empty">Sin mensajes</div>';
-      if(abajo) lista.scrollTop = lista.scrollHeight;
+      if(arriba) lista.scrollTop = 0;
       if(s.sin_leer) aprsPost('/messages/read').catch(() => {});
     }
   }catch(e){

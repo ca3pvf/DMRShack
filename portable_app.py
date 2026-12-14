@@ -44,11 +44,7 @@ RE_USER = re.compile(r"^[a-z_][a-z0-9_\-]{0,31}$")
 # (clave, archivo). La clave es el nombre del modulo y el prefijo de sus endpoints.
 MODULOS = [
     ("store", "store_service.py"),
-    ("lastheard", "lastheard_service.py"),
-    ("wpsd", "wpsd_dashboard_service.py"),
-    ("system", "system_status.py"),
     ("qrz", "qrz_service.py"),
-    ("hscard", "hscard_service.py"),
     ("salud", "salud_lite.py"),
 ]
 
@@ -74,9 +70,6 @@ def hilo(fn, *args):
 # Lo que hay que poner en marcha en cada modulo (en pcbox lo hace su bloque __main__)
 ARRANQUE = {
     "store": lambda m: m.init_db(),
-    "lastheard": lambda m: (m.init_db(), [hilo(m.poll_loop, s) for s in range(1, m.SLOTS + 1)]),
-    "wpsd": lambda m: [hilo(m.worker, s) for s in range(1, m.SLOTS + 1)],
-    "system": lambda m: hilo(m.muestrear),
     "contactos": lambda m: (m.db().close(), hilo(m._auto_sync)),
     "aprs": lambda m: (m.init_db(), m.cargar_config(),
                        [hilo(f) for f in (m.conectar_loop, m.reintentos_loop, m.baliza_loop)]),
@@ -295,7 +288,7 @@ def parchear(clave, src, ctx):
     """Adapta el codigo de pcbox al modo portable, solo en memoria. Devuelve (src, avisos)."""
     av = []
     # las piezas que vienen de un modulo del nucleo reciben los mismos parches que tenia (MI_ID, SSH apagado, etc.)
-    clave = {"pieza_brandmeister": "bm", "pieza_protocolos": "protocols"}.get(clave, clave)
+    clave = {"pieza_brandmeister": "bm", "pieza_protocolos": "protocols", "pieza_hsnx": "hscard"}.get(clave, clave)
 
     def reemplazar(viejo, nuevo, obligatorio=False):
         nonlocal src
@@ -396,8 +389,8 @@ def montar(app, cargados):
 RE_ID_PIEZA = re.compile(r"^[a-z][a-z0-9_]{1,23}$")
 RE_VER_PIEZA = re.compile(r"^\d+(\.\d+){0,3}$")
 RE_FUNC = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,40}$")
-VISTAS_NUCLEO = {"general", "sistema", "hotspot", "lastheard",
-                 "config", "hsnx", "piezas"}
+VISTAS_NUCLEO = {"general",
+                 "config", "piezas"}
 EXT_PIEZA = {".json", ".py", ".html", ".js", ".css", ".md", ".txt", ".png", ".svg", ".jpg", ".gif"}
 MAX_ZIP_PIEZA = 5 * 1024 * 1024
 PIEZAS = {}          # estado al arrancar: id -> info

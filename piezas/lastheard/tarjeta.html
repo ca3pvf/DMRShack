@@ -1,0 +1,40 @@
+      <section class="card span2" id="lastheard" style="--accent:var(--green)">
+        <div class="card-head">
+          <span class="card-title">LAST HEARD — MULTIPROTOCOLO</span>
+          <span class="card-meta" id="lh-meta">--</span>
+        </div>
+        <div class="card-body">
+          <div id="lh-qso-live" class="lh-qso-live idle">SIN QSO ACTIVO</div>
+          <div class="lh-filters" id="lh-filters"></div>
+          <div style="margin:6px 0;font-size:0.85em;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" id="lh-q" placeholder="Buscar indicativo o parte (mín. 3)" maxlength="10" style="width:230px;text-transform:uppercase">
+            <button type="button" class="lh-chip" id="lh-q-x" style="display:none">✕ Limpiar</button>
+            <span id="lh-q-info" style="opacity:.8"></span>
+          </div>
+          <div style="margin:6px 0;font-size:0.85em"><label>Ocultar PTT menores a <input type="number" min="0" step="1" id="lh-mindur" style="width:60px"> s</label> <label style="margin-left:14px">Mostrar últimos <input type="number" min="5" max="50" step="5" id="lh-count" style="width:60px"></label></div>
+          <div style="margin:6px 0;font-size:0.85em;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="qsl-btn primary" id="qc-add">Agregar a cola QSL (<span id="qc-sel-n">0</span>)</button>
+            <button class="qsl-btn" id="qc-ver">Ver cola (<span id="qc-n">0</span>)</button>
+            <button class="qsl-btn" id="lh-recup" title="Compara el historial con el log del hotspot (últimas 48 h) y recupera los QSO que no se alcanzaron a registrar, por ejemplo si pcbox estuvo apagado">Recuperar QSO perdidos</button>
+            <span id="qc-msg" style="opacity:.75"></span>
+          </div>
+          <div id="qc-box" style="display:none;margin:6px 0;font-size:0.85em">
+            <div style="max-height:180px;overflow-y:auto"><table class="lh-table">
+              <thead><tr><th></th><th>Call</th><th>Hora UTC</th><th>Target</th><th>Modo</th><th>Estado</th><th>Email</th><th>WhatsApp</th></tr></thead>
+              <tbody id="qc-body"></tbody></table></div>
+            <div class="qsl-field-row" style="margin-top:6px">
+              <button class="qsl-btn" id="qc-mail">Buscar correos en QRZ</button>
+              <button class="qsl-btn primary" id="qc-gen" data-requiere-pieza="qsl">Generar QSL (ZIP)</button>
+              <button class="qsl-btn primary" id="qc-enviar" data-requiere-pieza="mail qsl">Enviar por correo</button>
+              <button class="qsl-btn" id="qc-adif">Exportar ADIF</button>
+              <button class="qsl-btn danger" id="qc-vaciar">Vaciar cola</button>
+            </div>
+          </div>
+          <div style="max-height:300px;overflow-y:auto;">
+            <table class="lh-table">
+              <thead><tr><th></th><th>Fecha y hora</th><th>Call</th><th>Nombre</th><th>País</th><th>Modo</th><th>Target</th><th>Dur.</th></tr></thead>
+              <tbody id="lh-body"><tr><td colspan="8" class="lh-empty">Cargando...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
