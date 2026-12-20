@@ -25,40 +25,44 @@ document.querySelectorAll('[data-rk-modo]').forEach(b => b.addEventListener('cli
   localStorage.setItem('pcbox-rk-modo', rkModo);
   rkMarcar(); cargarRanking();
 }));
-function rkMesActual(){ const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0'); }
-var rkMes = localStorage.getItem('pcbox-rk-mes') || '';
-var rkD1 = localStorage.getItem('pcbox-rk-d1') || '';
-var rkD2 = localStorage.getItem('pcbox-rk-d2') || '';
-if(!/^\d{4}-\d{2}$/.test(rkMes)) rkMes = rkMesActual();
+function rkHoy(){ const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
+var RK_FECHA = /^\d{4}-\d{2}-\d{2}$/;
+var rkDesde = localStorage.getItem('pcbox-rk-desde') || '';
+var rkHasta = localStorage.getItem('pcbox-rk-hasta') || '';
+if(!RK_FECHA.test(rkDesde) || !RK_FECHA.test(rkHasta)){
+  /* migra el rango antiguo (mes + días) o parte con el mes actual hasta hoy */
+  const mes = /^\d{4}-\d{2}$/.test(localStorage.getItem('pcbox-rk-mes') || '') ? localStorage.getItem('pcbox-rk-mes') : rkHoy().slice(0,7);
+  const ult = new Date(+mes.slice(0,4), +mes.slice(5,7), 0).getDate(), p2 = n => String(n).padStart(2,'0');
+  const cl = (v, def) => { const n = parseInt(v, 10); return isNaN(n) ? def : Math.min(ult, Math.max(1, n)); };
+  rkDesde = mes + '-' + p2(cl(localStorage.getItem('pcbox-rk-d1'), 1));
+  rkHasta = mes + '-' + p2(cl(localStorage.getItem('pcbox-rk-d2'), ult));
+  if(rkHasta > rkHoy()) rkHasta = rkHoy();
+  if(rkDesde > rkHasta) rkDesde = rkHasta;
+}
 (function(){
-  const m = document.getElementById('rk-mes'), a = document.getElementById('rk-d1'),
-        b = document.getElementById('rk-d2'), t = document.getElementById('rk-todo-mes');
-  if(!m || !a || !b || !t) return;
-  m.value = rkMes; m.max = rkMesActual(); a.value = rkD1; b.value = rkD2;
+  const a = document.getElementById('rk-desde'), b = document.getElementById('rk-hasta'), t = document.getElementById('rk-todo-mes');
+  if(!a || !b || !t) return;
+  a.max = b.max = rkHoy(); a.value = rkDesde; b.value = rkHasta;
   const cambio = () => {
-    if(/^\d{4}-\d{2}$/.test(m.value)) rkMes = m.value;
-    rkD1 = a.value; rkD2 = b.value;
-    localStorage.setItem('pcbox-rk-mes', rkMes);
-    localStorage.setItem('pcbox-rk-d1', rkD1);
-    localStorage.setItem('pcbox-rk-d2', rkD2);
-    cargarRanking();
+    if(RK_FECHA.test(a.value) && RK_FECHA.test(b.value)){
+      if(a.value > b.value){ const x = a.value; a.value = b.value; b.value = x; }
+      rkDesde = a.value; rkHasta = b.value;
+      localStorage.setItem('pcbox-rk-desde', rkDesde);
+      localStorage.setItem('pcbox-rk-hasta', rkHasta);
+      cargarRanking();
+    }else{ a.value = rkDesde; b.value = rkHasta; }
   };
-  m.addEventListener('change', cambio);
   a.addEventListener('change', cambio);
   b.addEventListener('change', cambio);
-  t.addEventListener('click', () => { a.value = ''; b.value = ''; cambio(); });
+  t.addEventListener('click', () => { a.value = rkHoy().slice(0,7) + '-01'; b.value = rkHoy(); cambio(); });
 })();
-function rkRango(){
-  const y = +rkMes.slice(0,4), mo = +rkMes.slice(5,7), ult = new Date(y, mo, 0).getDate();
-  const cl = (v, def) => { const n = parseInt(v, 10); return isNaN(n) ? def : Math.min(ult, Math.max(1, n)); };
-  return [cl(rkD1, 1), cl(rkD2, ult), ult];
-}
+function rkRango(){ return rkDesde <= rkHasta ? [rkDesde, rkHasta] : [rkHasta, rkDesde]; }
 var rkTg = localStorage.getItem('pcbox-rk-tg') || '';
 function rkExtra(){
   let x = rkTg ? '&tgs=' + encodeURIComponent(rkTg) : '';
   if(rkPeriodo !== 'custom') return x;
-  const r = rkRango(), p = x2 => String(x2).padStart(2,'0');
-  return x + '&from=' + rkMes + '-' + p(r[0]) + '&to=' + rkMes + '-' + p(r[1]);
+  const r = rkRango();
+  return x + '&from=' + r[0] + '&to=' + r[1];
 }
 /* Lista desplegable de TG: los que se ingresan en la tarjeta BrandMeister (Configuración → BrandMeister) */
 var rkTgLista = '';
@@ -88,10 +92,8 @@ async function rkCargarTgs(){
   setInterval(() => { if(!document.hidden) rkCargarTgs(); }, 60000);
 })();
 function rkEtiqueta(){
-  const r = rkRango();
-  let t = new Date(+rkMes.slice(0,4), +rkMes.slice(5,7) - 1, 1).toLocaleDateString('es-CL', {month:'long', year:'numeric'});
-  if(r[0] !== 1 || r[1] !== r[2]) t += ' (días ' + Math.min(r[0], r[1]) + '–' + Math.max(r[0], r[1]) + ')';
-  return t;
+  const r = rkRango(), f = s => new Date(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)).toLocaleDateString('es-CL', {day:'numeric', month:'short', year:'numeric'});
+  return r[0] === r[1] ? f(r[0]) : f(r[0]) + ' – ' + f(r[1]);
 }
 async function cargarRanking(){
   const body = document.getElementById('rk-body');

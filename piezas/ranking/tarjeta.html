@@ -9,15 +9,14 @@
             <button class="lh-chip" data-rk-periodo="week">Semana</button>
             <button class="lh-chip" data-rk-periodo="month">Mes</button>
             <button class="lh-chip" data-rk-periodo="year">Año</button>
-            <button class="lh-chip" data-rk-periodo="custom">Otro mes</button>
+            <button class="lh-chip" data-rk-periodo="custom">Otras fechas</button>
             <span style="display:inline-block;width:14px"></span>
             <button class="lh-chip" data-rk-modo="count">Transmisiones</button>
             <button class="lh-chip" data-rk-modo="time">Tiempo hablado</button>
             <span id="rk-custom" style="display:none;margin-left:6px;font-size:0.85em;white-space:nowrap">
-              <input type="month" id="rk-mes" title="Mes a consultar">
-              día <input type="number" id="rk-d1" min="1" max="31" placeholder="1" style="width:52px" title="Desde el día (vacío = desde el 1)">
-              al <input type="number" id="rk-d2" min="1" max="31" placeholder="fin" style="width:52px" title="Hasta el día (vacío = fin de mes)">
-              <button class="lh-chip" id="rk-todo-mes">Todo el mes</button>
+              Desde <input type="date" id="rk-desde" title="Desde el día (inclusive)">
+              hasta <input type="date" id="rk-hasta" title="Hasta el día (inclusive)">
+              <button class="lh-chip" id="rk-todo-mes" title="Del día 1 del mes actual hasta hoy">Este mes</button>
             </span>
             <select id="rk-tg" class="rk-tg" title="Mostrar solo un TG de los que sigues en BrandMeister"><option value="">Todos los TG</option></select>
           </div>
