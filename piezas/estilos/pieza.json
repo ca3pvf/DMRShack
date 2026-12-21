@@ -1,0 +1,11 @@
+{
+  "id": "estilos",
+  "nombre": "Estilos de ventana",
+  "version": "1.0.0",
+  "descripcion": "Estilos de ventana retro (Windows 98 y Mac OS 9) para todo el dashboard. Se elige en Configuración → Apariencia → Estilo de ventanas.",
+  "autor": "CA3PVF",
+  "orden": 90,
+  "frontend": {
+    "js": "estilos.js"
+  }
+}
